@@ -284,10 +284,12 @@ export const readKernelCandidateDiagnostic = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     // authMiddleware also supports a shared local dev fallback. This diagnostic does not.
     if (!context.userId || context.userId === "dev-user") throw new Error("Sessão administrativa autenticada necessária.");
-    const sql = await sqlClient();
-    await requireAdmin(sql, context.userId);
-    const { resolveCandidateContextV2 } = await import("@/core/kernel/context-resolver-v2.server");
-    const result = await resolveCandidateContextV2(sql, data, context.userId);
+    const { dbSource, withSqlTransaction } = await import("@/lib/db");
+    // No remote owner-client fallback. A dedicated provisioned service login,
+    // role membership and remote parity evidence are required before enabling.
+    if (dbSource !== "pglite") throw new Error("Diagnóstico Kernel remoto indisponível: papel dedicado não homologado.");
+    const { readRestrictedKernelDiagnostic } = await import("@/core/kernel/diagnostic-reader.server");
+    const result = await readRestrictedKernelDiagnostic(withSqlTransaction, data, context.userId);
     // Explicit allowlist, no owner/approver identity, raw evidence or challenge material.
     return {
       status: result.status, integrity: result.integrity, authority: result.authority,

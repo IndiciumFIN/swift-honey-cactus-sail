@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "baselineCommit": "c5b4cd93cf427377fbcfc5d91159b352422e7300",
+  "role": "ce_kernel_diagnostic_reader",
+  "scope": "LOCAL_PREVIEW_DIAGNOSTIC_ONLY",
+  "login": false,
+  "serviceMembership": false,
+  "remoteEnabled": false,
+  "admission": false,
+  "execution": false,
+  "publication": false,
+  "selectColumns": [
+    {
+      "table": "member",
+      "columns": [
+        "user_id",
+        "role"
+      ],
+      "rlsSelectPolicy": false
+    },
+    {
+      "table": "kernel_order",
+      "columns": [
+        "id",
+        "status",
+        "owner_id",
+        "approver_id",
+        "execution_requested"
+      ],
+      "rlsSelectPolicy": false
+    },
+    {
+      "table": "kernel_manifest",
+      "columns": [
+        "order_id",
+        "status"
+      ],
+      "rlsSelectPolicy": false
+    },
+    {
+      "table": "kernel_manifest_version",
+      "columns": [
+        "order_id",
+        "manifest_id",
+        "version",
+        "sha256_hex"
+      ],
+      "rlsSelectPolicy": true
+    },
+    {
+      "table": "kernel_manifest_bundle_binding",
+      "columns": [
+        "order_id",
+        "manifest_version",
+        "manifest_sha256",
+        "package_id",
+        "bundle_version",
+        "composition_sha256"
+      ],
+      "rlsSelectPolicy": true
+    },
+    {
+      "table": "kernel_order_policy",
+      "columns": [
+        "order_id",
+        "package_id",
+        "rule_id"
+      ],
+      "rlsSelectPolicy": false
+    },
+    {
+      "table": "policy_bundle_version_member",
+      "columns": [
+        "package_id",
+        "bundle_version",
+        "rule_id",
+        "rule_version",
+        "rule_sha256"
+      ],
+      "rlsSelectPolicy": true
+    },
+    {
+      "table": "kernel_validator",
+      "columns": [
+        "order_id",
+        "id"
+      ],
+      "rlsSelectPolicy": false
+    },
+    {
+      "table": "kernel_validator_version",
+      "columns": [
+        "order_id",
+        "validator_id",
+        "version"
+      ],
+      "rlsSelectPolicy": true
+    },
+    {
+      "table": "kernel_validator_run_evidence",
+      "columns": [
+        "run_id",
+        "order_id",
+        "validator_id",
+        "validator_version",
+        "manifest_version",
+        "manifest_sha256",
+        "package_id",
+        "bundle_version",
+        "composition_sha256",
+        "outcome",
+        "environment",
+        "evidence_sha256"
+      ],
+      "rlsSelectPolicy": true
+    },
+    {
+      "table": "kernel_validator_attestation_candidate",
+      "columns": [
+        "run_id",
+        "evidence_sha256",
+        "attestation_id",
+        "outcome",
+        "review_sha256"
+      ],
+      "rlsSelectPolicy": true
+    }
+  ],
+  "tableCount": 11,
+  "columnCount": 49,
+  "limitations": [
+    "SET LOCAL ROLE is not separate credential isolation",
+    "authenticated user and fixed query boundary required",
+    "remote login/provisioning and transactional revalidation remain HOLD",
+    "no authority from diagnostic"
+  ]
+}
