@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {openMigrated} from "./lib/migrated-pglite.mjs";
 import {metamodel} from "../src/lib/metamodel.ts";
+import {alignedOrdinals} from "./lib/metamodel-relations.mjs";
 const manifest=JSON.parse(await readFile("registers/governance/metamodel-reconciliation.candidate.v1.json","utf8"));
 const scope=manifest.scope.strictCandidateEntities;
 const rows=Object.entries(metamodel).filter(([k])=>k!=="notStored").flatMap(([,v])=>v);
@@ -41,7 +42,8 @@ test("physical census and strict candidate metamodel reconciliation",async()=>{
   const dm=new Map(dict.map(x=>[id(x.entity,x.name),x]));
   const pk=new Map(constraints.filter(x=>x.kind==="p").map(x=>[x.entity,x.columns]));
   const fk=constraints.filter(x=>x.kind==="f");
-  const matches=(f,r)=>(r.from_entity===f.parent&&r.to_entity===f.entity&&r.from_column===f.parent_columns[0]&&r.to_column===f.columns[0])||(r.from_entity===f.entity&&r.to_entity===f.parent&&r.from_column===f.columns[0]&&r.to_column===f.parent_columns[0]);
+  const firstPairMatches=(f,r)=>(r.from_entity===f.parent&&r.to_entity===f.entity&&r.from_column===f.parent_columns[0]&&r.to_column===f.columns[0])||(r.from_entity===f.entity&&r.to_entity===f.parent&&r.from_column===f.columns[0]&&r.to_column===f.parent_columns[0]);
+  const matches=(f,r)=>alignedOrdinals(f,r).length>0;
   const types=phys.filter(c=>dm.has(id(c.entity,c.name))&&!typeAlias(c.data_type,dm.get(id(c.entity,c.name)).data_type)).map(c=>id(c.entity,c.name));
   const required=phys.filter(c=>dm.has(id(c.entity,c.name))&&dm.get(id(c.entity,c.name)).required!==(c.is_nullable==="NO"||c.is_generated==="ALWAYS")).map(c=>id(c.entity,c.name));
   const keys=phys.filter(c=>dm.has(id(c.entity,c.name))&&dm.get(id(c.entity,c.name)).key_part!==(pk.get(c.entity)??[]).includes(c.name)).map(c=>id(c.entity,c.name));
@@ -50,7 +52,7 @@ test("physical census and strict candidate metamodel reconciliation",async()=>{
   const sortedIssues=Object.fromEntries(Object.entries(issues).map(([k,v])=>[k,[...v].sort()]));
   const typeDetails=phys.filter(c=>types.includes(id(c.entity,c.name))).map(c=>({entity:c.entity,column:c.name,physical:c.data_type,documented:dm.get(id(c.entity,c.name)).data_type}));
   const requiredDetails=phys.filter(c=>required.includes(id(c.entity,c.name))).map(c=>({entity:c.entity,column:c.name,physicalRequired:c.is_nullable==="NO"||c.is_generated==="ALWAYS",documentedRequired:dm.get(id(c.entity,c.name)).required}));
-  const physicalRelations=fk.map(f=>({entity:f.entity,constraint:f.name,parent:f.parent,columns:f.columns,parentColumns:f.parent_columns,definition:f.definition,validated:f.validated,firstPairMatches:rel.filter(r=>matches(f,r)).map(r=>({from:r.from_entity,name:r.name,to:r.to_entity})).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))}));
+  const physicalRelations=fk.map(f=>({entity:f.entity,constraint:f.name,parent:f.parent,columns:f.columns,parentColumns:f.parent_columns,definition:f.definition,validated:f.validated,firstPairMatches:rel.filter(r=>firstPairMatches(f,r)).map(r=>({from:r.from_entity,name:r.name,to:r.to_entity})).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))}));
   const documentaryGaps=rel.filter(r=>!fk.some(f=>matches(f,r))).sort((a,b)=>id(a.from_entity,a.name).localeCompare(id(b.from_entity,b.name)));
   for(const [kind,items] of Object.entries(sortedIssues)){
    assert.equal(new Set(items).size,items.length,"unique issue identity: "+kind);
@@ -61,15 +63,16 @@ test("physical census and strict candidate metamodel reconciliation",async()=>{
   console.log("METAMODEL_REQUIRED_DETAILS "+JSON.stringify(requiredDetails));
   for(const item of physicalRelations.filter(r=>r.firstPairMatches.length!==1))console.log("METAMODEL_RELATION_REVIEW "+JSON.stringify(item));
   for(const item of documentaryGaps)console.log("METAMODEL_DOCUMENTARY_RELATION_REVIEW "+JSON.stringify(item));
-  // First-pair comparison is only a discovery heuristic for legacy documentation.
+  // First-pair comparison remains a historical diagnostic; aligned ordinal discovery is not full tuple proof.
   // Verify full ordered tuples for strict candidate relations using the exact SQL formatter.
   const candidateFK=fk.filter(f=>scope.includes(f.entity));
   const candidateColumns=phys.filter(c=>scope.includes(c.entity));
-  const missingExact=candidateFK.filter(f=>!rel.some(r=>r.name==="fk-"+f.entity+"-"+f.name&&matches(f,r))).map(f=>id(f.entity,f.name));
+  const missingExact=candidateFK.filter(f=>!rel.some(r=>r.name==="fk-"+f.entity+"-"+f.name&&firstPairMatches(f,r))).map(f=>id(f.entity,f.name));
   console.log("METAMODEL_CENSUS "+JSON.stringify({status:"CANDIDATE_HOLD",tables:tables.length,columns:phys.length,dictionaryEntities:ent.length,dictionaryColumns:dict.length,staticEntities:sn.size,foreignKeys:fk.length,relations:rel.length,constraints:constraints.length,indexes:idx.length,triggers:triggers.length,rlsTables:tables.filter(t=>t.rls).length,policies:policies.length,tableGrants:grants.length,diagnosticColumnGrants:colGrants.length,candidateTables:scope.length,candidateColumns:candidateColumns.length,candidateForeignKeys:candidateFK.length,issues:Object.fromEntries(Object.entries(issues).map(([k,v])=>[k,v.length])),candidateMissingExact:missingExact}));
   const nominal=JSON.parse(await readFile("registers/governance/pmokernel-metamodel-gaps.candidate.38.1.json","utf8"));
   for(const kind of ["missingMetadata","types","required"])assert.deepEqual(issues[kind],[],"candidate.38.2 "+kind);
-  assert.deepEqual(issues.missingRelations,["policy_decision.policy_decision_rule_fkey"]);
+  assert.deepEqual(issues.missingRelations,[],"ordinal-aligned FK discovery");
+  assert.deepEqual(issues.orphanRelations,[],"alternate pairs are not orphans");
   assert.equal(nominal.populations.find(p=>p.kind==="missingMetadata").count,55);
   for(const item of nominal.populations.find(p=>p.kind==="missingMetadata").items)assert.ok(mc.has(item),item);
   console.log("METAMODEL_PHYSICAL_ALIAS_DETAILS "+JSON.stringify(phys.filter(c=>["smallint","date","numeric"].includes(c.data_type)&&dm.has(id(c.entity,c.name))&&c.data_type!==dm.get(id(c.entity,c.name)).data_type).map(c=>({entity:c.entity,column:c.name,physical:c.data_type,documented:dm.get(id(c.entity,c.name)).data_type}))));

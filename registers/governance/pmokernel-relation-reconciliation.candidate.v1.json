@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "source": {
+    "commit": "8b28afb3f73c59e4023f95b9b414cdbd98bc5c30",
+    "runId": 46148949601,
+    "jobId": 140991048501,
+    "nodePass": 708,
+    "nodeFail": 0,
+    "nodeSkip": 8,
+    "scope": "LOCAL_ROOT_MIGRATIONS"
+  },
+  "prior": {
+    "physicalForeignKeys": 187,
+    "documentaryRelations": 192,
+    "firstPairMissing": 1,
+    "firstPairOrphans": 6,
+    "staticEntities": 187,
+    "specifications": 1255
+  },
+  "rules": {
+    "identity": "child entity + constraint name",
+    "mapping": "aligned ordinal, exact generated name disambiguates, otherwise unique candidate only",
+    "cardinality": "valid ready unique index subset of child FK; simple IS NOT NULL on FK column entails predicate, other partial predicates held",
+    "legacy": "retain all relation records; classify aliases, do not delete",
+    "validation": "convalidated observed, no constraint validation"
+  },
+  "target": {
+    "physicalCoverage": 187,
+    "documentaryCoverage": 192
+  },
+  "semanticApproval": "NOT_VERIFIED",
+  "remoteVerified": false,
+  "admission": false,
+  "publication": false,
+  "execution": false
+}
