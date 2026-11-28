@@ -11,7 +11,7 @@ test("candidate challenge ledger: one terminal event, immutable history and no W
   const db=new PGlite();
   try {
     const base=new URL("../../../migrations/",import.meta.url);
-    for(const name of ["0006_governance.sql","0008_canonical.sql","0025_dictionary.sql","0026_control_plane.sql","0027_kernel_admission.sql","0028_order_policy_rules.sql","0056_kernel_independente.sql","0115_kernel_challenge.sql","0117_kernel_trusted_key.sql"])
+    for(const name of ["0006_governance.sql","0008_canonical.sql","0025_dictionary.sql","0026_control_plane.sql","0027_kernel_admission.sql","0028_order_policy_rules.sql","0056_kernel_independente.sql","0115_kernel_challenge.sql","0117_kernel_trusted_key.sql","0119_kernel_candidate_rbac.sql"])
       await db.exec(await readFile(new URL(name,base),"utf8"));
     const sql={query:async<T=Record<string,unknown>>(text:string,params:unknown[]=[]) => (await db.query<T>(text,params)).rows};
     await db.exec("insert into kernel_order(id,title,owner_id,approver_id) values ('wo-challenge','candidate','maker','reviewer')");
@@ -70,9 +70,47 @@ test("candidate challenge ledger: one terminal event, immutable history and no W
     await registerTrustedKey(sql,{...enrollment,keyId:"rotated",publicPem:rotated.publicKey.export({type:"spki",format:"pem"}).toString()});
     const fresh=await issuePolicyChallenge(sql,{...input,keyId:"rotated",decisionId:"decision-6"});
     assert.equal(fresh.context.keyId,"rotated");
+    // Exercise actual database roles using one transaction per operation.
+    // Never grant these roles to a user or the general application login.
+    type Role="ce_kernel_provisioner"|"ce_kernel_verifier"|"ce_kernel_revoker"|"ce_kernel_auditor";
+    const asRole=async<T>(role:Role,run:(restricted:typeof sql)=>Promise<T>):Promise<T> =>
+      db.transaction(async tx=>{
+        await tx.exec("set local role "+role);
+        const restricted={query:async<R=Record<string,unknown>>(text:string,params:unknown[]=[]) => (await tx.query<R>(text,params)).rows};
+        return run(restricted);
+      });
+    const roleKeys=generateKeyPairSync("ed25519");
+    const rolePem=roleKeys.publicKey.export({type:"spki",format:"pem"}).toString();
+    const rolePrivate=roleKeys.privateKey.export({type:"pkcs8",format:"pem"}).toString();
+    const roleEnrollment={...enrollment,keyId:"role-key",publicPem:rolePem};
+    await asRole("ce_kernel_provisioner",s=>registerTrustedKey(s,roleEnrollment));
+    await assert.rejects(asRole("ce_kernel_auditor",s=>registerTrustedKey(s,{...roleEnrollment,keyId:"audit-write"})),/permission denied|row-level security/);
+    await assert.rejects(asRole("ce_kernel_provisioner",s=>revokeTrustedKey(s,"role-key","admin","bad")),/permission denied|row-level security/);
+    const roleInput={...input,keyId:"role-key",decisionId:"role-decision"};
+    const roleChallenge=await asRole("ce_kernel_verifier",s=>issuePolicyChallenge(s,roleInput));
+    const roleSigned=sealScopedPolicyEvidence(roleChallenge.context,rolePrivate,roleChallenge.issuedAt,roleChallenge.expiresAt);
+    await assert.rejects(asRole("ce_kernel_verifier",s=>s.query("update kernel_trusted_key set key_id='illegal' where key_id='role-key'")),/permission denied|row-level security|KERNEL_KEY_REVOCATION_ONLY/);
+    await assert.rejects(asRole("ce_kernel_verifier",s=>revokePolicyChallenge(s,roleChallenge.context.nonce,"verifier")),/permission denied|row-level security/);
+    await assert.rejects(asRole("ce_kernel_verifier",s=>revokeTrustedKey(s,"role-key","verifier","bad")),/permission denied|row-level security/);
+    assert.equal((await asRole("ce_kernel_verifier",s=>consumePolicyChallenge(s,roleSigned,roleChallenge.context))).outcome,"recorded-candidate");
+    assert.equal((await asRole("ce_kernel_verifier",s=>consumePolicyChallenge(s,roleSigned,roleChallenge.context))).outcome,"hold");
+    const pending=await asRole("ce_kernel_verifier",s=>issuePolicyChallenge(s,{...roleInput,decisionId:"role-pending"}));
+    const pendingSigned=sealScopedPolicyEvidence(pending.context,rolePrivate,pending.issuedAt,pending.expiresAt);
+    assert.equal(await asRole("ce_kernel_revoker",s=>revokePolicyChallenge(s,pending.context.nonce,"security-admin")),true);
+    assert.equal((await asRole("ce_kernel_verifier",s=>consumePolicyChallenge(s,pendingSigned,pending.context))).outcome,"hold");
+    assert.equal(await asRole("ce_kernel_revoker",s=>revokeTrustedKey(s,"role-key","security-admin","rotation")),true);
+    assert.equal(await asRole("ce_kernel_verifier",s=>resolveTrustedKey(s,roleInput)),null);
+    const auditRows=await asRole("ce_kernel_auditor",s=>s.query("select * from kernel_policy_challenge_event"));
+    assert.equal(auditRows.length,4);
+    await assert.rejects(asRole("ce_kernel_auditor",s=>s.query("delete from kernel_policy_challenge_event")),/permission denied|row-level security/);
+    await assert.rejects(asRole("ce_kernel_verifier",s=>s.query("update kernel_order set status='admitida' where id='wo-challenge'")),/permission denied|row-level security/);
+    const roles=await db.query<{rolname:string;rolcanlogin:boolean;rolsuper:boolean;rolbypassrls:boolean}>("select rolname,rolcanlogin,rolsuper,rolbypassrls from pg_roles where rolname in ('ce_kernel_provisioner','ce_kernel_verifier','ce_kernel_revoker','ce_kernel_auditor')");
+    assert.equal(roles.rows.length,4);
+    assert.ok(roles.rows.every(x=>!x.rolcanlogin&&!x.rolsuper&&!x.rolbypassrls));
+
     await assert.rejects(db.query("delete from kernel_policy_challenge_event where nonce=$1",[first.context.nonce]),/KERNEL_CHALLENGE_APPEND_ONLY/);
     await assert.rejects(db.query("update kernel_policy_challenge set key_id='changed' where nonce=$1",[first.context.nonce]),/KERNEL_CHALLENGE_APPEND_ONLY/);
-    assert.deepEqual((await db.query<{kind:string}>("select kind from kernel_policy_challenge_event order by kind")).rows.map(x=>x.kind),["consumed","revoked"]);
+    assert.deepEqual((await db.query<{kind:string}>("select kind from kernel_policy_challenge_event order by kind")).rows.map(x=>x.kind),["consumed","consumed","revoked","revoked"]);
     assert.equal((await db.query<{status:string}>("select status from kernel_order where id='wo-challenge'")).rows[0].status,"aberta");
     assert.equal((await db.query("select * from kernel_manifest")).rows.length,0);
     assert.equal((await db.query<{n:number}>("select count(*)::int as n from schema_column where entity in ('kernel_policy_challenge','kernel_policy_challenge_event')")).rows[0].n,16);
