@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "recordId": "CE-PMOKERNEL-SOURCE-RECONCILIATION-001",
+  "repository": "IndiciumFIN/swift-honey-cactus-sail",
+  "baselineCommit": "5052382e1d86942798bebbedeb1bd083b78a2253",
+  "status": "CANDIDATE_HOLD",
+  "admission": false,
+  "execution": false,
+  "publication": false,
+  "sources": [
+    {
+      "id": "pmo_queue",
+      "path": "registers/pmo/queue.v1.json",
+      "role": "PMO_BASELINE_READ_ONLY",
+      "gitBlobSha1": "c713557a808857eab9952e511d1f2a10bfa6f828",
+      "bytes": 14417
+    },
+    {
+      "id": "find_registry",
+      "path": "registers/governance/find-register.v1.json",
+      "role": "FIND_CANDIDATE_REGISTER",
+      "gitBlobSha1": "a961ca69b23e7431dac476cd78b433baade09083",
+      "bytes": 18312
+    },
+    {
+      "id": "task_plan",
+      "path": "docs/PLAN-TASKS-PMOKERNEL-v0.1.0.json",
+      "role": "TASK_CANDIDATE_PLAN",
+      "gitBlobSha1": "5ff75df50ca61a5fb0cf7f02a19aefe52ad8846d",
+      "bytes": 153701
+    },
+    {
+      "id": "pmo_candidate",
+      "path": "registers/pmo/queue-candidate-db-skeleton.v1.json",
+      "role": "SEPARATE_CANDIDATE_NOT_BASELINE",
+      "gitBlobSha1": "6af7e22d8d84de379ad41a0d42eaa87aebaad5a6",
+      "bytes": 1468
+    },
+    {
+      "id": "approval_history",
+      "path": "registers/governance/approval-pmokernel-audit-20261031.v1.json",
+      "role": "HISTORICAL_NON_CRYPTOGRAPHIC_ATTESTATION",
+      "gitBlobSha1": "823fe13773df6d0f4c31c1215bdc4e8db41109e6",
+      "bytes": 5722
+    },
+    {
+      "id": "work_order_contract",
+      "path": "contracts/cko-schemas/work_order.schema.json",
+      "role": "SCHEMA_ONLY",
+      "gitBlobSha1": "534acaebb8f5ef1264a15fd88c886f63c0c68eee",
+      "bytes": 2261
+    },
+    {
+      "id": "find_contract",
+      "path": "contracts/cko-schemas/find.schema.json",
+      "role": "SCHEMA_ONLY",
+      "gitBlobSha1": "b137b112711f2ba270c2fb0d321d4935a2feec50",
+      "bytes": 2321
+    },
+    {
+      "id": "task_contract",
+      "path": "contracts/cko-schemas/task.schema.json",
+      "role": "SCHEMA_ONLY",
+      "gitBlobSha1": "e88abd5b218d855070c69b43a8fc1592f9e39292",
+      "bytes": 2237
+    },
+    {
+      "id": "evidence_contract",
+      "path": "contracts/cko-schemas/audit_evidence.schema.json",
+      "role": "SCHEMA_ONLY",
+      "gitBlobSha1": "a3494d2f6796d576af5b83e438c50f226c38bd55",
+      "bytes": 2125
+    },
+    {
+      "id": "commander_model",
+      "path": "migrations/0011_command.sql",
+      "role": "LOCAL_COMMANDER_DDL",
+      "gitBlobSha1": "b9d2901075518308b3bc14347726deff6ab6e9fe",
+      "bytes": 1965
+    },
+    {
+      "id": "policy_model",
+      "path": "migrations/0026_control_plane.sql",
+      "role": "LOCAL_POLICY_DDL",
+      "gitBlobSha1": "b754cc79d3625456adbef96bcdb2d93c9f91dfd2",
+      "bytes": 12500
+    },
+    {
+      "id": "kernel_model",
+      "path": "migrations/0027_kernel_admission.sql",
+      "role": "LOCAL_KERNEL_DDL",
+      "gitBlobSha1": "bd42b910fbd1a7f0ed662636baf3efc8cdc37a98",
+      "bytes": 4002
+    },
+    {
+      "id": "kernel_hold",
+      "path": "migrations/0126_kernel_legacy_hold.sql",
+      "role": "LOCAL_CANDIDATE_HOLD_DDL",
+      "gitBlobSha1": "31910bbd17b4da12d0ebd001b9db00efe60554bc",
+      "bytes": 849
+    },
+    {
+      "id": "ledger_model",
+      "path": "migrations/0115_kernel_challenge.sql",
+      "role": "LOCAL_CANDIDATE_LEDGER_DDL",
+      "gitBlobSha1": "f9e5d6b3aa5bb5b252b83e939d6ce028f6e34166",
+      "bytes": 5597
+    },
+    {
+      "id": "bundle_registry",
+      "path": "registers/governance/opa-bundle-candidate.v1.json",
+      "role": "CI_FIXTURE_ONLY",
+      "gitBlobSha1": "fc8d084f1ae46ff0893078c19561c55669781771",
+      "bytes": 1735
+    },
+    {
+      "id": "remote_candidate",
+      "path": "migrations/candidates/20261026_governance_kernel_opa_agents.sql",
+      "role": "UNAPPLIED_REMOTE_CONTRACT",
+      "gitBlobSha1": "16875d49f59e22431d995e4692034e806b807727",
+      "bytes": 13428
+    },
+    {
+      "id": "pmo_projection",
+      "path": "src/components/admin/pmo-panel.tsx",
+      "role": "READ_ONLY_PROJECTION",
+      "gitBlobSha1": "bb69581b4ddab4def1856a8706b4e7c378b8e0aa",
+      "bytes": 9204
+    },
+    {
+      "id": "find_projection",
+      "path": "src/components/admin/governance-panel.tsx",
+      "role": "READ_ONLY_PROJECTION",
+      "gitBlobSha1": "db0a8e1c4803032d049945953d44c66d396dae93",
+      "bytes": 7460
+    }
+  ],
+  "bindings": [
+    {
+      "object": "PMO work order",
+      "source": "pmo_queue",
+      "identity": "items[].id",
+      "target": "kernel_order.id / work_order.id",
+      "state": "HOLD_EXPLICIT_IDENTITY_MAPPING",
+      "reason": "Planning, admission and Commander execution are distinct state machines. Equal textual IDs do not establish equivalence."
+    },
+    {
+      "object": "FIND",
+      "source": "find_registry",
+      "identity": "finds[].canonical_id",
+      "target": "find_contract",
+      "state": "HOLD_TASK_AND_EVIDENCE_BINDINGS",
+      "reason": "Candidate register, not independently admitted finding or complete population."
+    },
+    {
+      "object": "TASK",
+      "source": "task_plan",
+      "identity": "tasks[].id",
+      "target": "task_contract",
+      "state": "HOLD_POLICY_VALIDATOR_VERSION_BINDING",
+      "reason": "Plan references WO and dependencies, not complete authoritative contract."
+    },
+    {
+      "object": "Manifest",
+      "source": "kernel_model",
+      "identity": "kernel_manifest.order_id",
+      "target": "ScopedPolicyContext.manifestId / manifestVersion / manifestSha256",
+      "state": "HOLD_VERSIONED_MANIFEST_SOURCE",
+      "reason": "Local table does not supply independent immutable version or digest."
+    },
+    {
+      "object": "Approval",
+      "source": "approval_history",
+      "identity": "recordId",
+      "target": "ScopedPolicyContext.approvalId",
+      "state": "HOLD_AUTHENTICATED_APPROVAL",
+      "reason": "Historical conversation declaration is not signed approval or admission."
+    },
+    {
+      "object": "Policy",
+      "source": "policy_model",
+      "identity": "policy_rule(package_id,id)",
+      "target": "ScopedPolicyContext.policies[]",
+      "state": "HOLD_VERSION_HASH_SOURCE",
+      "reason": "Local policy table does not provide immutable version and SHA256 for each rule."
+    },
+    {
+      "object": "Bundle",
+      "source": "bundle_registry",
+      "identity": "bundle.id / bundle.version",
+      "target": "ScopedPolicyContext.policyBundleId / policyVersion / policyBundleSha256",
+      "state": "HOLD_OPERATIONAL_BUNDLE_REGISTRY",
+      "reason": "CI fixture only. Remote candidate contract remains unapplied."
+    },
+    {
+      "object": "Validator",
+      "source": "kernel_model",
+      "identity": "kernel_validator(order_id,id)",
+      "target": "ScopedPolicyContext.validators[]",
+      "state": "HOLD_VERSIONED_RUN_EVIDENCE",
+      "reason": "Local boolean is not a hash of immutable validator evidence."
+    },
+    {
+      "object": "Decision",
+      "source": "ledger_model",
+      "identity": "kernel_policy_challenge.decision_id / nonce",
+      "target": "kernel_policy_challenge_event",
+      "state": "HOLD_AUTHORITATIVE_CONTEXT_RESOLVER",
+      "reason": "Candidate evidence ledger, no current admission authority."
+    }
+  ]
+}

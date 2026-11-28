@@ -7,6 +7,7 @@ import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {scopedPolicySha256,verifyScopedPolicyEvidence} from "../src/core/kernel/crypto.server.ts";
 import {canonicalPublicKey} from "../src/core/kernel/trusted-key.server.ts";
+import {inspectSourceReconciliation} from "./lib/pmokernel-source-reconciliation.mjs";
 const MAX_BYTES=64*1024*1024;
 function read(path){
   const s=statSync(path);
@@ -21,7 +22,8 @@ const scope="OFFLINE_INSPECTION_ONLY";
 const result=(status,body={})=>({status,scope,admission:false,execution:false,publication:false,...body});
 export function inspect(args){
   const [cmd,...rest]=args;
-  if(cmd==="help"&&rest.length===0)return result("INFO",{commands:["hash <file>","context <context.json>","evidence <signed.json> <context.json> <public.pem>","bundle <runtime-binary>"]});
+  if(cmd==="help"&&rest.length===0)return result("INFO",{commands:["hash <file>","context <context.json>","evidence <signed.json> <context.json> <public.pem>","bundle <runtime-binary>","sources"]});
+  if(cmd==="sources"&&rest.length===0)return result("HOLD",inspectSourceReconciliation());
   if(cmd==="hash"&&rest.length===1){
     const bytes=read(rest[0]);return result("PASS",{sha256:hash(bytes),bytes:bytes.length});
   }
