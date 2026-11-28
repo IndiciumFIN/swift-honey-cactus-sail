@@ -9,11 +9,11 @@
   "title": "Luvas",
   "description": "Biblioteca de Enfermagem com informações sobre luvas para procedimento e luvas estéreis, materiais, indicações, tamanhos, técnica de colocação e retirada, e prevenção de infecções.",
   "domain": {
-    "domain_id": "materials-devices",
-    "display_label": "Materiais e Dispositivos"
+    "domain_id": "nursing",
+    "display_label": "Enfermagem"
   },
-  "library_family": "device-library",
-  "archetype_id": "gloves_device_library",
+  "library_family": "knowledge-library",
+  "archetype_id": "gloves_knowledge_library",
   "locale": "pt-BR",
   "jurisdiction": {
     "state": "decision_required",

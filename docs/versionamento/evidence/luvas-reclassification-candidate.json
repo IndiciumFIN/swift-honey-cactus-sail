@@ -1,0 +1,40 @@
+{
+  "status": "HOLD",
+  "reason": "Reclassification in export differs from pinned vendor package and bound ContentPage; preserve as candidate, do not admit.",
+  "source_commit": "9361f06baff83db2319ac7c695f92e8ce14b7261",
+  "source_blob": "46c684f698023ecb4e97da8e5afbdca099c99b3d",
+  "source_sha256": "0802d8d7edf83a07221d9a37cc26dbe0c2db30d920ebb70ecdb7dcaddd41e656",
+  "restored_from_commit": "1ede48ca61c0cce31ab84a130577aee0dcaf7310",
+  "restored_blob": "1f888b13d0622fd5d5e3bf76ac6b43a2dbfecd44",
+  "restored_sha256": "e98f403b51bb6f22beb41e80d65e16fae3d6e1d06446b272963f0220f8671a30",
+  "entity_path": "contracts/cko-bibliotecas/entities/libraries/luvas.library.json",
+  "changes": [
+    {
+      "field": "domain",
+      "original": {
+        "domain_id": "nursing",
+        "display_label": "Enfermagem"
+      },
+      "candidate": {
+        "domain_id": "materials-devices",
+        "display_label": "Materiais e Dispositivos"
+      }
+    },
+    {
+      "field": "library_family",
+      "original": "knowledge-library",
+      "candidate": "device-library"
+    },
+    {
+      "field": "archetype_id",
+      "original": "gloves_knowledge_library",
+      "candidate": "gloves_device_library"
+    }
+  ],
+  "binding_path": "contracts/cko-bibliotecas/bindings/content/luvas.content.json",
+  "required": [
+    "review taxonomy and archetype applicability",
+    "reconcile all bindings and schemas",
+    "approve and version an explicit new package; do not silently re-pin"
+  ]
+}
