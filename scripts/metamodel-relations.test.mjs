@@ -41,6 +41,8 @@ test("ordered FK pairs, cardinality evidence and documentary aliases",async()=>{
   console.log("METAMODEL_FK_MANIFEST "+JSON.stringify({sha256:createHash("sha256").update(payload).digest("hex"),bytes:payload.length,chunks:chunks.length,...counts}));
   assert.deepEqual(missing,[],"all FK identities have documentary mapping");
   assert.deepEqual(unresolved,[],"all documentary aliases resolve without guessing");
+  assert.deepEqual(review,[],"all documentary cardinalities match supported maximum");
+  assert.deepEqual(counts.notValidated,["kernel_policy_challenge.kernel_challenge_trusted_key_fkey"],"retain explicit unvalidated FK HOLD");
  }finally{await db.close();}
 });
 test("ordered pairing rejects cross-pair matches and conditional uniqueness is explicit",()=>{

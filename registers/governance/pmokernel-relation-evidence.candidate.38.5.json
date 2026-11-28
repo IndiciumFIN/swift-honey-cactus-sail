@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "source": {
+    "commit": "40bfb54749aaeda7e032fe8b0fd31d1340dd6b96",
+    "runId": 46149242127,
+    "jobId": 140991948393,
+    "nodePass": 710,
+    "nodeFail": 0,
+    "nodeSkip": 8
+  },
+  "manifest": {
+    "sha256": "e50bdef63a0432bce4dfe151cba5a86048ceb16adcf4cc7ed38e0ed5d699627d",
+    "bytes": 193522,
+    "chunks": 87,
+    "physical": 187,
+    "documentary": 192,
+    "composite": 33,
+    "covered": 187,
+    "missing": [],
+    "unresolved": [],
+    "notValidated": [
+      "kernel_policy_challenge.kernel_challenge_trusted_key_fkey"
+    ],
+    "cardinalityReview": [
+      {
+        "from": "editorial_line",
+        "name": "fk-content_atom_template_id_line_position_fkey",
+        "documented": "1:N",
+        "physical": "1:1",
+        "selected": {
+          "fk": "content_atom.content_atom_template_id_line_position_fkey",
+          "ordinals": [
+            1
+          ],
+          "explicitName": true
+        },
+        "review": "REVIEW_MISMATCH"
+      },
+      {
+        "from": "schema_column",
+        "name": "fk-metadata_element_entity_name_fkey",
+        "documented": "1:N",
+        "physical": "1:1",
+        "selected": {
+          "fk": "metadata_element.metadata_element_entity_name_fkey",
+          "ordinals": [
+            1
+          ],
+          "explicitName": true
+        },
+        "review": "REVIEW_MISMATCH"
+      },
+      {
+        "from": "tool_reference",
+        "name": "fk-content_atom_reference_tool_reference_position_fkey",
+        "documented": "1:N",
+        "physical": "1:1",
+        "selected": {
+          "fk": "content_atom.content_atom_reference_tool_reference_position_fkey",
+          "ordinals": [
+            1
+          ],
+          "explicitName": true
+        },
+        "review": "REVIEW_MISMATCH"
+      }
+    ],
+    "aliases": [
+      {
+        "fk": "content_atom.content_atom_reference_tool_reference_position_fkey",
+        "relations": [
+          "tool_reference.atomo",
+          "tool_reference.fk-content_atom_reference_tool_reference_position_fkey"
+        ]
+      },
+      {
+        "fk": "content_atom.content_atom_template_id_line_position_fkey",
+        "relations": [
+          "editorial_line.atomo",
+          "editorial_line.fk-content_atom_template_id_line_position_fkey"
+        ]
+      },
+      {
+        "fk": "metadata_element.metadata_element_entity_name_fkey",
+        "relations": [
+          "schema_column.elemento",
+          "schema_column.fk-metadata_element_entity_name_fkey"
+        ]
+      },
+      {
+        "fk": "repo_branch_commit.repo_branch_commit_repo_branch_fkey",
+        "relations": [
+          "repo_branch.commits",
+          "repo_branch.fk-repo_branch_commit_repo_branch_fkey"
+        ]
+      },
+      {
+        "fk": "repo_file.repo_file_branch_fkey",
+        "relations": [
+          "repo_branch.arquivos",
+          "repo_branch.fk-repo_file_branch_fkey"
+        ]
+      }
+    ],
+    "status": "CANDIDATE_HOLD"
+  },
+  "rawPayload": {
+    "state": "HOLD_CONNECTOR_TRUNCATION",
+    "observedChunkLines": 87,
+    "parseableChunkLines": 86,
+    "independentDigestVerified": false
+  },
+  "semanticApproval": "NOT_VERIFIED",
+  "remoteVerified": false
+}
