@@ -58,3 +58,15 @@ test("documento sem head nao lanca", () => {
 test("input que nao e string passa direto", () => {
   assert.equal(injectGrokPwaHead(null), null);
 });
+test("head precedence respects case, quoting, attribute order and rel tokens", () => {
+  const out = injectGrokPwaHead(doc("<LINK href='/custom.webmanifest' REL='manifest alternate'><link href=/custom.png rel=apple-touch-icon><META content='#123456' NAME='theme-color'>"));
+  assert.ok(!out.includes('href="/__grok/manifest.webmanifest"'));
+  assert.ok(!out.includes('href="/__grok/icon-180.png"'));
+  assert.ok(!out.includes('content="#000000"'));
+});
+
+test("comments, script strings and unrelated attributes do not suppress defaults", () => {
+  const out = injectGrokPwaHead(doc('<!-- <link rel="manifest"> --><script>const example = \'<link rel="apple-touch-icon">\';</script><link data-rel="manifest" href="/other">'));
+  assert.ok(out.includes('href="/__grok/manifest.webmanifest"'));
+  assert.ok(out.includes('href="/__grok/icon-180.png"'));
+});

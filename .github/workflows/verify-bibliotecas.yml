@@ -36,9 +36,9 @@ jobs:
         run: python3 scripts/verify-transversal-public-article-index.py
       - name: Validar lote CKO/COFEN e hashes dos registros
         run: node scripts/check-candidate-find-register.mjs
-      # O checkout integral contém evidências que não devem integrar o deploy.
-      # Primeiro executar os gates normativos, depois simular .vercelignore.
-      - name: Validar entradas e simular exclusões de upload da Vercel
+      # Auditorias e testes usam o checkout integral. A simulação do upload
+      # ocorre somente depois deles, antes do build.
+      - name: Validar entradas obrigatórias do build
         run: |
           critical_files=(
             audit/baseline/v0.1.0/file-register.json
@@ -56,9 +56,7 @@ jobs:
           for file in "${critical_files[@]}"; do
             test -s "$file" || { echo "::error::Falta arquivo de build: $file"; exit 1; }
           done
-          # Mesmo conjunto de arquivos que Vercel prepara para npm ci/build.
-          git ls-files --cached --ignored --exclude-from=.vercelignore -z | xargs -0 -r rm -f
-          echo "PASS: entradas criticas preservadas; exclusoes Vercel simuladas"
+          echo "PASS: entradas criticas preservadas"
       - run: npm ci
       - name: Auditoria de dependências bloqueante
         run: npm audit --audit-level=high
@@ -69,6 +67,10 @@ jobs:
       - run: node scripts/check-contract-coverage.mjs
       - run: npm test
       - run: node scripts/audit-execution-gates.mjs
+      - name: Simular exclusões do upload Vercel antes do build
+        run: |
+          git ls-files --cached --ignored --exclude-from=.vercelignore -z | xargs -0 -r rm -f
+          echo "PASS: exclusoes Vercel simuladas"
       - run: npm run build:spa
       - name: Verificar arquivos estaticos basicos
         run: test -s .vercel/output/nitro.json && test -d .vercel/output/functions/__server.func && test -s .vercel/output/static/sitemap.xml && test -s .vercel/output/static/robots.txt

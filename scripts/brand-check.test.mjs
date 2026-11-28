@@ -380,7 +380,7 @@ test("the sections that own the brand-task prohibition never affirm a wait", () 
 test("versioned OG instructions use only CLI flags the brand pass accepts", () => {
   for (const rel of portableAndPlatformDocs()) {
     const instructions = readDoc(rel);
-    const invocations = instructions.match(/node scripts\/brand-check\.mjs[^\n]*/g) ?? [];
+    const invocations = instructions.match(/node scripts\/brand-check\.mjs[^\n\x60]*/g) ?? [];
     assert.ok(invocations.length > 0, rel + ": missing CLI self-check examples");
     for (const line of invocations) {
       const argv = line.replace("node scripts/brand-check.mjs", "").trim().split(/\s+/);
