@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "scope": "CI_FIXTURE_ONLY",
+  "runtime": {
+    "version": "1.22.4",
+    "platform": "linux/amd64",
+    "asset": "opa_linux_amd64_static",
+    "uri": "https://github.com/open-policy-agent/opa/releases/download/v1.22.4/opa_linux_amd64_static",
+    "sha256": "35e3b352e715e80624ead6c89930d8585f6f7d94cdc409eb2a9fe36620dcccba",
+    "source": "https://github.com/open-policy-agent/opa/releases/tag/v1.22.4"
+  },
+  "historicalRuntime": {
+    "version": "1.4.2",
+    "path": "bin/opa",
+    "status": "HISTORICAL_NOT_FOR_RUNTIME",
+    "advisory": "https://github.com/open-policy-agent/opa/security/advisories/GHSA-g2pf-6v5v-qcc8",
+    "patchedSince": "1.21.3"
+  },
+  "bundle": {
+    "id": "CE-OPA-KERNEL-CANDIDATE-CI",
+    "version": "0.1.0-candidate.17",
+    "type": "snapshot",
+    "policy": {
+      "code": "cko.kernel_candidate_v2",
+      "version": "2",
+      "source": "contracts/cko-governance/opa/kernel_candidate_v2.rego"
+    },
+    "signatureAlgorithm": "RS256",
+    "verificationKeyId": "default",
+    "authority": "ephemeral-ci-test-only",
+    "digestSemantics": {
+      "contextBundleSha256": "SHA256 of domain-separated JSON array containing policy file SHA256 and fixture grant data before digest injection",
+      "archiveSha256": "SHA256 of signed tar.gz bytes; distinct from context bundle digest"
+    },
+    "productionGrants": false,
+    "publication": false
+  },
+  "reconciliation": {
+    "localExisting": "policy_package / policy_rule / policy_decision",
+    "remoteCandidate": "migrations/candidates/20261026_governance_kernel_opa_agents.sql (cko_orch.policy_bundle_artifacts / cko_orch.policy_registry)",
+    "status": "HOLD_NO_DUPLICATE_DATABASE_REGISTRY"
+  }
+}
