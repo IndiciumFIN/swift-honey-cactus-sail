@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "baselineCommit": "9599aa8a393d7ca29b690d35d0a34ccb366cf1c5",
+  "scope": {
+    "physical": "PUBLIC_BASE_TABLES_ROOT_MIGRATIONS_ONLY",
+    "strictCandidateEntities": [
+      "kernel_manifest_version",
+      "policy_rule_version",
+      "policy_bundle_version",
+      "policy_bundle_version_member",
+      "kernel_manifest_bundle_binding",
+      "kernel_validator_version",
+      "kernel_validator_run_evidence",
+      "work_order_identity_candidate",
+      "work_order_candidate_version",
+      "work_order_approval_candidate",
+      "work_order_approval_review",
+      "opa_artifact_binding_candidate",
+      "kernel_validator_attestation_candidate"
+    ],
+    "expectedCandidateColumns": 143
+  },
+  "sourceAuthority": {
+    "physical": "pg_catalog/information_schema",
+    "semantic": "schema_entity/schema_column/schema_relation/data_specification/metadata_element",
+    "static": "src/lib/metamodel.ts (partial projection)"
+  },
+  "approval": false,
+  "execution": false,
+  "publication": false,
+  "remoteVerified": false,
+  "limitations": [
+    "legacy/static projection is partial; global differences reported, not auto-approved",
+    "schema_relation stores first pair and full tuple in definition",
+    "contract semantic equivalence not inferred",
+    "maximum cardinality from PK/UNIQUE constraints",
+    "no remote census"
+  ]
+}

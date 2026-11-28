@@ -21,7 +21,8 @@ test("restricted diagnostic refuses incorrect role, shared dev identity, and nev
 test("PGlite: actual role reads diagnostic, rejects subscriber, revocation, raw data and writes; restores transaction role",async()=>{
  const {db}=await openMigrated();
  try{
-  await db.exec(`insert into member(user_id,role) values ('diag35-admin','admin'),('diag35-subscriber','subscriber');
+  await db.exec(`insert into "user"(id,name,email,"emailVerified") values ('diag35-admin','Admin fixture','diag35-admin@example.invalid',false),('diag35-subscriber','Subscriber fixture','diag35-subscriber@example.invalid',false);
+   insert into member(user_id,role) values ('diag35-admin','admin'),('diag35-subscriber','subscriber');
    insert into kernel_order(id,title) values ('diag35-order','fixture');
    insert into kernel_manifest(order_id) values ('diag35-order');
    insert into kernel_manifest_version(order_id,version,payload) values ('diag35-order',1,convert_to('fixture','UTF8'));`);
