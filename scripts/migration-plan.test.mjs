@@ -10,7 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { isMigrationFile, migrationName, pendingMigrations } from "./migration-plan.mjs";
+import { assertRemoteMigrationPlanSafe, isMigrationFile, migrationName, pendingMigrations } from "./migration-plan.mjs";
 import { projectRoot } from "./with-app-env.mjs";
 
 const AUTH_MIGRATION = "0001_auth.sql";
@@ -108,4 +108,20 @@ test("the copy check reads both files and catches an edit", () => {
   writeFileSync(join(root, "migrations", AUTH_MIGRATION), "create table t (x int);\n");
   const drifted = authSchemaCopy(root);
   assert.notEqual(drifted.copy, drifted.source);
+});
+
+
+test("remote plan blocks both unresolved historical migrations before writes", () => {
+  const paths = ["0102_acervo_menu.sql", "0103_acervo_hubs.sql", "0111_validate_screen_dest.sql"];
+  assert.throws(() => assertRemoteMigrationPlanSafe(paths, []), /REMOTE_MIGRATION_HOLD.*0102.*0103/);
+  assert.throws(() => assertRemoteMigrationPlanSafe(paths, [paths[0]]), /REMOTE_MIGRATION_HOLD.*0103/);
+  assert.throws(() => assertRemoteMigrationPlanSafe(paths, [paths[1]]), /REMOTE_MIGRATION_HOLD.*0102/);
+  assert.doesNotThrow(() => assertRemoteMigrationPlanSafe(paths, paths.slice(0, 2)));
+  assert.deepEqual(pendingMigrations(paths, paths.slice(0, 2)).map(item => item.name), [paths[2]]);
+});
+
+test("remote migration preflight runs before ledger creation and transaction writes", () => {
+  const code = readFileSync(join(projectRoot(), "scripts/migrate.mjs"), "utf8");
+  const check = code.indexOf("assertRemoteMigrationPlanSafe(entries, applied)");
+  assert.ok(check >= 0 && check < code.indexOf("CREATE TABLE IF NOT EXISTS _migrations") && check < code.indexOf('client.query("BEGIN")'));
 });

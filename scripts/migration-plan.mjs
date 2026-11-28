@@ -44,3 +44,15 @@ export function pendingMigrations(paths, applied) {
     .sort((a, b) => a.name.localeCompare(b.name))
     .filter(({ name }) => !done.has(name));
 }
+
+/** Historical DDL with unresolved Squawk findings must never be newly applied remotely.
+ * Already recorded filenames are not replayed; this does not certify their bytes or safety.
+ * @param {Iterable<string>} paths
+ * @param {Iterable<string>} applied
+ * @returns {void}
+ */
+export function assertRemoteMigrationPlanSafe(paths, applied) {
+  const hold = new Set(["0102_acervo_menu.sql", "0103_acervo_hubs.sql"]);
+  const blocked = pendingMigrations(paths, applied).filter(({ name }) => hold.has(name));
+  if (blocked.length) throw new Error("REMOTE_MIGRATION_HOLD: " + blocked.map(({ name }) => name).join(", ") + "; reconcile deployment history and locking plan before remote application");
+}

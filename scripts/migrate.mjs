@@ -16,7 +16,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import pg from "pg";
-import { pendingMigrations } from "./migration-plan.mjs";
+import { assertRemoteMigrationPlanSafe, pendingMigrations } from "./migration-plan.mjs";
 
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
@@ -45,11 +45,15 @@ async function main() {
   const pool = new pg.Pool({ connectionString: databaseUrl, max: 1 });
   const client = await pool.connect();
   try {
+    // Read-only preflight before any migration or ledger DDL. Unknown history
+    // must not be interpreted as permission to apply historical unsafe DDL.
+    const ledger = await client.query("SELECT to_regclass('_migrations') IS NOT NULL AS present");
+    const applied = ledger.rows[0]?.present
+      ? (await client.query("SELECT name FROM _migrations")).rows.map((r) => r.name)
+      : [];
+    assertRemoteMigrationPlanSafe(entries, applied);
     await client.query(
       "CREATE TABLE IF NOT EXISTS _migrations (name TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now())",
-    );
-    const applied = (await client.query("SELECT name FROM _migrations")).rows.map(
-      (r) => r.name,
     );
 
     let count = 0;
