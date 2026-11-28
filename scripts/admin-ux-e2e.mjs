@@ -82,3 +82,9 @@ try {
 } finally {
   await browser.close();
 }
+
+// Run the authenticated local journey in a separate process, with independent in-memory DB.
+const {spawnSync}=await import("node:child_process");
+const result=spawnSync(process.execPath,["scripts/admin-m03-e2e.mjs"],{stdio:"inherit"});
+if(result.error)throw result.error;
+assert.equal(result.status,0,"M03 authenticated local E2E failed");
