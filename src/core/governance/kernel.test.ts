@@ -102,13 +102,13 @@ describe("governance kernel — fail-closed local gate", () => {
       { id: "schema", run: async () => { throw new Error("offline"); } }, validators[1],
     ])).reason, "validator-error:schema");
   });
-  it("admits ONLY a fully scoped positive evaluation and records decision ID", async () => {
+  it("keeps fully scoped local evaluation on HOLD and never grants deployment", async () => {
     assert.deepEqual(await assess(), {
-      outcome: "admit", reason: "independent-approval-policy-and-validators-passed",
-      evidenceHash: hash, policyDecisionRef: "opa-decision-001",
+      outcome: "hold", reason: "legacy-positive-candidate-requires-v2",
+      evidenceHash: hash,
     });
     assert.equal(canPreview(makeManifest()), true);
-    assert.equal(canDeploy(makeManifest()), true);
+    assert.equal(canDeploy(makeManifest()), false);
   });
   it("never treats production as an eligible preview artifact", () => {
     const manifest = makeManifest(); manifest.state = "prod";
@@ -134,7 +134,7 @@ describe("governance kernel — current evidence only", () => {
       assert.deepEqual(request.activePolicies.map(p=>p.code),order.policySet);
       return policy(request);
     });
-    assert.equal(result.outcome,"admit");
+    assert.equal(result.outcome,"hold");
   });
   it("a later rejection or HOLD, ambiguous timestamp or stale manifest cannot admit", async () => {
     for (const decision of ["rejected","hold","approved"] as const) {

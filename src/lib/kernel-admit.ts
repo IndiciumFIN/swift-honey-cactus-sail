@@ -33,6 +33,7 @@ export type AdmitDecision = {
   reason: string;
 };
 
+/** Legacy diagnostic only. HMAC is not the V2 admission authority. */
 export function admit(input: AdmitInput): AdmitDecision {
   if (!input.workOrderId) return { outcome: "reject", reason: "work-order-missing-id" };
   if (!Array.isArray(input.policyCodes) || input.policyCodes.length === 0 || input.policyCodes.some(code => typeof code !== "string" || !code.trim() || code !== code.trim())) return { outcome: "reject", reason: "policy-set-required" };
@@ -67,21 +68,13 @@ export function admit(input: AdmitInput): AdmitDecision {
     return { outcome: "hold", reason: "human-approval-required" };
   }
 
-  return { outcome: "admit", reason: "policy-validator-and-human" };
+  return { outcome: "hold", reason: "legacy-positive-candidate-requires-v2" };
 }
 
-export function manifestStatus(decision: AdmitDecision, approverId: string | null) {
-  if (decision.outcome !== "admit" || !approverId || approverId === "kernel") {
-    return { status: "draft" as const, approvedBy: null };
-  }
-  return { status: "approved" as const, approvedBy: approverId };
+/** Compatibility helper: never promotes a legacy decision, including fabricated admit. */
+export function manifestStatus(_decision: AdmitDecision, _approverId: string | null) {
+  return { status: "draft" as const, approvedBy: null };
 }
-
-const orderStatus = {
-  reject: "rejeitada",
-  hold: "em_espera",
-  admit: "admitida",
-} as const;
 
 export async function admitOrder(
   sql: Sql,
@@ -101,6 +94,8 @@ export async function admitOrder(
   );
   const order = orders[0];
   if (!order) return { outcome: "reject" as const, reason: "work-order-missing-id" };
+  if (order.status !== "aberta" && order.status !== "em_espera")
+    return { outcome: "hold" as const, reason: "legacy-terminal-order-preserved" };
 
   const rules = await sql.query<{ code: string; active: boolean | string; effect: "allow" | "deny" }>(
     `select rule.id as code, package.status = 'ativo' as active, rule.effect
@@ -126,7 +121,9 @@ export async function admitOrder(
     policySignature: proof?.policySignature ?? null,
     signatureKey: trustedSignatureKey ?? null,
   });
-  const manifest = manifestStatus(decision, order.approver_id);
+  // Never create a positive legacy state, even if a future evaluator regresses.
+  const safeDecision: AdmitDecision = decision.outcome === "admit"
+    ? { outcome: "hold", reason: "legacy-positive-candidate-requires-v2" } : decision;
   // Both writes succeed or neither does. Compare the order snapshot before
   // writing; a concurrently changed order requires reevaluation. This does
   // not yet lock or version the linked policy and validator rows.
@@ -145,10 +142,10 @@ export async function admitOrder(
      on conflict (order_id) do update
      set status = excluded.status, approved_by = excluded.approved_by
      returning order_id`,
-    [orderId, orderStatus[decision.outcome], decision.reason,
-      manifest.status === "approved" ? "aprovado" : "rascunho", manifest.approvedBy,
+    [orderId, safeDecision.outcome === "reject" ? "rejeitada" : "em_espera", safeDecision.reason,
+      "rascunho", null,
       order.status, order.owner_id, order.approver_id, on(order.execution_requested)],
   );
   if (persisted.length !== 1) return { outcome: "hold" as const, reason: "order-snapshot-changed" };
-  return decision;
+  return safeDecision;
 }

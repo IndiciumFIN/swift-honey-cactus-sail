@@ -20,7 +20,7 @@ const uniqueNames = (values: unknown): values is string[] =>
 const sameSet = (left: string[], right: string[]) =>
   left.length === right.length && left.every(value => right.includes(value));
 
-/** Local admission check only; it cannot authorize deployment or remote execution.
+/** Legacy local diagnostic only; it cannot admit or authorize deployment.
  * The supplied evaluator is not a substitute for authenticated server-side OPA.
  */
 export async function evaluateWorkOrder(
@@ -89,10 +89,9 @@ export async function evaluateWorkOrder(
     }
   }
   return {
-    outcome: "admit",
-    reason: "independent-approval-policy-and-validators-passed",
+    outcome: "hold",
+    reason: "legacy-positive-candidate-requires-v2",
     evidenceHash: manifest.hash,
-    policyDecisionRef: assessment.decisionId,
   };
 }
 
@@ -139,7 +138,7 @@ export function canPreview(manifest: Manifest | null): boolean {
     uniqueNames(manifest.policySet) && uniqueNames(manifest.validators);
 }
 
-/** Historical name: only a preview candidate qualifies; production requires a separate gate. */
-export function canDeploy(manifest: Manifest | null): boolean {
-  return canPreview(manifest) && manifest?.state === "preview";
+/** Historical name retained for callers. Preview eligibility is not deployment authority. */
+export function canDeploy(_manifest: Manifest | null): boolean {
+  return false;
 }

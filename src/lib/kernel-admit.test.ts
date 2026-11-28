@@ -73,9 +73,10 @@ test("validador vazio não admite e o kernel não se aprova", () => {
       bundle_signature_verified: false,
     }),
   );
-  assert.equal(admitted.outcome, "admit");
-  assert.equal(admitted.reason, "policy-validator-and-human");
-  assert.deepEqual(manifestStatus(admitted, "admin-1"), { status: "approved", approvedBy: "admin-1" });
+  assert.equal(admitted.outcome, "hold");
+  assert.equal(admitted.reason, "legacy-positive-candidate-requires-v2");
+  assert.deepEqual(manifestStatus(admitted, "admin-1"), { status: "draft", approvedBy: null });
+  assert.deepEqual(manifestStatus({outcome:"admit",reason:"forged"}, "admin-1"), {status:"draft",approvedBy:null});
 });
 
 test("booleano do chamador não verifica a assinatura; forja e payload adulterado rejeitam", () => {
@@ -120,7 +121,7 @@ test("booleano do chamador não verifica a assinatura; forja e payload adulterad
   assert.notEqual(kernelUnsigned.outcome, "admit");
 });
 
-test("assinatura válida admite só com política, validador e pessoa", () => {
+test("assinatura HMAC válida continua candidata mesmo com política, validador e pessoa", () => {
   const valid = admit(
     signed({
       workOrderId: "wo-9",
@@ -134,8 +135,8 @@ test("assinatura válida admite só com política, validador e pessoa", () => {
       ownerId: "autor-9",
     }),
   );
-  assert.equal(valid.outcome, "admit");
-  assert.equal(valid.reason, "policy-validator-and-human");
+  assert.equal(valid.outcome, "hold");
+  assert.equal(valid.reason, "legacy-positive-candidate-requires-v2");
 
   const held = admit(
     signed({
@@ -202,7 +203,7 @@ function proofFor(workOrderId: string, policyCodes: string[], policySignature?: 
   };
 }
 
-test("a admissão grava tabela e não aprova sem validador", async () => {
+test("avaliação legada grava somente HOLD ou rejeição e preserva histórico", async () => {
   const db = new PGlite();
   const base = new URL("../../migrations/", import.meta.url);
   for (const name of ["0006_governance.sql", "0008_canonical.sql", "0025_dictionary.sql", "0026_control_plane.sql", "0027_kernel_admission.sql", "0028_order_policy_rules.sql", "0056_kernel_independente.sql"]) {
@@ -214,17 +215,33 @@ test("a admissão grava tabela e não aprova sem validador", async () => {
       ('wo-vazio', 'Sem validador', 'admin-1', 'autor-1'),
       ('wo-ok', 'Completa', 'admin-1', 'autor-1'),
       ('wo-nega', 'Regra negada', 'admin-1', 'autor-1'),
-      ('wo-forja', 'Assinatura forjada', 'admin-1', 'autor-1');
+      ('wo-forja', 'Assinatura forjada', 'admin-1', 'autor-1'),
+      ('wo-untrusted', 'Sem chave confiável', 'admin-1', 'autor-1'),
+      ('wo-wrong', 'Chave errada', 'admin-1', 'autor-1');
     insert into kernel_order_policy (order_id, package_id, rule_id) values
       ('wo-vazio', 'acesso', 'admin-publica-idioma'),
       ('wo-ok', 'acesso', 'admin-publica-idioma'),
       ('wo-nega', 'acesso', 'agente-nao-publica'),
-      ('wo-forja', 'acesso', 'admin-publica-idioma');
+      ('wo-forja', 'acesso', 'admin-publica-idioma'),
+      ('wo-untrusted', 'acesso', 'admin-publica-idioma'),
+      ('wo-wrong', 'acesso', 'admin-publica-idioma');
     insert into kernel_validator (order_id, id, passed, note) values
       ('wo-ok', 'forma', true, 'Conferido'),
       ('wo-nega', 'forma', true, 'Conferido'),
-      ('wo-forja', 'forma', true, 'Conferido');
+      ('wo-forja', 'forma', true, 'Conferido'),
+      ('wo-untrusted', 'forma', true, 'Conferido'),
+      ('wo-wrong', 'forma', true, 'Conferido');
   `);
+  // Historical positive rows are retained; new positive states are blocked.
+  await db.exec(`insert into kernel_order(id,title,owner_id,approver_id,status) values
+    ('wo-historical','Historical','autor-1','admin-1','admitida');
+    insert into kernel_manifest(order_id,status,approved_by) values ('wo-historical','aprovado','admin-1');`);
+  await db.exec(await readFile(new URL("0126_kernel_legacy_hold.sql",base),"utf8"));
+  assert.deepEqual(await admitOrder(sql,"wo-historical"),{outcome:"hold",reason:"legacy-terminal-order-preserved"});
+  assert.equal((await db.query<{status:string}>("select status from kernel_order where id='wo-historical'")).rows[0].status,"admitida");
+  await assert.rejects(db.exec("update kernel_order set status='admitida' where id='wo-ok'"),/kernel_order_candidate_only/);
+  await assert.rejects(db.exec("insert into kernel_manifest(order_id,status,approved_by) values ('wo-ok','aprovado','admin-1')"),/kernel_manifest_candidate_only/);
+  assert.equal((await db.query("select * from kernel_manifest where order_id='wo-ok'")).rows.length,0);
   assert.equal(
     (await admitOrder(sql, "wo-vazio", proofFor("wo-vazio", ["admin-publica-idioma"]), testSecret)).reason,
     "validators-required",
@@ -242,10 +259,10 @@ test("a admissão grava tabela e não aprova sem validador", async () => {
     ).reason,
     "policy-signature-failed",
   );
-  const untrusted = await admitOrder(sql, "wo-ok", proofFor("wo-ok", ["admin-publica-idioma"]));
+  const untrusted = await admitOrder(sql, "wo-untrusted", proofFor("wo-untrusted", ["admin-publica-idioma"]));
   assert.equal(untrusted.reason, "policy-signature-failed", "proof cannot supply its own trust anchor");
-  assert.equal((await admitOrder(sql, "wo-ok", proofFor("wo-ok", ["admin-publica-idioma"]), "wrong-server-test-key")).reason, "policy-signature-failed");
-  assert.equal((await admitOrder(sql, "wo-ok", proofFor("wo-ok", ["admin-publica-idioma"]), testSecret)).outcome, "admit");
+  assert.equal((await admitOrder(sql, "wo-wrong", proofFor("wo-wrong", ["admin-publica-idioma"]), "wrong-server-test-key")).reason, "policy-signature-failed");
+  assert.equal((await admitOrder(sql, "wo-ok", proofFor("wo-ok", ["admin-publica-idioma"]), testSecret)).outcome, "hold");
   const rows = await db.query<{ id: string; status: string; manifest: string; approved_by: string | null }>(`
     select o.id, o.status, m.status as manifest, m.approved_by
     from kernel_order o
@@ -255,9 +272,11 @@ test("a admissão grava tabela e não aprova sem validador", async () => {
   const byId = new Map(rows.rows.map((row) => [row.id, row]));
   assert.equal(byId.get("wo-vazio")?.status, "rejeitada");
   assert.equal(byId.get("wo-vazio")?.manifest, "rascunho");
-  assert.equal(byId.get("wo-ok")?.status, "admitida");
-  assert.equal(byId.get("wo-ok")?.manifest, "aprovado");
-  assert.equal(byId.get("wo-ok")?.approved_by, "admin-1");
+  assert.equal(byId.get("wo-ok")?.status, "em_espera");
+  assert.equal(byId.get("wo-ok")?.manifest, "rascunho");
+  assert.equal(byId.get("wo-ok")?.approved_by, null);
+  assert.equal(byId.get("wo-historical")?.manifest,"aprovado");
+  assert.deepEqual(await admitOrder(sql,"wo-nega",proofFor("wo-nega",["agente-nao-publica"]),testSecret),{outcome:"hold",reason:"legacy-terminal-order-preserved"});
   assert.equal(byId.get("wo-nega")?.approved_by, null);
   assert.equal(byId.get("wo-forja")?.status, "rejeitada");
   assert.equal(byId.get("wo-forja")?.manifest, "rascunho");
