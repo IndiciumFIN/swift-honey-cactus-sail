@@ -115,3 +115,35 @@ describe("governance kernel — fail-closed local gate", () => {
     assert.equal(canDeploy(manifest), false);
   });
 });
+
+
+describe("governance kernel — current evidence only", () => {
+  it("rejects terminal orders and missing WO hash", async () => {
+    for (const status of ["rejected","revoked","closed"] as const) {
+      assert.equal((await assess({...makeOrder(),status})).reason,"work-order-terminal-status");
+    }
+    assert.equal((await assess({...makeOrder(),hash:undefined})).reason,"manifest-integrity-mismatch");
+  });
+  it("rejects ambiguous active policy versions and passes only scoped policies", async () => {
+    const order = makeOrder();
+    const duplicate = {...policies[0],id:"p3",version:"2.0.0"};
+    assert.equal((await evaluateWorkOrder(order,makeManifest(order),[...policies,duplicate],validators,policy)).reason,
+      "ambiguous-policy:policy.require.source");
+    const unrelated: PolicyRule = {...policies[0],id:"extra",code:"unrelated"};
+    const result = await evaluateWorkOrder(order,makeManifest(order),[...policies,unrelated],validators,async request => {
+      assert.deepEqual(request.activePolicies.map(p=>p.code),order.policySet);
+      return policy(request);
+    });
+    assert.equal(result.outcome,"admit");
+  });
+  it("a later rejection or HOLD, ambiguous timestamp or stale manifest cannot admit", async () => {
+    for (const decision of ["rejected","hold","approved"] as const) {
+      const order = makeOrder();
+      order.approvals.push({id:"later",approver:"reviewer",decision,approvedAt:"2026-10-27T12:00:00Z"});
+      assert.equal((await assess(order)).reason,"independent-approval-required");
+    }
+    const order = makeOrder();
+    order.approvals.push({id:"tie",approver:"reviewer",decision:"rejected",approvedAt:timestamp});
+    assert.equal((await assess(order)).reason,"independent-approval-required");
+  });
+});

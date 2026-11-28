@@ -31,21 +31,25 @@ export async function evaluateWorkOrder(
   evaluatePolicy?: PolicyEvaluator,
 ): Promise<KernelDecision> {
   if (!nonempty(workOrder?.id)) return { outcome: "reject", reason: "work-order-missing-id" };
+  if (["rejected", "revoked", "closed"].includes(workOrder.status)) return { outcome: "reject", reason: "work-order-terminal-status" };
+  if (!nonempty(workOrder.owner) || workOrder.owner.trim().toLowerCase() === "kernel") return { outcome: "hold", reason: "independent-approval-required" };
   if (!uniqueNames(workOrder.policySet)) return { outcome: "reject", reason: "policy-set-required" };
   if (!nonempty(workOrder.sourceRef) || !uniqueNames(workOrder.acceptanceCriteria)) {
     return { outcome: "hold", reason: "work-order-source-or-acceptance-missing" };
   }
 
-  const activePolicies = policyRules.filter(rule => rule.active);
-  const missingPolicy = workOrder.policySet.find(code =>
-    !activePolicies.some(rule => rule.code === code && nonempty(rule.version)),
-  );
-  if (missingPolicy) return { outcome: "reject", reason: `inactive-policy:${missingPolicy}` };
+  const activePolicies: PolicyRule[] = [];
+  for (const code of workOrder.policySet) {
+    const matches = policyRules.filter(rule => rule.code === code && rule.active === true);
+    if (matches.length > 1) return { outcome: "reject", reason: `ambiguous-policy:${code}` };
+    if (matches.length !== 1 || !nonempty(matches[0].version)) return { outcome: "reject", reason: `inactive-policy:${code}` };
+    activePolicies.push(matches[0]);
+  }
   if (!manifest) return { outcome: "hold", reason: "manifest-required" };
   if (manifest.serviceOrderId !== workOrder.id) {
     return { outcome: "reject", reason: "manifest-work-order-mismatch" };
   }
-  if (!sha256(manifest.hash) || (workOrder.hash && workOrder.hash !== manifest.hash)) {
+  if (!sha256(manifest.hash) || !sha256(workOrder.hash) || workOrder.hash !== manifest.hash) {
     return { outcome: "reject", reason: "manifest-integrity-mismatch" };
   }
   if (!uniqueNames(manifest.policySet) || !sameSet(manifest.policySet, workOrder.policySet)) {
@@ -97,13 +101,14 @@ function manifestHasIndependentApproval(manifest: Manifest, order: WorkOrder): b
       manifest.approvedBy === "kernel" || manifest.approvedBy === order.owner ||
       manifest.approvedBy !== order.approver || !nonempty(manifest.approvedAt) ||
       Number.isNaN(Date.parse(manifest.approvedAt))) return false;
-  return Array.isArray(order.approvals) && order.approvals.some(approval =>
-    approval.decision === "approved" &&
-    approval.approver === manifest.approvedBy &&
-    approval.approver !== order.owner &&
-    approval.approvedAt === manifest.approvedAt &&
-    nonempty(approval.id),
-  );
+  if (!Array.isArray(order.approvals)) return false;
+  const history = order.approvals.filter(approval => approval.approver === manifest.approvedBy);
+  if (history.length === 0 || !uniqueNames(history.map(approval => approval.id)) ||
+      history.some(approval => !Number.isFinite(Date.parse(approval.approvedAt)))) return false;
+  const latestTime = Math.max(...history.map(approval => Date.parse(approval.approvedAt)));
+  const latest = history.filter(approval => Date.parse(approval.approvedAt) === latestTime);
+  return latest.length === 1 && latest[0].decision === "approved" &&
+    latest[0].approvedAt === manifest.approvedAt;
 }
 
 /** Produces an unapproved candidate; a separate authenticated process must approve it. */

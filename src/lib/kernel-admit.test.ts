@@ -262,6 +262,31 @@ test("a admissão grava tabela e não aprova sem validador", async () => {
   assert.equal(byId.get("wo-forja")?.status, "rejeitada");
   assert.equal(byId.get("wo-forja")?.manifest, "rascunho");
   assert.equal(byId.get("wo-forja")?.approved_by, null);
+
+  // Force failure of the second write. The order update must roll back too.
+  await db.exec(`insert into kernel_order (id,title,approver_id,owner_id)
+    values ('wo-atomic','Atomicidade','admin-1','autor-1');
+    insert into kernel_order_policy (order_id,package_id,rule_id)
+    values ('wo-atomic','acesso','admin-publica-idioma');
+    insert into kernel_validator (order_id,id,passed) values ('wo-atomic','forma',true);
+    alter table kernel_manifest add constraint test_manifest_failure
+      check (order_id <> 'wo-atomic');`);
+  await assert.rejects(admitOrder(sql,"wo-atomic",proofFor("wo-atomic",["admin-publica-idioma"]),testSecret), /test_manifest_failure/);
+  assert.equal((await db.query<{status:string}>("select status from kernel_order where id='wo-atomic'")).rows[0]?.status,"aberta");
+  assert.equal((await db.query("select * from kernel_manifest where order_id='wo-atomic'")).rows.length,0);
+  await db.exec("alter table kernel_manifest drop constraint test_manifest_failure");
+
+  // Simulate a stale decision: an owner change before the atomic write.
+  const stale = asSql(db);
+  const query = stale.query;
+  stale.query = async <T = Record<string, unknown>>(text: string, params: unknown[] = []) => {
+    if (text.startsWith("with changed as")) await db.exec("update kernel_order set owner_id='autor-2' where id='wo-atomic'");
+    return query<T>(text,params);
+  };
+  assert.deepEqual(await admitOrder(stale,"wo-atomic",proofFor("wo-atomic",["admin-publica-idioma"]),testSecret),
+    {outcome:"hold",reason:"order-snapshot-changed"});
+  assert.equal((await db.query("select * from kernel_manifest where order_id='wo-atomic'")).rows.length,0);
+  await db.close();
 });
 
 

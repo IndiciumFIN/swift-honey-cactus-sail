@@ -95,8 +95,8 @@ export async function admitOrder(
   /** Server-owned verifier key, provisioned independently of the proof. */
   trustedSignatureKey?: string | null,
 ) {
-  const orders = await sql.query<{ approver_id: string | null; owner_id: string | null; execution_requested: boolean | string }>(
-    "select approver_id, owner_id, execution_requested from kernel_order where id = $1",
+  const orders = await sql.query<{ approver_id: string | null; owner_id: string | null; execution_requested: boolean | string; status: string }>(
+    "select approver_id, owner_id, execution_requested, status from kernel_order where id = $1",
     [orderId],
   );
   const order = orders[0];
@@ -127,16 +127,28 @@ export async function admitOrder(
     signatureKey: trustedSignatureKey ?? null,
   });
   const manifest = manifestStatus(decision, order.approver_id);
-  await sql.query(
-    "update kernel_order set status = $2, reason = $3 where id = $1",
-    [orderId, orderStatus[decision.outcome], decision.reason],
-  );
-  await sql.query(
-    `insert into kernel_manifest (order_id, status, approved_by)
-     values ($1, $2, $3)
+  // Both writes succeed or neither does. Compare the order snapshot before
+  // writing; a concurrently changed order requires reevaluation. This does
+  // not yet lock or version the linked policy and validator rows.
+  const persisted = await sql.query<{ order_id: string }>(
+    `with changed as (
+       update kernel_order set status = $2, reason = $3
+       where id = $1
+         and status = $6
+         and owner_id is not distinct from $7::text
+         and approver_id is not distinct from $8::text
+         and execution_requested = $9::boolean
+       returning id
+     )
+     insert into kernel_manifest (order_id, status, approved_by)
+     select id, $4, $5 from changed
      on conflict (order_id) do update
-     set status = excluded.status, approved_by = excluded.approved_by`,
-    [orderId, manifest.status === "approved" ? "aprovado" : "rascunho", manifest.approvedBy],
+     set status = excluded.status, approved_by = excluded.approved_by
+     returning order_id`,
+    [orderId, orderStatus[decision.outcome], decision.reason,
+      manifest.status === "approved" ? "aprovado" : "rascunho", manifest.approvedBy,
+      order.status, order.owner_id, order.approver_id, on(order.execution_requested)],
   );
+  if (persisted.length !== 1) return { outcome: "hold" as const, reason: "order-snapshot-changed" };
   return decision;
 }
