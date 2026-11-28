@@ -22,6 +22,12 @@ const run=(args,expectedSuccess=true)=>{
   const result=spawnSync(binary,args,{encoding:"utf8",timeout:30000,maxBuffer:4*1024*1024});
   assert.ifError(result.error);
   assert.equal(result.status===0,expectedSuccess,result.stderr||result.stdout);
+  if(!expectedSuccess){
+    assert.equal(typeof result.status,"number","negative case must exit normally");
+    const diagnostic=(result.stderr??"")+"\n"+(result.stdout??"");
+    assert.doesNotMatch(diagnostic,/unknown flag|unknown command|Usage:/i);
+    assert.match(diagnostic,/signatur|verif|key/i,"negative case must identify signature verification failure");
+  }
   return result.stdout;
 };
 let child;
@@ -47,11 +53,11 @@ try {
   run(["build","--bundle",bundleDir,"--signing-key",privatePath,"--signing-alg","RS256","--output",signed]);
   run(["build","--bundle",bundleDir,"--output",unsigned]);
   const verifyArgs=key=>["--verification-key",key,"--verification-key-id","default","--signing-alg","RS256"];
-  const probe="data.cko.kernel_candidate_v2.bundle_sha256";
-  const verified=JSON.parse(run(["eval","--bundle",signed,...verifyArgs(publicPath),probe]));
-  assert.equal(verified.result[0].expressions[0].value,claimHash);
-  run(["eval","--bundle",signed,...verifyArgs(wrongPath),probe],false);
-  run(["eval","--bundle",unsigned,...verifyArgs(publicPath),probe],false);
+  // eval/test do not verify bundle signatures. Verify with build, then load
+  // the ORIGINAL signed bytes into run --server with the same independent key.
+  run(["build","--bundle",signed,...verifyArgs(publicPath),"--output",join(work,"verified-rebuild.tar.gz")]);
+  run(["build","--bundle",signed,...verifyArgs(wrongPath),"--output",join(work,"wrong-rebuild.tar.gz")],false);
+  run(["build","--bundle",unsigned,...verifyArgs(publicPath),"--output",join(work,"unsigned-rebuild.tar.gz")],false);
   const evidence={status:"CI_FIXTURE_ONLY",runtime:registry.runtime.version,bundleId:b.id,bundleVersion:b.version,
     policySha256:policyHash,contextBundleSha256:claimHash,archiveSha256:hash(readFileSync(signed)),
     signingPublicKeySha256:hash(keyPair.publicKey.export({type:"spki",format:"der"})),
