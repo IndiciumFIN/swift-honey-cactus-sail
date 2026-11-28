@@ -17,6 +17,21 @@
       "value": "64px"
     },
     {
+      "id": "CE-CHROME-BAR",
+      "name": "--chrome-bar",
+      "value": "56px"
+    },
+    {
+      "id": "CE-CHROME-SITE-HEADER",
+      "name": "--chrome-site-header",
+      "value": "60px"
+    },
+    {
+      "id": "CE-CHROME-STACK",
+      "name": "--chrome-stack",
+      "value": "calc(var(--chrome-bar) + var(--chrome-site-header))"
+    },
+    {
       "id": "CE-CHROME-TOTAL",
       "name": "--chrome-total",
       "value": "calc(var(--chrome-utility) + var(--chrome-a11y) + var(--chrome-header))"
@@ -59,7 +74,7 @@
     {
       "id": "CE-CHROME-EMPHASIS-FG",
       "name": "--chrome-emphasis-fg",
-      "value": "#1a3e74"
+      "value": "var(--color-navy)"
     }
   ]
 }

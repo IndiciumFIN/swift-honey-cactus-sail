@@ -10,6 +10,10 @@ export const contractRoutes = [
     "file": "src/routes/$.tsx"
   },
   {
+    "id": "CE-ROUTE-acervo.$hub",
+    "file": "src/routes/acervo.$hub.tsx"
+  },
+  {
     "id": "CE-ROUTE-admin",
     "file": "src/routes/admin.tsx"
   },
@@ -18,12 +22,16 @@ export const contractRoutes = [
     "file": "src/routes/album.tsx"
   },
   {
+    "id": "CE-ROUTE-assinante",
+    "file": "src/routes/assinante.tsx"
+  },
+  {
     "id": "CE-ROUTE-assinante.ferramentas.$slug",
     "file": "src/routes/assinante.ferramentas.$slug.tsx"
   },
   {
-    "id": "CE-ROUTE-assinante",
-    "file": "src/routes/assinante.tsx"
+    "id": "CE-ROUTE-bibliotecas.$slug",
+    "file": "src/routes/bibliotecas.$slug.tsx"
   },
   {
     "id": "CE-ROUTE-bibliotecas.$slug.$object",
@@ -32,10 +40,6 @@ export const contractRoutes = [
   {
     "id": "CE-ROUTE-bibliotecas.$slug.index",
     "file": "src/routes/bibliotecas.$slug.index.tsx"
-  },
-  {
-    "id": "CE-ROUTE-bibliotecas.$slug",
-    "file": "src/routes/bibliotecas.$slug.tsx"
   },
   {
     "id": "CE-ROUTE-bibliotecas.index",
@@ -60,6 +64,10 @@ export const contractRoutes = [
   {
     "id": "CE-ROUTE-calculadoras-trabalhistas",
     "file": "src/routes/calculadoras-trabalhistas.tsx"
+  },
+  {
+    "id": "CE-ROUTE-carreira",
+    "file": "src/routes/carreira.tsx"
   },
   {
     "id": "CE-ROUTE-central-comando",
@@ -114,6 +122,14 @@ export const contractRoutes = [
     "file": "src/routes/index.tsx"
   },
   {
+    "id": "CE-ROUTE-institucional",
+    "file": "src/routes/institucional.tsx"
+  },
+  {
+    "id": "CE-ROUTE-institucional.$hub",
+    "file": "src/routes/institucional.$hub.tsx"
+  },
+  {
     "id": "CE-ROUTE-institucional.$hub.$page",
     "file": "src/routes/institucional.$hub.$page.tsx"
   },
@@ -122,16 +138,12 @@ export const contractRoutes = [
     "file": "src/routes/institucional.$hub.index.tsx"
   },
   {
-    "id": "CE-ROUTE-institucional.$hub",
-    "file": "src/routes/institucional.$hub.tsx"
-  },
-  {
     "id": "CE-ROUTE-institucional.index",
     "file": "src/routes/institucional.index.tsx"
   },
   {
-    "id": "CE-ROUTE-institucional",
-    "file": "src/routes/institucional.tsx"
+    "id": "CE-ROUTE-kids",
+    "file": "src/routes/kids.tsx"
   },
   {
     "id": "CE-ROUTE-kids.$section",
@@ -150,12 +162,12 @@ export const contractRoutes = [
     "file": "src/routes/kids.jogos.tsx"
   },
   {
-    "id": "CE-ROUTE-kids",
-    "file": "src/routes/kids.tsx"
-  },
-  {
     "id": "CE-ROUTE-login",
     "file": "src/routes/login.tsx"
+  },
+  {
+    "id": "CE-ROUTE-modelos",
+    "file": "src/routes/modelos.tsx"
   },
   {
     "id": "CE-ROUTE-modelos.$id",
@@ -164,10 +176,6 @@ export const contractRoutes = [
   {
     "id": "CE-ROUTE-modelos.index",
     "file": "src/routes/modelos.index.tsx"
-  },
-  {
-    "id": "CE-ROUTE-modelos",
-    "file": "src/routes/modelos.tsx"
   },
   {
     "id": "CE-ROUTE-oficina-local",
@@ -180,6 +188,14 @@ export const contractRoutes = [
   {
     "id": "CE-ROUTE-pacote",
     "file": "src/routes/pacote.tsx"
+  },
+  {
+    "id": "CE-ROUTE-recursos.$hub",
+    "file": "src/routes/recursos.$hub.tsx"
+  },
+  {
+    "id": "CE-ROUTE-recursos.index",
+    "file": "src/routes/recursos.index.tsx"
   },
   {
     "id": "CE-ROUTE-residencias",
@@ -454,6 +470,10 @@ export const contractTools = [
 ] as const;
 export const contractComponents = [
   {
+    "id": "CE-COMP-acervo-hub",
+    "file": "src/components/site/acervo-hub.tsx"
+  },
+  {
     "id": "CE-COMP-agent-roster",
     "file": "src/components/site/agent-roster.tsx"
   },
@@ -608,6 +628,18 @@ export const contractChrome = [
     "value": "64px"
   },
   {
+    "id": "CE-CHROME-BAR",
+    "value": "56px"
+  },
+  {
+    "id": "CE-CHROME-SITE-HEADER",
+    "value": "60px"
+  },
+  {
+    "id": "CE-CHROME-STACK",
+    "value": "calc(var(--chrome-bar) + var(--chrome-site-header))"
+  },
+  {
     "id": "CE-CHROME-TOTAL",
     "value": "calc(var(--chrome-utility) + var(--chrome-a11y) + var(--chrome-header))"
   },
@@ -641,7 +673,7 @@ export const contractChrome = [
   },
   {
     "id": "CE-CHROME-EMPHASIS-FG",
-    "value": "#1a3e74"
+    "value": "var(--color-navy)"
   }
 ] as const;
 export const contractArticles = [
@@ -3189,6 +3221,10 @@ export const contractToolBindings = [
   }
 ] as const;
 export const contractToolComponents = [
+  {
+    "id": "CE-COMP-acervo-hub",
+    "component_key": "acervo-hub"
+  },
   {
     "id": "CE-COMP-agent-roster",
     "component_key": "agent-roster"

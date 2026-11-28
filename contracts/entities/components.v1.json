@@ -7,6 +7,10 @@
   "authority": "src/components/site/",
   "items": [
     {
+      "id": "CE-COMP-acervo-hub",
+      "file": "src/components/site/acervo-hub.tsx"
+    },
+    {
       "id": "CE-COMP-agent-roster",
       "file": "src/components/site/agent-roster.tsx"
     },

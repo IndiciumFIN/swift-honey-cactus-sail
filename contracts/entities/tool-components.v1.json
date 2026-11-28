@@ -8,6 +8,14 @@
   "note": "Componentes governados que o Universal Tool Contract referencia (CKO component.schema.json). Reuso do shell existente — FIND-CTR-001 proibe CSS paralelo.",
   "items": [
     {
+      "id": "CE-COMP-acervo-hub",
+      "component_key": "acervo-hub",
+      "owner_module": "src/components/site/acervo-hub.tsx",
+      "semantic_role": "acervo-hub",
+      "reusability_scope": "SITE",
+      "status": "DRAFT"
+    },
+    {
       "id": "CE-COMP-agent-roster",
       "component_key": "agent-roster",
       "owner_module": "src/components/site/agent-roster.tsx",

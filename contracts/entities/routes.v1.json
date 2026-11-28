@@ -11,6 +11,10 @@
       "file": "src/routes/$.tsx"
     },
     {
+      "id": "CE-ROUTE-acervo.$hub",
+      "file": "src/routes/acervo.$hub.tsx"
+    },
+    {
       "id": "CE-ROUTE-admin",
       "file": "src/routes/admin.tsx"
     },
@@ -19,12 +23,16 @@
       "file": "src/routes/album.tsx"
     },
     {
+      "id": "CE-ROUTE-assinante",
+      "file": "src/routes/assinante.tsx"
+    },
+    {
       "id": "CE-ROUTE-assinante.ferramentas.$slug",
       "file": "src/routes/assinante.ferramentas.$slug.tsx"
     },
     {
-      "id": "CE-ROUTE-assinante",
-      "file": "src/routes/assinante.tsx"
+      "id": "CE-ROUTE-bibliotecas.$slug",
+      "file": "src/routes/bibliotecas.$slug.tsx"
     },
     {
       "id": "CE-ROUTE-bibliotecas.$slug.$object",
@@ -33,10 +41,6 @@
     {
       "id": "CE-ROUTE-bibliotecas.$slug.index",
       "file": "src/routes/bibliotecas.$slug.index.tsx"
-    },
-    {
-      "id": "CE-ROUTE-bibliotecas.$slug",
-      "file": "src/routes/bibliotecas.$slug.tsx"
     },
     {
       "id": "CE-ROUTE-bibliotecas.index",
@@ -61,6 +65,10 @@
     {
       "id": "CE-ROUTE-calculadoras-trabalhistas",
       "file": "src/routes/calculadoras-trabalhistas.tsx"
+    },
+    {
+      "id": "CE-ROUTE-carreira",
+      "file": "src/routes/carreira.tsx"
     },
     {
       "id": "CE-ROUTE-central-comando",
@@ -115,6 +123,14 @@
       "file": "src/routes/index.tsx"
     },
     {
+      "id": "CE-ROUTE-institucional",
+      "file": "src/routes/institucional.tsx"
+    },
+    {
+      "id": "CE-ROUTE-institucional.$hub",
+      "file": "src/routes/institucional.$hub.tsx"
+    },
+    {
       "id": "CE-ROUTE-institucional.$hub.$page",
       "file": "src/routes/institucional.$hub.$page.tsx"
     },
@@ -123,16 +139,12 @@
       "file": "src/routes/institucional.$hub.index.tsx"
     },
     {
-      "id": "CE-ROUTE-institucional.$hub",
-      "file": "src/routes/institucional.$hub.tsx"
-    },
-    {
       "id": "CE-ROUTE-institucional.index",
       "file": "src/routes/institucional.index.tsx"
     },
     {
-      "id": "CE-ROUTE-institucional",
-      "file": "src/routes/institucional.tsx"
+      "id": "CE-ROUTE-kids",
+      "file": "src/routes/kids.tsx"
     },
     {
       "id": "CE-ROUTE-kids.$section",
@@ -151,12 +163,12 @@
       "file": "src/routes/kids.jogos.tsx"
     },
     {
-      "id": "CE-ROUTE-kids",
-      "file": "src/routes/kids.tsx"
-    },
-    {
       "id": "CE-ROUTE-login",
       "file": "src/routes/login.tsx"
+    },
+    {
+      "id": "CE-ROUTE-modelos",
+      "file": "src/routes/modelos.tsx"
     },
     {
       "id": "CE-ROUTE-modelos.$id",
@@ -165,10 +177,6 @@
     {
       "id": "CE-ROUTE-modelos.index",
       "file": "src/routes/modelos.index.tsx"
-    },
-    {
-      "id": "CE-ROUTE-modelos",
-      "file": "src/routes/modelos.tsx"
     },
     {
       "id": "CE-ROUTE-oficina-local",
@@ -181,6 +189,14 @@
     {
       "id": "CE-ROUTE-pacote",
       "file": "src/routes/pacote.tsx"
+    },
+    {
+      "id": "CE-ROUTE-recursos.$hub",
+      "file": "src/routes/recursos.$hub.tsx"
+    },
+    {
+      "id": "CE-ROUTE-recursos.index",
+      "file": "src/routes/recursos.index.tsx"
     },
     {
       "id": "CE-ROUTE-residencias",
