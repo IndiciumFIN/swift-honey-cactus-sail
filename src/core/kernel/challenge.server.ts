@@ -8,6 +8,7 @@ import { scopedPolicySha256, verifyScopedPolicyEvidence, SCOPED_POLICY_MAX_AGE_M
   type ScopedPolicyContext, type DetachedEvidenceSignature } from "./crypto.server.ts";
 
 import { resolveTrustedKey } from "./trusted-key.server.ts";
+import type { OpaCandidateEvaluator } from "./opa-candidate.server.ts";
 
 type Query = Pick<Sql, "query">;
 export type Challenge = { context: ScopedPolicyContext; issuedAt: string; expiresAt: string };
@@ -84,4 +85,23 @@ export async function revokePolicyChallenge(sql: Query, nonce: string, actorId: 
     select nonce,'revoked',$2 from kernel_policy_challenge where nonce=$1
     on conflict (nonce) do nothing returning nonce`,[nonce,actorId]);
   return rows.length===1;
+}
+
+
+/** Candidate orchestration only. A server-owned evaluator is required, not a
+ * caller allow flag. The native OPA decision ID is returned for correlation;
+ * durable binding of that ID to the event is a separate pending migration.
+ * consumePolicyChallenge remains a low-level candidate primitive.
+ */
+export async function evaluateAndRecordOpaCandidate(sql: Query, signed: DetachedEvidenceSignature,
+  expected: ScopedPolicyContext, evaluate: OpaCandidateEvaluator): Promise<ChallengeResult & {opaDecisionId?:string}> {
+  try {
+    const context=structuredClone(expected), evidence=structuredClone(signed);
+    const digest=scopedPolicySha256(context);
+    const decision=await evaluate(structuredClone(context));
+    if(decision.allowed!==true||decision.contextSha256!==digest||!decision.opaDecisionId?.trim())
+      return {outcome:"hold",reason:"opa-candidate-denied-or-unverified"};
+    const result=await consumePolicyChallenge(sql,evidence,context);
+    return result.outcome==="recorded-candidate"?{...result,opaDecisionId:decision.opaDecisionId}:result;
+  }catch{return {outcome:"hold",reason:"opa-candidate-evaluation-error"};}
 }

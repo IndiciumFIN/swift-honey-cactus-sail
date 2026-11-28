@@ -3,8 +3,8 @@ import test from "node:test";
 import {readFile} from "node:fs/promises";
 import {generateKeyPairSync} from "node:crypto";
 import {PGlite} from "@electric-sql/pglite";
-import {issuePolicyChallenge,consumePolicyChallenge,revokePolicyChallenge} from "./challenge.server.ts";
-import {sealScopedPolicyEvidence,type ScopedPolicyContext} from "./crypto.server.ts";
+import {issuePolicyChallenge,consumePolicyChallenge,revokePolicyChallenge,evaluateAndRecordOpaCandidate} from "./challenge.server.ts";
+import {sealScopedPolicyEvidence,scopedPolicySha256,type ScopedPolicyContext} from "./crypto.server.ts";
 import {registerTrustedKey,revokeTrustedKey,resolveTrustedKey,canonicalPublicKey} from "./trusted-key.server.ts";
 
 test("candidate challenge ledger: one terminal event, immutable history and no WO admission",async()=>{
@@ -92,7 +92,9 @@ test("candidate challenge ledger: one terminal event, immutable history and no W
     await assert.rejects(asRole("ce_kernel_verifier",s=>s.query("update kernel_trusted_key set key_id='illegal' where key_id='role-key'")),/permission denied|row-level security|KERNEL_KEY_REVOCATION_ONLY/);
     await assert.rejects(asRole("ce_kernel_verifier",s=>revokePolicyChallenge(s,roleChallenge.context.nonce,"verifier")),/permission denied|row-level security/);
     await assert.rejects(asRole("ce_kernel_verifier",s=>revokeTrustedKey(s,"role-key","verifier","bad")),/permission denied|row-level security/);
-    assert.equal((await asRole("ce_kernel_verifier",s=>consumePolicyChallenge(s,roleSigned,roleChallenge.context))).outcome,"recorded-candidate");
+    assert.equal((await asRole("ce_kernel_verifier",s=>evaluateAndRecordOpaCandidate(s,roleSigned,roleChallenge.context,async()=>({allowed:false,reason:"test-denial"})))).outcome,"hold");
+    assert.equal((await asRole("ce_kernel_verifier",s=>evaluateAndRecordOpaCandidate(s,roleSigned,roleChallenge.context,async()=>({allowed:true,opaDecisionId:"test-native-id",contextSha256:"0".repeat(64)})))).outcome,"hold");
+    assert.deepEqual(await asRole("ce_kernel_verifier",s=>evaluateAndRecordOpaCandidate(s,roleSigned,roleChallenge.context,async context=>({allowed:true,opaDecisionId:"test-native-id",contextSha256:scopedPolicySha256(context)}))),{outcome:"recorded-candidate",opaDecisionId:"test-native-id"});
     assert.equal((await asRole("ce_kernel_verifier",s=>consumePolicyChallenge(s,roleSigned,roleChallenge.context))).outcome,"hold");
     const pending=await asRole("ce_kernel_verifier",s=>issuePolicyChallenge(s,{...roleInput,decisionId:"role-pending"}));
     const pendingSigned=sealScopedPolicyEvidence(pending.context,rolePrivate,pending.issuedAt,pending.expiresAt);
