@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "scope": "SQL_REMEDIATION_CANDIDATE_ONLY",
+  "status": "CANDIDATE_HOLD",
+  "baselineCommit": "cb5d387f7f7868b82acaba1aa462da121c6d51ae",
+  "admission": false,
+  "execution": false,
+  "publication": false,
+  "remoteMigrationAuthorized": false,
+  "priorCI": {
+    "main": {
+      "runId": 46142544105,
+      "jobId": 140971472379,
+      "result": "PASS",
+      "passed": 691,
+      "skipped": 8,
+      "failed": 0
+    },
+    "pgtap": {
+      "runId": 46142544086,
+      "jobId": 140971472420,
+      "result": "PASS",
+      "files": 9
+    },
+    "catalog": {
+      "runId": 46142544133,
+      "jobId": 140971472421,
+      "result": "PASS_NO_SET_LOCAL_WARNING_OBSERVED"
+    },
+    "squawk": {
+      "runId": 46142544118,
+      "jobId": 140971472330,
+      "result": "FAIL",
+      "groups": 7,
+      "occurrences": 8
+    }
+  },
+  "baselinePins": [
+    {
+      "path": "migrations/0102_acervo_menu.sql",
+      "gitBlobSha1": "4490bf534d00a908cee864bc4a39b11b3a78f350",
+      "bytes": 11468
+    },
+    {
+      "path": "migrations/0103_acervo_hubs.sql",
+      "gitBlobSha1": "6ca2899956963372512914b6ed4c910dd1474f15",
+      "bytes": 6628
+    },
+    {
+      "path": "migrations/0108_carreira_ferramentas.sql",
+      "gitBlobSha1": "c93271ac16414e3ed1d3aa5afcfaf94fca3afaeb",
+      "bytes": 3261
+    },
+    {
+      "path": "migrations/0111_validate_screen_dest.sql",
+      "gitBlobSha1": "5953832db00ff8b5ed553d87aeb877af7bbb5f89",
+      "bytes": 717
+    },
+    {
+      "path": "migrations/0130_kernel_manifest_version.sql",
+      "gitBlobSha1": "0eec1af44d18fefccb44f9412c38df8354a23b44",
+      "bytes": 4440
+    },
+    {
+      "path": "migrations/0131_policy_bundle_version.sql",
+      "gitBlobSha1": "174b60a9d2b2948d785c92552e5e59870b157ae3",
+      "bytes": 12918
+    },
+    {
+      "path": "migrations/0132_kernel_validator_evidence.sql",
+      "gitBlobSha1": "12d6d5342db8a5185403820844e25c2280638043",
+      "bytes": 10982
+    },
+    {
+      "path": "scripts/migration-plan.mjs",
+      "gitBlobSha1": "cbae4f56aec33c7211c4f7ca539212755ea44d45",
+      "bytes": 2606
+    },
+    {
+      "path": ".github/workflows/tbls.yml",
+      "gitBlobSha1": "e69e1d64036672e254bf8ceba70a215b325ecaea",
+      "bytes": 2087
+    }
+  ],
+  "findings": [
+    {
+      "id": "A28-01",
+      "state": "VERIFIED_IN_CI_SCOPE",
+      "evidence": "catalog run .29, no SET LOCAL warning observed; actual lock durations not measured"
+    },
+    {
+      "id": "A27-12",
+      "state": "VERIFIED_IN_CI_SCOPE",
+      "evidence": "nine pgTAP files and two parser tests pass"
+    },
+    {
+      "id": "A28-02",
+      "state": "PARTIAL_CONTROL_VERIFIED_HOLD",
+      "evidence": "denial boundary passes; positive release registry and historical ledger reconciliation remain absent"
+    },
+    {
+      "id": "A27-04",
+      "state": "OPEN_HOLD",
+      "groups": [
+        {
+          "file": "migrations/0102_acervo_menu.sql",
+          "rule": "constraint-missing-not-valid",
+          "occurrences": 1,
+          "state": "HISTORICAL_HOLD"
+        },
+        {
+          "file": "migrations/0102_acervo_menu.sql",
+          "rule": "require-lock-timeout",
+          "occurrences": 1,
+          "state": "HISTORICAL_HOLD"
+        },
+        {
+          "file": "migrations/0102_acervo_menu.sql",
+          "rule": "require-statement-timeout",
+          "occurrences": 1,
+          "state": "HISTORICAL_HOLD"
+        },
+        {
+          "file": "migrations/0103_acervo_hubs.sql",
+          "rule": "constraint-missing-not-valid",
+          "occurrences": 1,
+          "state": "HISTORICAL_HOLD"
+        },
+        {
+          "file": "migrations/0103_acervo_hubs.sql",
+          "rule": "require-lock-timeout",
+          "occurrences": 1,
+          "state": "HISTORICAL_HOLD"
+        },
+        {
+          "file": "migrations/0103_acervo_hubs.sql",
+          "rule": "require-statement-timeout",
+          "occurrences": 1,
+          "state": "HISTORICAL_HOLD"
+        },
+        {
+          "file": "migrations/0130_kernel_manifest_version.sql",
+          "rule": "prefer-bigint-over-int",
+          "occurrences": 2,
+          "state": "FORWARD_REHEARSAL_COMMITTED_NOT_PROMOTED"
+        }
+      ],
+      "draft": "migrations/candidates/20261128_kernel_manifest_bigint_rehearsal.sql",
+      "test": "scripts/pmokernel-sql-remediation.test.mjs",
+      "acceptance": "Verify populated staging clone, production PostgreSQL version parity, heap/index rewrite and locks, external dependencies and rollback; review and admit separately. Preserve historical file bytes and baseline; no replay on remote."
+    }
+  ]
+}
