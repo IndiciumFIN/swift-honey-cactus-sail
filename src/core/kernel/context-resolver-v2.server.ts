@@ -66,7 +66,19 @@ const key=(p:Policy)=>JSON.stringify([p.packageId,p.ruleId]);
 function unique<T>(xs:T[],id:(x:T)=>string){return new Set(xs.map(id)).size===xs.length;}
 function validPopulation<T>(xs:T[]):boolean{return Array.isArray(xs)&&xs.length<=256;}
 
-export async function resolveCandidateContextV2(sql:Query,orderId:string,verifiedAdminId?:string){
+/** Stable result contract: partial HOLD results intentionally omit diagnostic details. */
+export type CandidateContextDiagnostic=ReturnType<typeof baseResult>&{
+ integrity:"PASS"|"HOLD";
+ blockers:string[];
+ order?:{id:string;status:string;ownerRef:string|null;approverRef:string|null};
+ manifest?:{id:string|null;version:string|null;sha256:string|null};
+ composition?:{packageId:string|null;version:string|null;sha256:string|null;digestMeaning:"COMPOSITION_BYTES_NOT_OPA_CONTEXT_OR_ARCHIVE"};
+ policyCoverage?:{required:number;members:number;missingPolicies:Policy[];extraPolicies:Member[];membersDetail:Member[]};
+ validators?:{id:string;latestVersion:string|null;state:string;runs:Run[]}[];
+ unexpectedRunIds?:string[];
+};
+
+export async function resolveCandidateContextV2(sql:Query,orderId:string,verifiedAdminId?:string):Promise<CandidateContextDiagnostic>{
  const out=baseResult();
  if(!name(orderId))return {...out,integrity:"HOLD" as const,blockers:["INVALID_ORDER_ID"]};
  try{

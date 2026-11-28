@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "scope": "CANDIDATE_19_TO_26_1_TRANSVERSAL_NOT_FULL_REPOSITORY_AUDIT",
+  "baselineCommit": "a75e08e0c254211079fc20b8d5f357cff78cb78a",
+  "baselineTree": "254d4f2009085c6c49e01751cd5e650a92392b17",
+  "baselineTreeEntries": 7376,
+  "status": "CANDIDATE_HOLD",
+  "admission": false,
+  "execution": false,
+  "publication": false,
+  "baselinePins": [
+    {
+      "path": "migrations/0126_kernel_legacy_hold.sql",
+      "gitBlobSha1": "31910bbd17b4da12d0ebd001b9db00efe60554bc",
+      "bytes": 849
+    },
+    {
+      "path": "migrations/0130_kernel_manifest_version.sql",
+      "gitBlobSha1": "0eec1af44d18fefccb44f9412c38df8354a23b44",
+      "bytes": 4440
+    },
+    {
+      "path": "migrations/0131_policy_bundle_version.sql",
+      "gitBlobSha1": "174b60a9d2b2948d785c92552e5e59870b157ae3",
+      "bytes": 12918
+    },
+    {
+      "path": "migrations/0132_kernel_validator_evidence.sql",
+      "gitBlobSha1": "12d6d5342db8a5185403820844e25c2280638043",
+      "bytes": 10982
+    },
+    {
+      "path": "src/core/kernel/context-resolver-v2.server.ts",
+      "gitBlobSha1": "94a0fdb6054c072c2a54f3155f17393314007698",
+      "bytes": 9029
+    },
+    {
+      "path": "src/components/admin/kernel-candidate-desk.tsx",
+      "gitBlobSha1": "ead1a6e3e1f0f31d949207d235aabd48752406e1",
+      "bytes": 6988
+    },
+    {
+      "path": "src/lib/source.functions.ts",
+      "gitBlobSha1": "0a5476d388da1bbcd1451ee6c3efb82377a9bdbf",
+      "bytes": 23567
+    },
+    {
+      "path": "scripts/admin-ux-e2e.mjs",
+      "gitBlobSha1": "2903f05e17c7ac17502bc0d7d517f74a7545aecf",
+      "bytes": 5172
+    },
+    {
+      "path": "src/lib/metamodel.ts",
+      "gitBlobSha1": "ed18298e0240955cf8b7641de8427c4e09aba2d4",
+      "bytes": 6800
+    },
+    {
+      "path": "docs/versionamento/0.1.0-candidate.26.1.md",
+      "gitBlobSha1": "31a6cdc3bc8ed16ae17fa972bb0fc557908294c3",
+      "bytes": 419
+    },
+    {
+      "path": "scripts/kernel-context-resolver-v2.test.mjs",
+      "gitBlobSha1": "2530eef02ae438c7189adef133282b1f00aa454a",
+      "bytes": 6524
+    },
+    {
+      "path": "src/lib/file-binding.test.ts",
+      "gitBlobSha1": "f21edc08a6126ceebe23c95a6bc015c27a3937a2",
+      "bytes": 3482
+    },
+    {
+      "path": "migrations/0134_amarracao_candidate_26.sql",
+      "gitBlobSha1": "b333127a3cbedda92dbe26a122c0ae05d976734e",
+      "bytes": 444
+    },
+    {
+      "path": "scripts/lib/pgtap-result.mjs",
+      "gitBlobSha1": "2275029a9068da1df074dc2f768a30e29b283ee4",
+      "bytes": 174
+    }
+  ],
+  "gateEvidence": [
+    {
+      "runId": 46140842189,
+      "jobId": 140966189077,
+      "result": "FAIL_TYPECHECK",
+      "errors": 12
+    },
+    {
+      "runId": 46140842223,
+      "jobId": 140966189041,
+      "result": "PASS_NAVIGATION_ONLY"
+    },
+    {
+      "runId": 46140818300,
+      "jobId": 140966111719,
+      "result": "FAIL_SQL_LINT_7_GROUPS"
+    },
+    {
+      "runId": 46140818301,
+      "jobId": 140966111776,
+      "result": "PASS_PGTAP_PARENT_26"
+    },
+    {
+      "runId": 46140818324,
+      "result": "PASS_CATALOG_PARENT_26"
+    }
+  ],
+  "candidateTables": [
+    "kernel_manifest_version",
+    "policy_rule_version",
+    "policy_bundle_version",
+    "policy_bundle_version_member",
+    "kernel_manifest_bundle_binding",
+    "kernel_validator_version",
+    "kernel_validator_run_evidence"
+  ],
+  "expectedColumnCount": 65,
+  "findings": [
+    {
+      "id": "A27-01",
+      "severity": "HIGH",
+      "area": "COMPILATION",
+      "state": "CORRECTION_COMMITTED_TEST_PENDING",
+      "fact": "12 TS errors from partial resolver return union and implicit-any callbacks; explicit typed contract, no suppression.",
+      "acceptance": "CI typecheck and main suite"
+    },
+    {
+      "id": "A27-02",
+      "severity": "MEDIUM",
+      "area": "LINEAGE",
+      "state": "CORRECTION_COMMITTED_TEST_PENDING",
+      "fact": "26.1 version doc not included by 0134 file binding migration; add noncanonical binding.",
+      "acceptance": "file-binding.test.ts and pgTAP"
+    },
+    {
+      "id": "A27-03",
+      "severity": "HIGH",
+      "area": "IDENTITY",
+      "state": "CORRECTION_COMMITTED_TEST_PENDING",
+      "fact": "25 integration fixture repaired in 26 but CI stopped before tests; extend integration with actual member admin/subscriber/revocation.",
+      "acceptance": "main integration PGlite"
+    },
+    {
+      "id": "A27-04",
+      "severity": "HIGH",
+      "area": "SQL_LINT",
+      "state": "OPEN_HOLD",
+      "fact": "7 Squawk rule/file groups: six historical 0102/0103, two int occurrences grouped in 0130; no waiver or historical edits.",
+      "acceptance": "forward remediation with lock and dependency analysis; separately govern historical baseline"
+    },
+    {
+      "id": "A27-05",
+      "severity": "HIGH",
+      "area": "AUTHORITY",
+      "state": "OPEN_HOLD",
+      "fact": "WO immutable digest and PMO/Commander/Kernel identity not authoritative; 9 bindings remain HOLD.",
+      "acceptance": "reconcile identity and proof"
+    },
+    {
+      "id": "A27-06",
+      "severity": "HIGH",
+      "area": "APPROVAL",
+      "state": "OPEN_HOLD",
+      "fact": "Actor and approval attestation absent; role references are not authenticated approval.",
+      "acceptance": "authenticated approval registry and transactional revalidation"
+    },
+    {
+      "id": "A27-07",
+      "severity": "HIGH",
+      "area": "OPA",
+      "state": "OPEN_HOLD",
+      "fact": "Composition hash not signed archive or OPA context digest; remote cko_orch mapping and multipackage not proven.",
+      "acceptance": "operational bundle attestation and reconciliation"
+    },
+    {
+      "id": "A27-08",
+      "severity": "HIGH",
+      "area": "EVIDENCE",
+      "state": "OPEN_HOLD",
+      "fact": "Validator result/executor declared; JSONB collapses duplicate keys; retention and sensitive payload policy absent.",
+      "acceptance": "strict decoding, independent execution attestation, retention"
+    },
+    {
+      "id": "A27-09",
+      "severity": "HIGH",
+      "area": "ACCESS",
+      "state": "OPEN_HOLD",
+      "fact": "Admin uses shared application client; no independent least-privilege service role; revocation after SELECT not covered.",
+      "acceptance": "dedicated reader provisioning and end-to-end access test"
+    },
+    {
+      "id": "A27-10",
+      "severity": "MEDIUM",
+      "area": "UI",
+      "state": "OPEN_HOLD",
+      "fact": "Existing admin browser workflow tests navigation /admin and /oficina-local; not M03 diagnostic or authenticated lookup.",
+      "acceptance": "specific M03 desktop/mobile E2E; screenshots and live session validation"
+    },
+    {
+      "id": "A27-11",
+      "severity": "MEDIUM",
+      "area": "METAMODEL",
+      "state": "OPEN_HOLD",
+      "fact": "Persisted dictionary is read by ModelDesk. Static metamodel.ts omits seven candidate tables and repeats legacy kernel entries. Do not create competing authority.",
+      "acceptance": "reconcile static projection consumers and structured schema_relation population"
+    },
+    {
+      "id": "A27-12",
+      "severity": "MEDIUM",
+      "area": "TEST_ASSURANCE",
+      "state": "OPEN_HOLD",
+      "fact": "pgTAP parser recognizes not ok only; does not independently validate TAP plan or zero assertions.",
+      "acceptance": "strengthen TAP parsing and negative harness cases"
+    },
+    {
+      "id": "A27-13",
+      "severity": "MEDIUM",
+      "area": "UI_SCOPE",
+      "state": "OPEN_HOLD",
+      "fact": "Current view resolves latest manifest only; full history/export absent; static 11 FINDs exclude separate R89 candidate.",
+      "acceptance": "history/export and explicit separate candidate view, no invented authority"
+    }
+  ],
+  "notes": "Local audit item IDs, not new canonical FIND/TASK/WO. Corrections pending CI. No remote inspection, no clinical or production assurance."
+}

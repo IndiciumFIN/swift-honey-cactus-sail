@@ -56,6 +56,16 @@ test("PGlite migrated database: latest manifest is read, never fallback to older
   let o=await resolveCandidateContextV2(sql,"resolver25");
   assert.equal(o.manifest.version,"1");assert.equal(o.policyCoverage.required,1);assert.equal(o.policyCoverage.members,1);
   assert.deepEqual(o.blockers,["VALIDATOR_RUN_MISSING:v"]);assert.equal(o.admission,false);
+  // Real persisted role boundary, independent of a client-provided role.
+  await db.exec("insert into member(user_id,role) values ('resolver25-owner','admin'),('resolver25-checker','subscriber')");
+  const admin=await resolveCandidateContextV2(sql,"resolver25","resolver25-owner");
+  assert.equal(admin.order.id,"resolver25");assert.equal(admin.admission,false);
+  const subscriber=await resolveCandidateContextV2(sql,"resolver25","resolver25-checker");
+  assert.deepEqual(subscriber.blockers,["ORDER_NOT_UNIQUELY_LOCATED"]);assert.equal(subscriber.order,undefined);
+  await db.exec("update member set role='subscriber' where user_id='resolver25-owner'");
+  const revoked=await resolveCandidateContextV2(sql,"resolver25","resolver25-owner");
+  assert.deepEqual(revoked.blockers,["ORDER_NOT_UNIQUELY_LOCATED"]);assert.equal(revoked.order,undefined);
+
   await db.exec("insert into kernel_manifest_version(order_id,version,payload,previous_version,previous_sha256) select order_id,2,decode('646566','hex'),1,sha256_hex from kernel_manifest_version where order_id='resolver25' and version=1");
   o=await resolveCandidateContextV2(sql,"resolver25");
   assert.equal(o.manifest.version,"2");assert.ok(o.blockers.includes("MANIFEST_BUNDLE_BINDING_MISSING"));
