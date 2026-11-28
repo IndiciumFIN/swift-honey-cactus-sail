@@ -8,6 +8,8 @@ on:
       - 'scripts/pmokernel-postgres16-rehearsal.sql'
       - 'scripts/pmokernel-history-pins.test.mjs'
       - 'scripts/pmokernel-fk-*.sql'
+      - 'scripts/pmokernel-lock-rehearsal.sh'
+      - 'scripts/pmokernel-volume-rehearsal.sql'
       - '.github/workflows/pmokernel-sql-rehearsal.yml'
   workflow_dispatch:
 permissions:
@@ -71,3 +73,7 @@ jobs:
             psql "$legacy" -X -v ON_ERROR_STOP=1 --single-transaction -f "$file"
           done
           psql "$legacy" -X -v ON_ERROR_STOP=1 -f scripts/pmokernel-fk-legacy-rehearsal.sql
+      - name: Verify actual lock timeout and synthetic volume rehearsal
+        env:
+          PGPASSWORD: ci-only
+        run: bash scripts/pmokernel-lock-rehearsal.sh

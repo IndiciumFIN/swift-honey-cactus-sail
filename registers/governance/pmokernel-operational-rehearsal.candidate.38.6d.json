@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "source": {
+    "commit": "74972ebec2447464795480ea392fdf0e9d9dfe16",
+    "mainRun": 46150508986,
+    "mainJob": 140995900397,
+    "passed": 712,
+    "skipped": 8,
+    "failed": 0,
+    "postgresRun": 46150508874,
+    "postgresJob": 140995900341,
+    "squawkRun": 46150508840,
+    "squawkJob": 140995900332,
+    "historicalGroups": 7,
+    "historicalOccurrences": 8
+  },
+  "relationArtifact": {
+    "id": 15265552390,
+    "zipBytes": 14660,
+    "zipSha256": "264015edab0f8052b35c3c31f37562ed3f8554d82492b5489bc476ded5d412b6",
+    "jsonBytes": 192723,
+    "jsonSha256": "4323a542ab30ad872e3521158e6c3d0a62977c89b6e77391ba6acfa6e25d113c",
+    "independentRetrieval": "PASS",
+    "independentZipHash": "PASS",
+    "independentPayloadHash": "PASS",
+    "physical": 187,
+    "documentary": 192,
+    "composite": 33,
+    "uniquePhysical": 187,
+    "uniqueDocumentary": 192,
+    "cardinalityReview": [],
+    "notValidated": [
+      "kernel_policy_challenge.kernel_challenge_trusted_key_fkey"
+    ],
+    "expiresAt": "2027-02-26T13:37:07Z"
+  },
+  "fkRehearsal": {
+    "clean": "PASS",
+    "legacyOrphan": "DENIED_PRESERVED",
+    "rollback": "PASS",
+    "provenance": "NOT_VERIFIED"
+  },
+  "operational": {
+    "lockTimeout": "PENDING_CI",
+    "volume": {
+      "orders": 1000,
+      "versions": 2000,
+      "status": "PENDING_CI"
+    },
+    "productionClone": false
+  },
+  "remaining": [
+    "real remote ledger and key provenance",
+    "production-equivalent workload and lock measurements",
+    "historical Squawk FAIL",
+    "separate release admission",
+    "consolidated audit"
+  ],
+  "admission": false,
+  "execution": false,
+  "publication": false,
+  "remoteVerified": false
+}
