@@ -80,3 +80,12 @@ test("o segredo é o argumento, não o ambiente nem uma chave no módulo", async
   assert.equal(source.includes("process.env"), false);
   assert.equal(source.includes(secret), false);
 });
+
+
+test("HMAC rejects trailing bytes, non-hex suffix and truncated encoding", () => {
+  const payload = canonicalPolicyPayload(decision);
+  const signature = signPolicyPayload(payload, secret);
+  for (const malformed of [signature+"zz", signature+"0", signature+"\n", " "+signature, signature.slice(0,-1)]) {
+    assert.equal(verifyPolicyPayload(payload, malformed, secret), false);
+  }
+});

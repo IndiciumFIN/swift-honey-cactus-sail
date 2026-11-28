@@ -49,7 +49,7 @@ export function verifyPolicyPayload(
   signature: string | null | undefined,
   secret: string,
 ): boolean {
-  if (!secret || typeof signature !== "string" || signature.length === 0) return false;
+  if (!secret || typeof signature !== "string" || !/^[0-9a-fA-F]{64}$/.test(signature)) return false;
   const expected = hmacSha256(payload, secret);
   const actual = Buffer.from(signature, "hex");
   if (actual.length !== expected.length) return false;

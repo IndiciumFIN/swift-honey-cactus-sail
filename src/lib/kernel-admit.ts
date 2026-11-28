@@ -35,7 +35,8 @@ export type AdmitDecision = {
 
 export function admit(input: AdmitInput): AdmitDecision {
   if (!input.workOrderId) return { outcome: "reject", reason: "work-order-missing-id" };
-  if (input.policyCodes.length === 0) return { outcome: "reject", reason: "policy-set-required" };
+  if (!Array.isArray(input.policyCodes) || input.policyCodes.length === 0 || input.policyCodes.some(code => typeof code !== "string" || !code.trim() || code !== code.trim())) return { outcome: "reject", reason: "policy-set-required" };
+  if (new Set(input.policyCodes).size !== input.policyCodes.length) return { outcome: "reject", reason: "policy-set-ambiguous" };
 
   const signatureOk = verifyAllowDecision(
     { workOrderId: input.workOrderId, policyCodes: input.policyCodes },
@@ -45,13 +46,15 @@ export function admit(input: AdmitInput): AdmitDecision {
   if (!signatureOk) return { outcome: "reject", reason: "policy-signature-failed" };
 
   for (const code of input.policyCodes) {
-    const rule = input.rules.find((item) => item.code === code && item.active);
-    if (!rule) return { outcome: "reject", reason: `inactive-policy:${code}` };
+    const matches = input.rules.filter((item) => item.code === code);
+    if (matches.length > 1) return { outcome: "reject", reason: `ambiguous-policy:${code}` };
+    const rule = matches[0];
+    if (!rule || rule.active !== true) return { outcome: "reject", reason: `inactive-policy:${code}` };
     if (rule.effect !== "allow") return { outcome: "reject", reason: `policy-denied:${code}` };
   }
 
   if (input.validators.length === 0) return { outcome: "reject", reason: "validators-required" };
-  if (input.validators.some((ok) => !ok)) return { outcome: "reject", reason: "validator-failed" };
+  if (input.validators.some((ok) => ok !== true)) return { outcome: "reject", reason: "validator-failed" };
 
   if (input.executionRequested) return { outcome: "reject", reason: "execution-not-authorized" };
 
@@ -84,10 +87,13 @@ export async function admitOrder(
   sql: Sql,
   orderId: string,
   proof?: {
+    /** Deprecated untrusted proof field: never used as verifier key. */
     signatureKey?: string | null;
     policySignature?: string | null;
     bundle_signature_verified?: boolean;
   } | null,
+  /** Server-owned verifier key, provisioned independently of the proof. */
+  trustedSignatureKey?: string | null,
 ) {
   const orders = await sql.query<{ approver_id: string | null; owner_id: string | null; execution_requested: boolean | string }>(
     "select approver_id, owner_id, execution_requested from kernel_order where id = $1",
@@ -118,7 +124,7 @@ export async function admitOrder(
     ownerId: order.owner_id,
     executionRequested: on(order.execution_requested),
     policySignature: proof?.policySignature ?? null,
-    signatureKey: proof?.signatureKey ?? null,
+    signatureKey: trustedSignatureKey ?? null,
   });
   const manifest = manifestStatus(decision, order.approver_id);
   await sql.query(

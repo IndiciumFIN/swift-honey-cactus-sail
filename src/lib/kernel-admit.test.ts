@@ -226,11 +226,11 @@ test("a admissão grava tabela e não aprova sem validador", async () => {
       ('wo-forja', 'forma', true, 'Conferido');
   `);
   assert.equal(
-    (await admitOrder(sql, "wo-vazio", proofFor("wo-vazio", ["admin-publica-idioma"]))).reason,
+    (await admitOrder(sql, "wo-vazio", proofFor("wo-vazio", ["admin-publica-idioma"]), testSecret)).reason,
     "validators-required",
   );
   assert.equal(
-    (await admitOrder(sql, "wo-nega", proofFor("wo-nega", ["agente-nao-publica"]))).reason,
+    (await admitOrder(sql, "wo-nega", proofFor("wo-nega", ["agente-nao-publica"]), testSecret)).reason,
     "policy-denied:agente-nao-publica",
   );
   assert.equal(
@@ -238,11 +238,14 @@ test("a admissão grava tabela e não aprova sem validador", async () => {
       await admitOrder(sql, "wo-forja", {
         ...proofFor("wo-forja", ["admin-publica-idioma"], "deadbeef"),
         bundle_signature_verified: true,
-      })
+      }, testSecret)
     ).reason,
     "policy-signature-failed",
   );
-  assert.equal((await admitOrder(sql, "wo-ok", proofFor("wo-ok", ["admin-publica-idioma"]))).outcome, "admit");
+  const untrusted = await admitOrder(sql, "wo-ok", proofFor("wo-ok", ["admin-publica-idioma"]));
+  assert.equal(untrusted.reason, "policy-signature-failed", "proof cannot supply its own trust anchor");
+  assert.equal((await admitOrder(sql, "wo-ok", proofFor("wo-ok", ["admin-publica-idioma"]), "wrong-server-test-key")).reason, "policy-signature-failed");
+  assert.equal((await admitOrder(sql, "wo-ok", proofFor("wo-ok", ["admin-publica-idioma"]), testSecret)).outcome, "admit");
   const rows = await db.query<{ id: string; status: string; manifest: string; approved_by: string | null }>(`
     select o.id, o.status, m.status as manifest, m.approved_by
     from kernel_order o
@@ -259,4 +262,14 @@ test("a admissão grava tabela e não aprova sem validador", async () => {
   assert.equal(byId.get("wo-forja")?.status, "rejeitada");
   assert.equal(byId.get("wo-forja")?.manifest, "rascunho");
   assert.equal(byId.get("wo-forja")?.approved_by, null);
+});
+
+
+test("duplicate policies and non-boolean validator evidence cannot admit", () => {
+  const base = { workOrderId: "wo-duplicate", policyCodes: ["publicar"], rules: [allow], validators: [true], approverId: "admin-1", ownerId: "autor-1" };
+  assert.equal(admit(signed({...base, policyCodes:["publicar","publicar"]})).reason, "policy-set-ambiguous");
+  for (const rules of [[allow, {...allow, effect:"deny" as const}], [{...allow, effect:"deny" as const}, allow]]) {
+    assert.equal(admit(signed({...base,rules})).reason, "ambiguous-policy:publicar");
+  }
+  assert.equal(admit(signed({...base,validators:["true" as unknown as boolean]})).reason, "validator-failed");
 });
