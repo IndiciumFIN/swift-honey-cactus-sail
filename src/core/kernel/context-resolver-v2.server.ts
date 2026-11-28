@@ -66,11 +66,16 @@ const key=(p:Policy)=>JSON.stringify([p.packageId,p.ruleId]);
 function unique<T>(xs:T[],id:(x:T)=>string){return new Set(xs.map(id)).size===xs.length;}
 function validPopulation<T>(xs:T[]):boolean{return Array.isArray(xs)&&xs.length<=256;}
 
-export async function resolveCandidateContextV2(sql:Query,orderId:string){
+export async function resolveCandidateContextV2(sql:Query,orderId:string,verifiedAdminId?:string){
  const out=baseResult();
  if(!name(orderId))return {...out,integrity:"HOLD" as const,blockers:["INVALID_ORDER_ID"]};
  try{
-  const rows=await sql.query<Snapshot>(QUERY,[orderId]);
+  // Optional administrative boundary: same statement snapshot as diagnostic rows.
+  if(verifiedAdminId!==undefined&&(!name(verifiedAdminId)||verifiedAdminId==="dev-user"))
+   return {...out,integrity:"HOLD" as const,blockers:["ADMIN_SESSION_REQUIRED"]};
+  const rows=verifiedAdminId===undefined
+   ?await sql.query<Snapshot>(QUERY,[orderId])
+   :await sql.query<Snapshot>(QUERY+" and exists (select 1 from public.member me where me.user_id=$2 and me.role='admin')",[orderId,verifiedAdminId]);
   if(rows.length!==1||rows[0].orderId!==orderId)
    return {...out,integrity:"HOLD" as const,blockers:["ORDER_NOT_UNIQUELY_LOCATED"]};
   const s=rows[0],blockers:string[]=[];

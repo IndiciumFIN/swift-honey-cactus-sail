@@ -37,7 +37,10 @@ test("PGlite migrated database: latest manifest is read, never fallback to older
  const {db}=await openMigrated();
  try{
   const sql={query:async(q,p)=>(await db.query(q,p)).rows};
-  await db.exec(`insert into kernel_order(id,title,owner_id,approver_id) values ('resolver25','fixture','owner','checker');
+  await db.exec(`insert into "user"(id,name,email,"emailVerified") values
+    ('resolver25-owner','Fixture owner','resolver25-owner@example.invalid',false),
+    ('resolver25-checker','Fixture reviewer','resolver25-checker@example.invalid',false);
+   insert into kernel_order(id,title,owner_id,approver_id) values ('resolver25','fixture','resolver25-owner','resolver25-checker');
    insert into kernel_manifest(order_id) values ('resolver25');
    insert into kernel_manifest_version(order_id,version,payload) values ('resolver25',1,decode('616263','hex'));
    insert into policy_package(id,title,status) values ('resolver25','fixture','rascunho');
@@ -58,4 +61,13 @@ test("PGlite migrated database: latest manifest is read, never fallback to older
   assert.equal(o.manifest.version,"2");assert.ok(o.blockers.includes("MANIFEST_BUNDLE_BINDING_MISSING"));
   assert.equal(o.composition.version,null);assert.equal(o.scopedContextIssued,false);
  }finally{await db.close();}
+});
+
+test("admin read scopes the diagnostic SELECT and rejects shared dev identity",async()=>{
+ let calls=0;
+ const sql={query:async(q,p)=>{calls++;assert.match(q,/exists \(select 1 from public\.member/);assert.deepEqual(p,["WO","verified-user"]);return [];}};
+ const denied=await resolveCandidateContextV2(sql,"WO","dev-user");
+ assert.equal(denied.blockers[0],"ADMIN_SESSION_REQUIRED");assert.equal(calls,0);
+ const absent=await resolveCandidateContextV2(sql,"WO","verified-user");
+ assert.equal(absent.blockers[0],"ORDER_NOT_UNIQUELY_LOCATED");assert.equal(calls,1);assert.equal(absent.admission,false);
 });

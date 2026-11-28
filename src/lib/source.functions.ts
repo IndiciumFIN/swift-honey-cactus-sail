@@ -273,6 +273,32 @@ export const setMemberRole = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+/** Candidate diagnostic only: no mutation, signing, remote execution or grant. */
+export const readKernelCandidateDiagnostic = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .inputValidator((orderId: string) => {
+    if (typeof orderId !== "string" || !orderId || orderId.length > 200 || orderId.trim() !== orderId || /[\u0000-\u001f\u007f]/.test(orderId))
+      throw new Error("Identificador de ordem inválido.");
+    return orderId;
+  })
+  .handler(async ({ data, context }) => {
+    // authMiddleware also supports a shared local dev fallback. This diagnostic does not.
+    if (!context.userId || context.userId === "dev-user") throw new Error("Sessão administrativa autenticada necessária.");
+    const sql = await sqlClient();
+    await requireAdmin(sql, context.userId);
+    const { resolveCandidateContextV2 } = await import("@/core/kernel/context-resolver-v2.server");
+    const result = await resolveCandidateContextV2(sql, data, context.userId);
+    // Explicit allowlist, no owner/approver identity, raw evidence or challenge material.
+    return {
+      status: result.status, integrity: result.integrity, authority: result.authority,
+      admission: false as const, execution: false as const, publication: false as const,
+      blockers: result.blockers, authorityGaps: result.authorityGaps,
+      order: result.order ? { id: result.order.id, status: result.order.status } : null,
+      manifest: result.manifest ?? null, composition: result.composition ?? null,
+      policyCoverage: result.policyCoverage ?? null, validators: result.validators ?? [],
+    };
+  });
+
 export const readGovernance = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async ({ context }) => {
