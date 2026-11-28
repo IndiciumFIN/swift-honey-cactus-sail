@@ -1,0 +1,1470 @@
+{
+  "schemaVersion": 1,
+  "planVersion": "2.0",
+  "planId": "AUD-PMOKERNEL-038.7",
+  "idNature": "planning identifier only, not admitted WO or canonical source ID",
+  "status": "CANDIDATE_PLAN_DOCUMENTED_NOT_EXECUTED",
+  "scope": "REPOSITORY_WIDE_AND_RUNTIME_WHERE_AUTHORIZED",
+  "repository": "IndiciumFIN/swift-honey-cactus-sail",
+  "branch": "main",
+  "baseline": {
+    "prePlanCommit": "5fd157f9562fe774161eec9386dd32bac8a41788",
+    "technicalImplementationCommit": "422c19d4c0e63f1fef7bac9e8c414b349986545a",
+    "mainCi": 46152405400,
+    "populationStatus": "PRELIMINARY_RECONCILE_AND_FREEZE_IN_38.7a",
+    "trackedBlobs": 6876,
+    "numberedRootMigrations": 158,
+    "firstMigration": "migrations/0001_auth.sql",
+    "lastMigration": "migrations/0159_amarracao_candidate_38_6f.sql",
+    "numberGap": [
+      86
+    ],
+    "numberGapStatus": "INVESTIGATE_NOT_FINDING",
+    "tables": 187,
+    "columns": 1255,
+    "specifications": 1255,
+    "derivedSpecifications": 952,
+    "metadata": 1255,
+    "fk": 187,
+    "validatedFk": 187,
+    "relations": 192,
+    "compositeFk": 33,
+    "constraints": 1825,
+    "indexes": 238,
+    "triggers": 216,
+    "rlsTables": 18,
+    "rlsPolicies": 24,
+    "tableGrants": 1318,
+    "diagnosticColumnGrants": 49,
+    "testsPass": 712,
+    "testsSkip": 8,
+    "contractsPaths": 779,
+    "scriptsPaths": 336,
+    "registersPaths": 357,
+    "treeTruncated": false,
+    "planFilesExcludedFromPrePlanCount": true
+  },
+  "normative": {
+    "rule": "SEM INFERÊNCIA NORMATIVA: nenhum requisito, achado de não conformidade ou PASS normativo sem texto primário autorizado, pinpoint exato, versão/vigência, aplicabilidade documentada e evidência objetiva. Hipóteses e boas práticas não são requisitos.",
+    "catalogRef": "registers/governance/transversal-standards-candidates.v1.json",
+    "asOf": "2026-10-24",
+    "catalogHistoricalSummary": {
+      "actualDocumentBytesArchived": 25,
+      "additionalReferencesIdentified": 28,
+      "applicableCandidates": 46,
+      "complianceAssessed": 0,
+      "currentActiveReferences": 46,
+      "excludedFromActiveInventory": 1,
+      "fullNormativeTextVerified": 0,
+      "legalApplicabilityAssessed": 0,
+      "metadataOnlyApplicableCandidates": 21,
+      "metadataVerified": 18,
+      "reconciledWithCKOWorkspace": false,
+      "remainingMetadataOnly": 22,
+      "runtimeGatesDerivedFromNewLawRefs": 0,
+      "sourceCandidatesSchemaValidated": 18,
+      "total": 18
+    },
+    "existingContractRefs": [
+      "contracts/cko-schemas/source.schema.json",
+      "contracts/cko-schemas/applicability.schema.json",
+      "contracts/cko-schemas/audit_evidence.schema.json"
+    ],
+    "existingSourcePaths": [
+      "registers/governance/transversal-source-instances/source/",
+      "registers/governance/transversal-source-instances/public/source/"
+    ],
+    "existingVerificationScripts": [
+      "scripts/verify-transversal-iso-materialization.py",
+      "scripts/verify-transversal-public-materialization.py",
+      "scripts/verify-transversal-public-article-index.py"
+    ],
+    "existingAuditPolicyRef": "registers/governance/audit-policy.v1.json",
+    "existingAuditPolicyLimitation": "Esqueleto com populationStatus TODO e listas vazias; não interpretar ausência de achado como conformidade, limites SEO internos não são obrigações universais.",
+    "sourceClasses": [
+      "LAW_OR_REGULATION",
+      "STANDARD",
+      "FRAMEWORK_OR_GUIDANCE",
+      "TECHNICAL_SPECIFICATION",
+      "APPROVED_INTERNAL_REQUIREMENT",
+      "LICENSE_OR_TERMS"
+    ],
+    "criteriaRequired": [
+      "sourceRef",
+      "officialAuthority",
+      "officialUri",
+      "edition",
+      "effectiveFromOrNotApplicable",
+      "effectiveUntilOrNotApplicable",
+      "jurisdiction",
+      "snapshotRef",
+      "snapshotSha256",
+      "rightsAndPermittedUse",
+      "pinpoint",
+      "exactRequirementOrRightsSafeParaphrase",
+      "applicabilityRef",
+      "applicabilityReason",
+      "objectIds",
+      "assertion",
+      "procedureId",
+      "expectedOutcome",
+      "evidenceRef",
+      "observedOutcome",
+      "reviewLimitations"
+    ],
+    "ruleState": "PLANNED_NOT_EXECUTED",
+    "missingText": "HOLD_SOURCE_UNAVAILABLE",
+    "missingApplicability": "HOLD_APPLICABILITY",
+    "missingEvidence": "HOLD_EVIDENCE",
+    "noCriteria": "NOT_RUN_OR_HOLD",
+    "noNormativeInference": true,
+    "metadataOnlyNeverConformance": true,
+    "internalCriteriaDistinguished": true,
+    "licensedTextNoUnauthorizedReplication": true,
+    "sourceExpansion": "Reconciliar CKO, registros e fontes oficiais adicionais na 38.7a/f; nomes adicionais são consultas de descoberta, não IDs autoritativos, edições nem alegações de aplicabilidade. Não presumir ausência de obrigação por catálogo incompleto."
+  },
+  "directions": [
+    "sequencial",
+    "inverso",
+    "horizontal",
+    "vertical",
+    "relacional",
+    "transversal",
+    "temporal",
+    "semântico",
+    "funcional",
+    "regulatório",
+    "visual",
+    "adversarial"
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "name": "Fundação e arquitetura"
+    },
+    {
+      "id": 2,
+      "name": "Dados e integridade"
+    },
+    {
+      "id": 3,
+      "name": "Governança e controle"
+    },
+    {
+      "id": 4,
+      "name": "Fontes, conhecimento e conteúdo"
+    },
+    {
+      "id": 5,
+      "name": "Processamento e inteligência"
+    },
+    {
+      "id": 6,
+      "name": "Contratos e composição"
+    },
+    {
+      "id": 7,
+      "name": "Experiência e apresentação"
+    },
+    {
+      "id": 8,
+      "name": "Qualidade digital"
+    },
+    {
+      "id": 9,
+      "name": "Segurança e operação"
+    },
+    {
+      "id": 10,
+      "name": "Organização, documentação e conclusão"
+    }
+  ],
+  "domains": [
+    {
+      "id": "A01",
+      "layer": 1,
+      "name": "Sequência de migrations",
+      "phase": "38.7b",
+      "procedure": "Reexecutar cada migration em ordem, catalogar DDL/DML, dependências, delta de catálogo, transações e falhas; origem inversa de cada objeto.",
+      "catalogCandidateRefs": [
+        "TRV-010",
+        "TRV-011",
+        "TRV-013"
+      ],
+      "additionalSourceDiscovery": "PostgreSQL versionado; ISO/IEC/IEEE 12207; documentação Git",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A02",
+      "layer": 1,
+      "name": "Arquitetura e camadas",
+      "phase": "38.7b",
+      "procedure": "Reconciliar limites, dependências, interfaces, ciclos e decomposição; verificar primeira e última camada.",
+      "catalogCandidateRefs": [
+        "TRV-018",
+        "TRV-007"
+      ],
+      "additionalSourceDiscovery": "ISO/IEC/IEEE 42010; OMG MOF",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A03",
+      "layer": 1,
+      "name": "Master Data e Control Plane",
+      "phase": "38.7c",
+      "procedure": "Inventariar autoridades, identidade, vigência, ownership, estados, consumidores, unicidade e bloqueios.",
+      "catalogCandidateRefs": [
+        "TRV-001",
+        "TRV-003",
+        "TRV-004",
+        "TRV-005",
+        "TRV-006"
+      ],
+      "additionalSourceDiscovery": "ISO 8000 partes aplicáveis",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A04",
+      "layer": 1,
+      "name": "Metamodelos",
+      "phase": "38.7c",
+      "procedure": "Comparar metamodelo conceitual, lógico, semântico, físico e projeções; validar relações e versão.",
+      "catalogCandidateRefs": [
+        "TRV-007",
+        "TRV-008"
+      ],
+      "additionalSourceDiscovery": "OMG MOF; ISO/IEC 19508",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A05",
+      "layer": 1,
+      "name": "Dicionários, taxonomias e ontologias",
+      "phase": "38.7c",
+      "procedure": "Verificar definições, domínio, unidade, significado, hierarquia, registro e fonte de cada elemento.",
+      "catalogCandidateRefs": [
+        "TRV-006",
+        "TRV-007",
+        "TRV-008",
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "W3C RDF/SHACL; terminologias oficiais de domínio",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A06",
+      "layer": 1,
+      "name": "Identidades e nomenclaturas",
+      "phase": "38.7c",
+      "procedure": "Testar IDs, namespaces, aliases, chaves naturais, resolução, colisões e versionamento.",
+      "catalogCandidateRefs": [
+        "TRV-005",
+        "TRV-006",
+        "TRV-010"
+      ],
+      "additionalSourceDiscovery": "RFC 3986; convenções internas formalmente aprovadas",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A07",
+      "layer": 2,
+      "name": "Banco físico",
+      "phase": "38.7d",
+      "procedure": "Censo de tabelas, colunas, views, funções, sequences, tipos e catálogo; confronto com contrato e consumidores.",
+      "catalogCandidateRefs": [
+        "TRV-007",
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "PostgreSQL; SQL ISO/IEC 9075 conforme acesso",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A08",
+      "layer": 2,
+      "name": "Normalização e qualidade",
+      "phase": "38.7d",
+      "procedure": "Avaliar dependências funcionais comprovadas e 1FN/2FN/3FN/BCNF aplicável; duplicidades, exatidão, completude e exceções justificadas.",
+      "catalogCandidateRefs": [
+        "TRV-002",
+        "TRV-004",
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "SQL; modelo relacional e requisitos de negócio autorizados",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A09",
+      "layer": 2,
+      "name": "Especificações e tipos",
+      "phase": "38.7c",
+      "procedure": "Revisar as 1255 especificações inclusive 952 derivadas: significado, fonte, precisão, nulabilidade, unidade, limites e correspondência de tipos.",
+      "catalogCandidateRefs": [
+        "TRV-008",
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "JSON Schema; TypeScript; PostgreSQL",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A10",
+      "layer": 2,
+      "name": "Chaves, relações e cardinalidades",
+      "phase": "38.7d",
+      "procedure": "Censo de PK/FK, pares ordenados, 33 compostas, unicidade, nulos, ações, validação e órfãos; testar contra cardinalidade semântica.",
+      "catalogCandidateRefs": [
+        "TRV-007",
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "PostgreSQL; regras de domínio autorizadas",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A11",
+      "layer": 2,
+      "name": "Constraints, índices e triggers",
+      "phase": "38.7d",
+      "procedure": "Revisar finalidade, expressão, cobertura, comportamento positivo/negativo, redundância, segurança e custo.",
+      "catalogCandidateRefs": [
+        "TRV-009",
+        "TRV-013"
+      ],
+      "additionalSourceDiscovery": "PostgreSQL",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A12",
+      "layer": 2,
+      "name": "Amarrações, lineage e reconciliações",
+      "phase": "38.7e",
+      "procedure": "Grafo bidirecional de registros, arquivos, tabelas, contratos e consumidores; órfãos, ciclos e proveniência.",
+      "catalogCandidateRefs": [
+        "TRV-010",
+        "TRV-012"
+      ],
+      "additionalSourceDiscovery": "W3C SHACL; contratos relation e file_binding existentes",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A13",
+      "layer": 3,
+      "name": "Universo normativo e regulatório",
+      "phase": "38.7f",
+      "procedure": "Conferir texto oficial, edição, vigência, jurisdição, escopo e aplicabilidade; atomizar requisitos e rastrear backend até frontend e inverso.",
+      "catalogCandidateRefs": [
+        "TRV-016",
+        "TRV-010"
+      ],
+      "additionalSourceDiscovery": "Legislação oficial setorial e registros CKO",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A14",
+      "layer": 3,
+      "name": "Políticas e regras de negócio",
+      "phase": "38.7i",
+      "procedure": "Reconciliar requisito, política, vigência, proprietário, regra, enforcement, teste e evidência; detectar conflitos e regras sem autoridade.",
+      "catalogCandidateRefs": [
+        "TRV-001",
+        "TRV-016",
+        "TRV-018"
+      ],
+      "additionalSourceDiscovery": "COSO ICIF/ERM; contratos internos aprovados",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A15",
+      "layer": 3,
+      "name": "Policy as Code",
+      "phase": "38.7i",
+      "procedure": "Mapear políticas para implementação executável, entradas, exceções, pontos de enforcement, mudanças, testes e hash.",
+      "catalogCandidateRefs": [
+        "TRV-001",
+        "TRV-013",
+        "TRV-016"
+      ],
+      "additionalSourceDiscovery": "OPA/Rego oficial; NIST SSDF",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A16",
+      "layer": 3,
+      "name": "OPA/Rego",
+      "phase": "38.7i",
+      "procedure": "Testar bundles, digest, assinatura conforme contrato, versão, precedência, deny/default, entrada inválida, replay e ausência de política.",
+      "catalogCandidateRefs": [
+        "TRV-013",
+        "TRV-016"
+      ],
+      "additionalSourceDiscovery": "OPA/Rego oficial",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A17",
+      "layer": 3,
+      "name": "PMO, atividades e Work Orders",
+      "phase": "38.7i",
+      "procedure": "Reconciliar planejamento, tarefas, WO, dependências, status, identidade, aprovações, evidência, decisões e histórico.",
+      "catalogCandidateRefs": [
+        "TRV-018",
+        "TRV-016",
+        "TRV-011"
+      ],
+      "additionalSourceDiscovery": "COSO; COBIT; contratos PMO",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A18",
+      "layer": 3,
+      "name": "Kernel, decisões e bloqueios de anomalias",
+      "phase": "38.7i",
+      "procedure": "Reexecutar matriz de admissão, identidade, manifesto, autorização, revogação, atomicidade, bypass, replay, adulteração e fail-closed.",
+      "catalogCandidateRefs": [
+        "TRV-013",
+        "TRV-016",
+        "TRV-018"
+      ],
+      "additionalSourceDiscovery": "OPA/Rego; contratos Kernel",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A19",
+      "layer": 4,
+      "name": "CKO e conteúdo canônico",
+      "phase": "38.7g",
+      "procedure": "Inventariar objetos, fontes, átomos, claims, revisões, domínio, relações, versões e publicação; confrontar planejado e implementado.",
+      "catalogCandidateRefs": [
+        "TRV-004",
+        "TRV-009",
+        "TRV-010"
+      ],
+      "additionalSourceDiscovery": "Normativos clínicos e educacionais oficiais por domínio",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A20",
+      "layer": 4,
+      "name": "Direitos autorais e licenciamento",
+      "phase": "38.7f",
+      "procedure": "Rastrear titular, licença, termos, atribuição, derivação, tradução, OCR, imagens, ícones, fontes, código, dados, IA e outputs; verificar bloqueios.",
+      "catalogCandidateRefs": [
+        "TRV-010",
+        "TRV-011"
+      ],
+      "additionalSourceDiscovery": "Lei 9.610/1998; Lei 9.609/1998; Lei 9.279/1996; textos de licença; SPDX",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A21",
+      "layer": 4,
+      "name": "Fontes oficiais e evidências",
+      "phase": "38.7f",
+      "procedure": "Validar autoridade, versão, snapshot, hash, locator, vigência, acesso e direitos; distinguir documento, metadado e cláusula.",
+      "catalogCandidateRefs": [
+        "TRV-010",
+        "TRV-011",
+        "TRV-012"
+      ],
+      "additionalSourceDiscovery": "W3C PROV; fontes oficiais",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A22",
+      "layer": 4,
+      "name": "Aquisição, ingestão e coleta",
+      "phase": "38.7g",
+      "procedure": "Testar autorização, origem, formatos, integridade, malware, deduplicação, idempotência, mudanças e falhas.",
+      "catalogCandidateRefs": [
+        "TRV-009",
+        "TRV-010",
+        "TRV-013"
+      ],
+      "additionalSourceDiscovery": "Termos de uso; especificações de formatos e APIs",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A23",
+      "layer": 4,
+      "name": "OCR e parsers",
+      "phase": "38.7g",
+      "procedure": "Confrontar original com extração: páginas, offsets, tabelas, unidades, símbolos, precisão, campos faltantes, confiança e bloqueio; formatos suportados e inválidos.",
+      "catalogCandidateRefs": [
+        "TRV-002",
+        "TRV-009",
+        "TRV-010"
+      ],
+      "additionalSourceDiscovery": "Documentação OCR/parser; requisitos de formato; direitos autorais",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A24",
+      "layer": 4,
+      "name": "Extração, classificação e atomização",
+      "phase": "38.7g",
+      "procedure": "Confrontar cada átomo e claim com trecho fonte; checar contexto, hierarquia, vigência, significado, completude e não duplicação.",
+      "catalogCandidateRefs": [
+        "TRV-004",
+        "TRV-008",
+        "TRV-009",
+        "TRV-010"
+      ],
+      "additionalSourceDiscovery": "Normativo-fonte, contratos CKO",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A25",
+      "layer": 5,
+      "name": "Agentes e Agent as Code",
+      "phase": "38.7h",
+      "procedure": "Identidade, instruções, versões, ferramentas, memória, autoridade, limites, prompt injection, revogação, supervisão e evidências.",
+      "catalogCandidateRefs": [
+        "TRV-017",
+        "TRV-013",
+        "TRV-010"
+      ],
+      "additionalSourceDiscovery": "ISO/IEC 23894; NIST AI RMF; OWASP agentes",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A26",
+      "layer": 5,
+      "name": "Engines de processamento",
+      "phase": "38.7h",
+      "procedure": "Inventário de entradas/saídas, determinismo, idempotência, estado, concorrência, dependências, erros, equivalência e reutilização.",
+      "catalogCandidateRefs": [
+        "TRV-009",
+        "TRV-013"
+      ],
+      "additionalSourceDiscovery": "ISO/IEC 25010; documentação de runtimes",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A27",
+      "layer": 5,
+      "name": "Engines de cálculo e regras",
+      "phase": "38.7h",
+      "procedure": "Reexecutar cálculo independente com unidades, precisão, limites, arredondamento, casos extremos, fórmulas e referências oficiais por ferramenta.",
+      "catalogCandidateRefs": [
+        "TRV-009",
+        "TRV-010"
+      ],
+      "additionalSourceDiscovery": "Normas clínicas/fórmulas oficiais; requisitos autorizados",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A28",
+      "layer": 5,
+      "name": "Scripts e automações",
+      "phase": "38.7h",
+      "procedure": "Inventariar todos os scripts, invocações estáticas/dinâmicas, side effects, permissões, entradas, outputs, duplicidade, testes e falhas.",
+      "catalogCandidateRefs": [
+        "TRV-013",
+        "TRV-018"
+      ],
+      "additionalSourceDiscovery": "NIST SSDF; documentação das linguagens e ferramentas",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A29",
+      "layer": 5,
+      "name": "Workflows e orquestração",
+      "phase": "38.7h",
+      "procedure": "Rastrear disparo, estados, dependências, retries, idempotência, timeout, rollback, logs, bloqueios e autoridade.",
+      "catalogCandidateRefs": [
+        "TRV-018",
+        "TRV-013",
+        "TRV-010"
+      ],
+      "additionalSourceDiscovery": "GitHub Actions; contratos de orquestração",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A30",
+      "layer": 5,
+      "name": "Validadores e atestações",
+      "phase": "38.7i",
+      "procedure": "Validar identidade, versão, independência lógica, teste positivo/negativo, hash, assinatura, parâmetros, resultado e revogação.",
+      "catalogCandidateRefs": [
+        "TRV-010",
+        "TRV-013",
+        "TRV-018"
+      ],
+      "additionalSourceDiscovery": "ISO/IEC/IEEE 29119; contratos existentes",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A31",
+      "layer": 6,
+      "name": "Schemas e contratos",
+      "phase": "38.7j",
+      "procedure": "Inventário, identidade, dialect, referências, tipos, constraints, compatibilidade, drift, cobertura e testes negativos.",
+      "catalogCandidateRefs": [
+        "TRV-004",
+        "TRV-007",
+        "TRV-008"
+      ],
+      "additionalSourceDiscovery": "JSON Schema; OpenAPI; TypeScript; PostgreSQL",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A32",
+      "layer": 6,
+      "name": "JSON Schema, JSON-LD e JD-Schema",
+      "phase": "38.7j",
+      "procedure": "Validar schema/dialect, JSON-LD, vocabulário, tipos, referências e equivalência com dados visíveis; investigar JD-Schema como possível contrato interno sem presumir identidade.",
+      "catalogCandidateRefs": [
+        "TRV-004",
+        "TRV-007"
+      ],
+      "additionalSourceDiscovery": "JSON Schema; W3C JSON-LD; schema.org; RFC 8259; W3C SHACL",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A33",
+      "layer": 6,
+      "name": "APIs, conectores e serviços",
+      "phase": "38.7j",
+      "procedure": "Contratos, autenticação, autorização, inputs/outputs, versão, erros, rate limits, idempotência, privacidade, dependências e consumidores.",
+      "catalogCandidateRefs": [
+        "TRV-004",
+        "TRV-013",
+        "TRV-014"
+      ],
+      "additionalSourceDiscovery": "OpenAPI; HTTP RFC; OWASP ASVS",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A34",
+      "layer": 6,
+      "name": "Templates e Slot Binding",
+      "phase": "38.7k",
+      "procedure": "Identidade, tipos/slots, campos obrigatórios, origens, variantes, fallback, i18n, acessibilidade, SEO e binding de conteúdo.",
+      "catalogCandidateRefs": [
+        "TRV-004",
+        "TRV-007",
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "Contratos de template/slot existentes; HTML; WCAG",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A35",
+      "layer": 6,
+      "name": "Renderers e Builders",
+      "phase": "38.7k",
+      "procedure": "Reexecutar canonical content→registry→binding→renderer; escaping, sanitização, equivalência de outputs, erros, reprodução e duplicidades.",
+      "catalogCandidateRefs": [
+        "TRV-009",
+        "TRV-010",
+        "TRV-013"
+      ],
+      "additionalSourceDiscovery": "HTML Living Standard; especificações dos formatos; contratos existentes",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A36",
+      "layer": 6,
+      "name": "Outputs, exportações e documentos",
+      "phase": "38.7k",
+      "procedure": "Comparar HTML/PDF/Word/Excel/JSON e demais saídas aplicáveis com fonte, layout, direitos, acesso, dados, i18n, acessibilidade, hash e fidelidade.",
+      "catalogCandidateRefs": [
+        "TRV-010",
+        "TRV-011",
+        "TRV-013"
+      ],
+      "additionalSourceDiscovery": "ISO 32000/PDF; PDF/UA quando aplicável; formatos oficiais",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A37",
+      "layer": 7,
+      "name": "HTML, CSS, JS e TS",
+      "phase": "38.7n",
+      "procedure": "Validar sintaxe, DOM, semântica, segurança, CSS, tipagem, builds, compatibilidade, componentes e erros de console.",
+      "catalogCandidateRefs": [
+        "TRV-013"
+      ],
+      "additionalSourceDiscovery": "WHATWG HTML/DOM; W3C CSS; ECMAScript; TypeScript",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A38",
+      "layer": 7,
+      "name": "Design System e design tokens",
+      "phase": "38.7l",
+      "procedure": "Reconciliar fonte autorizada, tokens, variantes, estados, contrastes, espaçamento, tipografia, ícones e componentes até UI.",
+      "catalogCandidateRefs": [
+        "TRV-007",
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "DTCG; WCAG; contrato DS aprovado",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A39",
+      "layer": 7,
+      "name": "Componentes, layouts e páginas",
+      "phase": "38.7l",
+      "procedure": "Inventário de rotas, layouts, HERO, sidebar, filtros, grade/lista, breadcrumbs, sharebar, modais, drawers, tooltips e componentes conforme requisito.",
+      "catalogCandidateRefs": [
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "HTML; WCAG; requisitos DS e produto",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A40",
+      "layer": 7,
+      "name": "Funcionalidades e jornadas",
+      "phase": "38.7l",
+      "procedure": "Planejado versus implementado; CRUD, consulta, revisão, exportação individual/massa, filtros, persistência, acesso, permissões, erros, fixtures e E2E.",
+      "catalogCandidateRefs": [
+        "TRV-009",
+        "TRV-018"
+      ],
+      "additionalSourceDiscovery": "ISO/IEC 25010; requisitos aprovados; contratos de domínio",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A41",
+      "layer": 7,
+      "name": "Auditoria visual e responsividade",
+      "phase": "38.7m",
+      "procedure": "Capturas reais por rota, papel, viewport, locale, tema e estado: loading, vazio, erro, sucesso, bloqueado, volume, teclado, zoom, exportação.",
+      "catalogCandidateRefs": [
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "WCAG; DS e critérios visuais aprovados; ISO/IEC 25010",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A42",
+      "layer": 7,
+      "name": "Internacionalização e localização",
+      "phase": "38.7n",
+      "procedure": "Locales, BCP47, chaves, colisões, cobertura, fallback, plural, RTL, datas, unidades, números, moeda, traduções, jurisdição e hreflang.",
+      "catalogCandidateRefs": [
+        "TRV-004",
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "BCP47; Unicode CLDR; W3C i18n; fontes normativas regionais",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A43",
+      "layer": 8,
+      "name": "Acessibilidade",
+      "phase": "38.7n",
+      "procedure": "Censo automatizado e testes manuais de teclado, foco, leitor de tela, contraste, zoom, reflow, labels, headings, ARIA, mídia, documentos e estados.",
+      "catalogCandidateRefs": [
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "WCAG 2.2; eMAG; ISO/IEC 40500:2025; ABNT NBR 17225:2025; Lei 13.146/2015; Lei 10.098/2000; Lei 10.436/2002; WAI-ARIA",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A44",
+      "layer": 8,
+      "name": "SEO e indexabilidade",
+      "phase": "38.7n",
+      "procedure": "Auditar title, description, canonical, hreflang, robots, sitemap, HTTP, redirects, links, indexação, conteúdo duplicado, autoria e renderização.",
+      "catalogCandidateRefs": [
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "Google Search Central (orientação, não lei); robots RFC 9309; sitemaps; HTML",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A45",
+      "layer": 8,
+      "name": "Dados estruturados e metadados digitais",
+      "phase": "38.7n",
+      "procedure": "Validar JSON-LD, schema.org, Open Graph, OG image, tipos, correspondência com conteúdo visível, URLs e consistência entre locales.",
+      "catalogCandidateRefs": [
+        "TRV-007",
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "W3C JSON-LD; schema.org; Open Graph; Google Search Central",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A46",
+      "layer": 8,
+      "name": "Sustentabilidade digital",
+      "phase": "38.7o",
+      "procedure": "Medir bytes, requests, caches, mídia, fontes, JS/CSS não usado, DB, storage, OCR/agentes, CI, retenção; distinguir proxies de consumo real.",
+      "catalogCandidateRefs": [
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "W3C Web Sustainability Guidelines; ISO 14001:2026; Lei 12.305/2010; Lei 12.187/2009; Lei 15.042/2024",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A47",
+      "layer": 8,
+      "name": "Performance e carregamento",
+      "phase": "38.7o",
+      "procedure": "Medição controlada de LCP/INP/CLS, latência, bundles, queries, índices, capacidade e budgets aprovados; diferenciar laboratório e produção.",
+      "catalogCandidateRefs": [
+        "TRV-009"
+      ],
+      "additionalSourceDiscovery": "Web Vitals (orientação técnica); ISO/IEC 25010; PostgreSQL",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A48",
+      "layer": 8,
+      "name": "PWA, compatibilidade e interoperabilidade",
+      "phase": "38.7n",
+      "procedure": "Manifest, service worker, offline, atualização, cache, instalação, dispositivos, interoperabilidade e falhas.",
+      "catalogCandidateRefs": [
+        "TRV-004",
+        "TRV-013"
+      ],
+      "additionalSourceDiscovery": "W3C Web App Manifest; Service Workers; WHATWG HTML",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A49",
+      "layer": 9,
+      "name": "Segurança e vulnerabilidades",
+      "phase": "38.7p",
+      "procedure": "Threat model, dependências/SBOM, segredos sem exposição, XSS, SQLi, SSRF, supply chain, headers, criptografia e configurações.",
+      "catalogCandidateRefs": [
+        "TRV-013",
+        "TRV-015"
+      ],
+      "additionalSourceDiscovery": "OWASP ASVS/SAMM/Top 10; NIST SSDF",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A50",
+      "layer": 9,
+      "name": "Autenticação, autorização e segregação",
+      "phase": "38.7i",
+      "procedure": "Sessões, revogação, least privilege, RLS, grants, Maker/Checker/Auditor, autorização em cada ponto e testes negativos.",
+      "catalogCandidateRefs": [
+        "TRV-013",
+        "TRV-018"
+      ],
+      "additionalSourceDiscovery": "OWASP ASVS; contratos de autorização",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A51",
+      "layer": 9,
+      "name": "Privacidade e proteção de dados",
+      "phase": "38.7p",
+      "procedure": "Mapear tratamento, base, minimização, retenção, acesso, consentimento quando aplicável, terceiros, transferências, menores, incidentes e direitos.",
+      "catalogCandidateRefs": [
+        "TRV-014",
+        "TRV-013"
+      ],
+      "additionalSourceDiscovery": "LGPD; Marco Civil; ANPD 15/18/19; ECA; Lei 15.211/2025; Lei 13.787/2018",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A52",
+      "layer": 9,
+      "name": "Observabilidade, monitoramento e logs",
+      "phase": "38.7p",
+      "procedure": "Eventos, correlação, logs, métricas, alertas, segurança, retenção, falhas e proteção contra adulteração.",
+      "catalogCandidateRefs": [
+        "TRV-010",
+        "TRV-011",
+        "TRV-013"
+      ],
+      "additionalSourceDiscovery": "OpenTelemetry; requisitos operacionais",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A53",
+      "layer": 9,
+      "name": "Resiliência, backup e recuperação",
+      "phase": "38.7p",
+      "procedure": "Ensaios isolados de backup/restore, falhas, transações, recuperação, RPO/RTO se definidos, lock, concorrência e capacidade.",
+      "catalogCandidateRefs": [
+        "TRV-013",
+        "TRV-015"
+      ],
+      "additionalSourceDiscovery": "ISO 22301; PostgreSQL; contratos operacionais",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A54",
+      "layer": 9,
+      "name": "Testes, CI/CD e ambientes",
+      "phase": "38.7p",
+      "procedure": "Testes unitários, integração, E2E, segurança, regressão, cobertura por requisito, skips, builds, gates, ambientes, artefatos, permissões e deploy.",
+      "catalogCandidateRefs": [
+        "TRV-013",
+        "TRV-018"
+      ],
+      "additionalSourceDiscovery": "ISO/IEC/IEEE 29119; ISO/IEC/IEEE 12207; NIST SSDF; GitHub Actions",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A55",
+      "layer": 10,
+      "name": "Registers e registros de governança",
+      "phase": "38.7q",
+      "procedure": "Inventariar 357 caminhos preliminares, schema, estado, autoridade, versão, referência, hash, persistência e consumo; separar candidato/aprovado.",
+      "catalogCandidateRefs": [
+        "TRV-006",
+        "TRV-011",
+        "TRV-012"
+      ],
+      "additionalSourceDiscovery": "Contratos canônicos existentes",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A56",
+      "layer": 10,
+      "name": "Organização de diretórios e arquivos",
+      "phase": "38.7q",
+      "procedure": "Classificar todo path por natureza, camada, ciclo, finalidade, blob, SHA-256, tamanho, modo, autoridade, consumidores, build/runtime/testes e file_binding.",
+      "catalogCandidateRefs": [
+        "TRV-011",
+        "TRV-012"
+      ],
+      "additionalSourceDiscovery": "Git; contratos de vinculação e convenções aprovadas",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A57",
+      "layer": 10,
+      "name": "Duplicidades, órfãos e código morto",
+      "phase": "38.7q",
+      "procedure": "Comparar bytes, AST/texto, semântica, função, schema, dados e componente; distinguir histórico/gerado legítimo; considerar imports dinâmicos, rotas, scripts e referências.",
+      "catalogCandidateRefs": [
+        "TRV-005",
+        "TRV-009",
+        "TRV-011"
+      ],
+      "additionalSourceDiscovery": "Contratos de arquitetura e retenção; ferramentas de análise estática",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A58",
+      "layer": 10,
+      "name": "Documentação técnica e funcional",
+      "phase": "38.7q",
+      "procedure": "Confrontar documentos, requisitos, arquitetura, API, schema, DS, manual, política, release notes e testes com implementação e versão.",
+      "catalogCandidateRefs": [
+        "TRV-011",
+        "TRV-012",
+        "TRV-018"
+      ],
+      "additionalSourceDiscovery": "ISO/IEC/IEEE 15289; ISO/IEC/IEEE 42010",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A59",
+      "layer": 10,
+      "name": "Versionamento, configurações e mudanças",
+      "phase": "38.7q",
+      "procedure": "Git, commits, histórico, migrations, ambientes, configurações, vigências, pins, release, drift e aprovação; não reescrever histórico.",
+      "catalogCandidateRefs": [
+        "TRV-011",
+        "TRV-012",
+        "TRV-013"
+      ],
+      "additionalSourceDiscovery": "Git; ISO/IEC/IEEE 12207; NIST SSDF",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "A60",
+      "layer": 10,
+      "name": "Evidências, achados, maturidade e conclusão",
+      "phase": "38.7t",
+      "procedure": "Validar IPE, CAAT, hashes, reprodução, população, achados, causa/efeito, riscos, limitações, remediação separada, reteste e relatório.",
+      "catalogCandidateRefs": [
+        "TRV-010",
+        "TRV-011",
+        "TRV-012",
+        "TRV-015",
+        "TRV-018"
+      ],
+      "additionalSourceDiscovery": "ISO 19011; COSO ICIF/ERM; ALCOA+; critérios de auditoria aprovados",
+      "criterionState": "HOLD_PENDING_SOURCE_CLAUSE_APPLICABILITY",
+      "result": "NOT_RUN"
+    }
+  ],
+  "phases": [
+    {
+      "id": "38.7a",
+      "name": "Planejamento, baseline e inventário integral",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7b",
+      "name": "Migrations sequenciais e estrutura fundacional",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7c",
+      "name": "Master Data, metamodelos e dicionários",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7d",
+      "name": "Banco de dados, normalização e integridade",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7e",
+      "name": "Grafo relacional e amarrações bidirecionais",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7f",
+      "name": "Regulatório, direitos autorais e proveniência",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7g",
+      "name": "CKO, aquisição, OCR e parsers",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7h",
+      "name": "Agents, engines, scripts e workflows",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7i",
+      "name": "PMO, Kernel, políticas, OPA e bloqueios",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7j",
+      "name": "Schemas, contratos, APIs e serviços",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7k",
+      "name": "Templates, builders, renderers e outputs",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7l",
+      "name": "Design System, componentes e funcionalidades",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7m",
+      "name": "Auditoria visual e responsividade",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7n",
+      "name": "i18n, acessibilidade, SEO, HTML e JSON-LD",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7o",
+      "name": "Sustentabilidade e performance",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7p",
+      "name": "Segurança, privacidade, resiliência e CI/CD",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7q",
+      "name": "Registers, duplicidades, diretórios e documentação",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7r",
+      "name": "Reconciliação final de cobertura",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7s",
+      "name": "Consolidação de achados e riscos",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "38.7t",
+      "name": "Relatório final de auditoria",
+      "state": "NOT_RUN"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL-01",
+      "name": "Plano mestre",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-02",
+      "name": "Universo normativo aplicável",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-03",
+      "name": "Inventário integral",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-04",
+      "name": "Matriz de riscos e controles",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-05",
+      "name": "Programa de procedimentos",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-06",
+      "name": "Scripts CAATs reutilizáveis",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-07",
+      "name": "Papéis de trabalho",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-08",
+      "name": "Evidências primárias",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-09",
+      "name": "Reconciliação de requisitos",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-10",
+      "name": "Registro de achados",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-11",
+      "name": "Mapa de dependências",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-12",
+      "name": "Avaliação de maturidade",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-13",
+      "name": "Dashboard",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-14",
+      "name": "Relatório técnico",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-15",
+      "name": "Relatório executivo",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-16",
+      "name": "Manifesto de integridade",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-17",
+      "name": "Plano de remediação",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "DEL-18",
+      "name": "Handoff",
+      "state": "NOT_RUN"
+    }
+  ],
+  "graph": {
+    "edgeCandidates": [
+      "defines",
+      "derives_from",
+      "depends_on",
+      "implements",
+      "validates",
+      "governs",
+      "consumes",
+      "produces",
+      "renders",
+      "references",
+      "authorizes",
+      "blocks",
+      "supersedes",
+      "evidences",
+      "translates",
+      "licensed_by"
+    ],
+    "edgeRule": "Reusar vocabulário e IDs existentes; propostas não são novos tipos admitidos; cada aresta tem origem/destino, evidência e critério de aplicabilidade.",
+    "masterChain": [
+      "fonte",
+      "requisito atômico",
+      "regra",
+      "política",
+      "policy as code",
+      "validador",
+      "schema",
+      "especificação",
+      "banco",
+      "backend",
+      "API",
+      "engine/agent",
+      "template/renderer",
+      "componente",
+      "frontend",
+      "teste",
+      "evidência",
+      "decisão",
+      "output"
+    ],
+    "fileFields": [
+      "path",
+      "gitBlobSha",
+      "mode",
+      "sha256",
+      "bytes",
+      "extension",
+      "nature",
+      "layer",
+      "domain",
+      "version",
+      "source",
+      "canonicalAuthority",
+      "dependencies",
+      "consumers",
+      "runtime",
+      "build",
+      "tests",
+      "fileBinding",
+      "lifecycle",
+      "disposition",
+      "evidence"
+    ],
+    "migrationProcedure": [
+      "hash and sequence",
+      "pre-state",
+      "dependency check",
+      "isolated execute",
+      "post-state and delta",
+      "data effects",
+      "transaction and locks",
+      "documentary bindings",
+      "consumer lineage",
+      "inverse origin map"
+    ],
+    "duplicates": [
+      "binary",
+      "textual",
+      "semantic",
+      "functional",
+      "schema",
+      "component",
+      "rule",
+      "data",
+      "legitimate historical",
+      "legitimate generated"
+    ],
+    "orphanRule": "No deletion recommendation from static imports alone; inspect dynamic references, routes, build, CI, scripts, docs, snapshots, evidence and retention rights."
+  },
+  "coverage": {
+    "denominatorRule": "freeze versioned eligible object-control tuples, count observed PASS FAIL HOLD NOT_RUN N/A justified separately; no sample extrapolation; no denominator reduction for missing evidence",
+    "census": "All paths classified; all applicable critical controls assessed; automated full population wherever feasible; manual sampling justified with risk, population and seed; MUS only for monetary populations where suitable.",
+    "dimensions": [
+      "completude",
+      "desenho",
+      "implementação",
+      "eficácia",
+      "evidência"
+    ],
+    "visualMatrix": [
+      "mobile",
+      "tablet",
+      "desktop",
+      "roles",
+      "locales",
+      "themes",
+      "loading",
+      "empty",
+      "error",
+      "normal",
+      "success",
+      "blocked",
+      "high volume",
+      "long translations",
+      "keyboard",
+      "zoom",
+      "export"
+    ],
+    "risk": {
+      "impact": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "likelihood": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "critical": [
+        20,
+        25
+      ],
+      "high": [
+        12,
+        19
+      ],
+      "moderate": [
+        6,
+        11
+      ],
+      "low": [
+        1,
+        5
+      ],
+      "override": "P0 for verified kernel bypass, historical integrity or severe security per justified assessment; score is planning method not normative mandate"
+    }
+  },
+  "workingPaperFields": [
+    "id",
+    "version",
+    "responsible",
+    "criterionRef",
+    "assertion",
+    "populationRef",
+    "populationSha256",
+    "procedureRef",
+    "expected",
+    "observed",
+    "evidenceRefs",
+    "exceptions",
+    "risk",
+    "result",
+    "review",
+    "limitations"
+  ],
+  "findings": {
+    "rule": "criterion+condition+evidence mandatory for normative nonconformity; unverified hypotheses separate; no inference; cause only if demonstrated",
+    "fields": [
+      "findingId",
+      "criterionRef",
+      "affectedObjectRefs",
+      "condition",
+      "evidenceRefs",
+      "causeOrUnknown",
+      "impact",
+      "risk",
+      "recommendation",
+      "remediationWoRef",
+      "retestEvidenceRefs",
+      "status"
+    ],
+    "flow": [
+      "Finding",
+      "Risk",
+      "Recommendation",
+      "Task",
+      "Work Order",
+      "Kernel",
+      "Remediation",
+      "Retest",
+      "Closure"
+    ]
+  },
+  "knownLimitations": [
+    "7 historical Squawk groups / 8 occurrences",
+    "7 CKO deferred evidence tests and 1 R83 test NOT_RUN",
+    "BIGINT physical widening rehearsal only",
+    "952 derived specification semantic approval NOT_VERIFIED",
+    "remote migration ledger and real key provenance NOT_VERIFIED",
+    "production-equivalent performance NOT_VERIFIED"
+  ],
+  "safety": {
+    "mainOnly": true,
+    "noOtherBranchWrites": true,
+    "noRemoteDbWrites": true,
+    "readOnlyRemoteEvidenceOnlyIfSeparatelyAuthorized": true,
+    "noHistoryRewrite": true,
+    "noSilentRemediation": true,
+    "noKernelBypass": true,
+    "noSourceFabrication": true,
+    "noAuthorityGranted": true,
+    "auditIndependence": "Methodological reexecution only; authors participated in development, not independent external assurance."
+  },
+  "auditExecution": "NOT_STARTED",
+  "admission": false,
+  "execution": false,
+  "publication": false,
+  "remoteVerified": false,
+  "release": "HOLD"
+}
