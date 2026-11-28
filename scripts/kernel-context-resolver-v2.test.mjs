@@ -7,7 +7,7 @@ const row={orderId:"WO",orderStatus:"aberta",ownerId:"owner",approverId:"checker
  legacyManifestStatus:"rascunho",manifestId:"urn:ce:kernel:manifest:WO",manifestVersion:"1",manifestSha256:H,
  packageId:"pkg",bundleVersion:"1",compositionSha256:H,
  requiredPolicies:[{packageId:"pkg",ruleId:"r"}],members:[{packageId:"pkg",ruleId:"r",version:"1",sha256:H}],
- requiredValidators:[{id:"v",latestVersion:"1"}],runs:[{id:"run",validatorId:"v",validatorVersion:"1",outcome:"PASS",environment:"test",evidenceSha256:H}]};
+ requiredValidators:[{id:"v",latestVersion:"1"}],runs:[{id:"run",validatorId:"v",validatorVersion:"1",outcome:"PASS",environment:"test",evidenceSha256:H,attestationId:null,attestationOutcome:null,attestationSha256:null}]};
 const read=(r=row)=>({query:async(q,p)=>{assert.match(q,/^\s*select/i);assert.deepEqual(p,["WO"]);return [structuredClone(r)]}});
 test("structural pass never issues a full context or admits",async()=>{
  const o=await resolveCandidateContextV2(read(),"WO");
@@ -80,4 +80,14 @@ test("admin read scopes the diagnostic SELECT and rejects shared dev identity",a
  assert.equal(denied.blockers[0],"ADMIN_SESSION_REQUIRED");assert.equal(calls,0);
  const absent=await resolveCandidateContextV2(sql,"WO","verified-user");
  assert.equal(absent.blockers[0],"ORDER_NOT_UNIQUELY_LOCATED");assert.equal(calls,1);assert.equal(absent.admission,false);
+});
+
+test("declared attestation is not authenticated, negative review holds and partial metadata fails closed",async()=>{
+ const run={...row.runs[0],attestationId:"a",attestationOutcome:"CONSISTENT",attestationSha256:H};
+ const o=await resolveCandidateContextV2(read({...row,runs:[run]}),"WO");
+ assert.equal(o.validators[0].state,"DECLARED_ATTESTATION_NOT_VERIFIED");assert.equal(o.status,"HOLD");assert.equal(o.authority,"NOT_VERIFIED");assert.equal(o.admission,false);
+ const no=await resolveCandidateContextV2(read({...row,runs:[{...run,attestationOutcome:"REJECT"}]}),"WO");
+ assert.ok(no.blockers.includes("VALIDATOR_ATTESTATION_NOT_CONSISTENT:v"));
+ const partial=await resolveCandidateContextV2(read({...row,runs:[{...run,attestationSha256:null}]}),"WO");
+ assert.equal(partial.blockers[0],"INVALID_OR_DUPLICATE_SOURCE_RECORDS");
 });

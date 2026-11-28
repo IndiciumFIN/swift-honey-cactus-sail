@@ -44,7 +44,7 @@ select throws_ok($q$update kernel_validator_version set order_id=order_id where 
 select throws_ok($q$delete from kernel_validator_version where order_id='tap-order-24'$q$,'55000','KERNEL_CHALLENGE_APPEND_ONLY','kernel_validator_version delete blocked');
 select throws_ok($q$update kernel_validator_run_evidence set order_id=order_id where order_id='tap-order-24'$q$,'55000','KERNEL_CHALLENGE_APPEND_ONLY','kernel_validator_run_evidence update blocked');
 select throws_ok($q$delete from kernel_validator_run_evidence where order_id='tap-order-24'$q$,'55000','KERNEL_CHALLENGE_APPEND_ONLY','kernel_validator_run_evidence delete blocked');
-select throws_ok($q$truncate kernel_validator_run_evidence$q$,'55000','KERNEL_CHALLENGE_APPEND_ONLY','run truncate blocked');
+select throws_ok($q$truncate kernel_validator_run_evidence, kernel_validator_attestation_candidate$q$,'55000','KERNEL_CHALLENGE_APPEND_ONLY','run truncate blocked');
 select ok(not has_table_privilege('ce_kernel_verifier','kernel_validator_run_evidence','INSERT'),'no verifier write grant');
 select is((select passed from kernel_validator where order_id='tap-order-24' and id='v'),false,'legacy validator boolean unchanged');
 select is((select status from kernel_manifest where order_id='tap-order-24'),'rascunho'::text,'run cannot approve manifest');

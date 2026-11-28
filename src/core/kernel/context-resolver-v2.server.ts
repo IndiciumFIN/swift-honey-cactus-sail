@@ -8,7 +8,7 @@ type Query=Pick<Sql,"query">;
 type Policy={packageId:string;ruleId:string};
 type Member=Policy&{version:string;sha256:string};
 type Validator={id:string;latestVersion:string|null};
-type Run={id:string;validatorId:string;validatorVersion:string;outcome:string;environment:string;evidenceSha256:string};
+type Run={id:string;validatorId:string;validatorVersion:string;outcome:string;environment:string;evidenceSha256:string;attestationId:string|null;attestationOutcome:string|null;attestationSha256:string|null};
 type Snapshot={
  orderId:string;orderStatus:string;ownerId:string|null;approverId:string|null;executionRequested:boolean;
  legacyManifestStatus:string|null;manifestId:string|null;manifestVersion:string|null;manifestSha256:string|null;
@@ -35,8 +35,10 @@ const QUERY=`
  from public.kernel_validator kv where kv.order_id=o.id order by kv.id limit 257) v),'[]'::jsonb) as "requiredValidators",
  coalesce((select jsonb_agg(to_jsonb(r) order by r.id) from
  (select e.run_id as id,e.validator_id as "validatorId",e.validator_version::text as "validatorVersion",
- e.outcome,e.environment,e.evidence_sha256 as "evidenceSha256"
+ e.outcome,e.environment,e.evidence_sha256 as "evidenceSha256",
+ a.attestation_id as "attestationId",a.outcome as "attestationOutcome",a.review_sha256 as "attestationSha256"
  from public.kernel_validator_run_evidence e
+ left join public.kernel_validator_attestation_candidate a on a.run_id=e.run_id and a.evidence_sha256=e.evidence_sha256
  where e.order_id=o.id and e.manifest_version=m.version and e.manifest_sha256=m.sha256_hex
  and e.package_id=b.package_id and e.bundle_version=b.bundle_version and e.composition_sha256=b.composition_sha256
  order by e.run_id limit 257) r),'[]'::jsonb) as runs
@@ -98,7 +100,9 @@ export async function resolveCandidateContextV2(sql:Query,orderId:string,verifie
     !s.members.every(p=>name(p.packageId)&&name(p.ruleId)&&version(p.version)&&hash(p.sha256))||
     !s.requiredValidators.every(v=>name(v.id)&&(v.latestVersion===null||version(v.latestVersion)))||
     !s.runs.every(r=>name(r.id)&&name(r.validatorId)&&version(r.validatorVersion)&&hash(r.evidenceSha256)&&
-      ["PASS","FAIL","HOLD","ERROR"].includes(r.outcome)&&["planning","pilot","dev","test"].includes(r.environment)))
+      ["PASS","FAIL","HOLD","ERROR"].includes(r.outcome)&&["planning","pilot","dev","test"].includes(r.environment)&&
+      ((r.attestationId===null&&r.attestationOutcome===null&&r.attestationSha256===null)||
+       (name(r.attestationId)&&["CONSISTENT","HOLD","REJECT"].includes(r.attestationOutcome??"")&&hash(r.attestationSha256)))))
    return {...out,integrity:"HOLD" as const,blockers:["INVALID_OR_DUPLICATE_SOURCE_RECORDS"]};
   if(!["aberta","em_espera"].includes(s.orderStatus)||s.executionRequested!==false)blockers.push("LEGACY_ORDER_NOT_CANDIDATE");
   if(!name(s.ownerId)||!name(s.approverId)||s.ownerId===s.approverId||
@@ -116,8 +120,10 @@ export async function resolveCandidateContextV2(sql:Query,orderId:string,verifie
     const runs=s.runs.filter(r=>r.validatorId===v.id);
     const state=!v.latestVersion?"VERSION_MISSING":!runs.length?"RUN_MISSING":runs.length!==1?"RUN_AMBIGUOUS":
       runs[0].validatorVersion!==v.latestVersion?"RUN_VERSION_DIVERGENT":
-      runs[0].outcome!=="PASS"?"RUN_NOT_PASS":"DECLARED_PASS_NOT_ATTESTED";
-    if(state!=="DECLARED_PASS_NOT_ATTESTED")blockers.push("VALIDATOR_"+state+":"+v.id);
+      runs[0].outcome!=="PASS"?"RUN_NOT_PASS":
+      runs[0].attestationOutcome==="HOLD"||runs[0].attestationOutcome==="REJECT"?"ATTESTATION_NOT_CONSISTENT":
+      runs[0].attestationId?"DECLARED_ATTESTATION_NOT_VERIFIED":"DECLARED_PASS_NOT_ATTESTED";
+    if(state!=="DECLARED_PASS_NOT_ATTESTED"&&state!=="DECLARED_ATTESTATION_NOT_VERIFIED")blockers.push("VALIDATOR_"+state+":"+v.id);
     return {id:v.id,latestVersion:v.latestVersion,state,runs};
   });
   const unknownRuns=s.runs.filter(r=>!s.requiredValidators.some(v=>v.id===r.validatorId));
