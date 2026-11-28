@@ -175,7 +175,8 @@
       "existingTaskRefs": [
         "TASK-CTR-010"
       ],
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000001"
     },
     {
       "id": "FIND-CTR-011",
@@ -244,7 +245,8 @@
       "existingTaskRefs": [
         "TASK-CTR-011"
       ],
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000002"
     },
     {
       "id": "FIND-CTR-012",
@@ -319,7 +321,8 @@
       "existingTaskRefs": [
         "TASK-CTR-012"
       ],
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000003"
     },
     {
       "id": "FIND-CTR-013",
@@ -388,7 +391,8 @@
       "existingTaskRefs": [
         "TASK-CTR-013"
       ],
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000004"
     },
     {
       "id": "FIND-TRANS-IFRS-20261024",
@@ -454,7 +458,8 @@
       "originalStatus": "CANDIDATE",
       "originalSeverity": "MEDIUM",
       "existingTaskRefs": [],
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000005"
     },
     {
       "id": "FIND-TRANS-ISO-20261024",
@@ -549,7 +554,8 @@
       "originalStatus": "CANDIDATE",
       "originalSeverity": "HIGH",
       "existingTaskRefs": [],
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000006"
     },
     {
       "id": "FIND-TRANS-PUBLIC-20261024",
@@ -609,7 +615,8 @@
       "originalStatus": "CANDIDATE",
       "originalSeverity": "MEDIUM",
       "existingTaskRefs": [],
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000007"
     },
     {
       "id": "FIND-TRANS-ARTICLE-INDEX-20261024",
@@ -676,7 +683,8 @@
       "originalStatus": "CANDIDATE",
       "originalSeverity": "MEDIUM",
       "existingTaskRefs": [],
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000008"
     },
     {
       "id": "FIND-PMO-COVERAGE-20261031",
@@ -753,7 +761,8 @@
         "TASK-PLAN-013",
         "TASK-PLAN-059"
       ],
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000009"
     },
     {
       "id": "FIND-CKO-IMPORT-ROUTE",
@@ -816,7 +825,8 @@
         "TASK-PLAN-026",
         "TASK-PLAN-076"
       ],
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000010"
     },
     {
       "id": "FIND-SPE-RPC-ANSWER-EXPOSURE-20261031",
@@ -879,7 +889,8 @@
         "TASK-PLAN-080",
         "TASK-PLAN-034"
       ],
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000011"
     },
     {
       "id": "FIND-CKO-INPUT-001",
@@ -932,7 +943,8 @@
       "originalStatus": "HOLD_INPUT",
       "originalSeverity": "BLOCKER",
       "responsibleRole": "Orquestrador",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000012"
     },
     {
       "id": "FND-COFEN-001",
@@ -985,7 +997,8 @@
       "originalStatus": "OPEN_UNVERIFIED",
       "originalSeverity": "CRITICAL",
       "responsibleRole": "Extrator documental + auditor",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000013"
     },
     {
       "id": "FIND-CEPKG-001",
@@ -1036,7 +1049,8 @@
       "originalStatus": "OPEN_CONFIRMED",
       "originalSeverity": "HIGH",
       "responsibleRole": "Governança normativa + revisor jurídico",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000014"
     },
     {
       "id": "FIND-CEPKG-002",
@@ -1089,7 +1103,8 @@
       "originalStatus": "OPEN_CONFIRMED",
       "originalSeverity": "HIGH",
       "responsibleRole": "Extrator + revisão normativa",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000015"
     },
     {
       "id": "FIND-CEPKG-003",
@@ -1142,7 +1157,8 @@
       "originalStatus": "OPEN_CONFIRMED",
       "originalSeverity": "HIGH",
       "responsibleRole": "Extrator + revisão normativa",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000016"
     },
     {
       "id": "FIND-CEPKG-004",
@@ -1195,7 +1211,8 @@
       "originalStatus": "OPEN_CONFIRMED",
       "originalSeverity": "HIGH",
       "responsibleRole": "Engenharia de integridade",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000017"
     },
     {
       "id": "FIND-CEPKG-005",
@@ -1248,7 +1265,8 @@
       "originalStatus": "HOLD_INPUT",
       "originalSeverity": "HIGH",
       "responsibleRole": "Validador de schemas",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000018"
     },
     {
       "id": "FND-COFEN-003",
@@ -1301,7 +1319,8 @@
       "originalStatus": "HOLD_HUMAN",
       "originalSeverity": "HIGH",
       "responsibleRole": "Extrator + revisor humano",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000019"
     },
     {
       "id": "FND-COFEN-002",
@@ -1354,7 +1373,8 @@
       "originalStatus": "OPEN_RECHECK",
       "originalSeverity": "HIGH",
       "responsibleRole": "Agente de aquisição",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000020"
     },
     {
       "id": "FND-COFEN-004",
@@ -1407,7 +1427,8 @@
       "originalStatus": "OPEN",
       "originalSeverity": "MEDIUM",
       "responsibleRole": "Agente de aquisição",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000021"
     },
     {
       "id": "FIND-CEPKG-006",
@@ -1460,7 +1481,8 @@
       "originalStatus": "HOLD_INPUT",
       "originalSeverity": "HIGH",
       "responsibleRole": "Ingestor + auditor",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000022"
     },
     {
       "id": "FIND-CEPKG-007",
@@ -1513,7 +1535,8 @@
       "originalStatus": "OPEN_CONFIRMED",
       "originalSeverity": "MEDIUM",
       "responsibleRole": "Validador lineage",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000023"
     },
     {
       "id": "FIND-CEPKG-008",
@@ -1566,7 +1589,8 @@
       "originalStatus": "OPEN_CONFIRMED",
       "originalSeverity": "MEDIUM",
       "responsibleRole": "Governança PROV",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000024"
     },
     {
       "id": "FIND-CEPKG-009",
@@ -1619,7 +1643,8 @@
       "originalStatus": "HOLD_EXTERNAL",
       "originalSeverity": "MEDIUM",
       "responsibleRole": "Auditor de armazenamento",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000025"
     },
     {
       "id": "FIND-CEPKG-010",
@@ -1672,7 +1697,8 @@
       "originalStatus": "HOLD_INPUT",
       "originalSeverity": "MEDIUM",
       "responsibleRole": "Governança de contratos",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000026"
     },
     {
       "id": "FIND-CEPKG-011",
@@ -1724,7 +1750,8 @@
       "originalStatus": "HOLD_HUMAN",
       "originalSeverity": "BLOCKER",
       "responsibleRole": "Dono do produto + revisores competentes",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000027"
     },
     {
       "id": "FIND-CEPKG-012",
@@ -1777,7 +1804,8 @@
       "originalStatus": "OPEN_CONFIRMED",
       "originalSeverity": "MEDIUM",
       "responsibleRole": "PMO/validador",
-      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED"
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000028"
     },
     {
       "id": "A27-01",
@@ -1844,7 +1872,8 @@
       "originalStatus": "CORRECTION_COMMITTED_TEST_PENDING",
       "scopeEvidence": "CI 46141492445; typecheck",
       "closureScope": "SCOPED_TECHNICAL_PASS_NOT_GLOBAL_CLOSURE",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000029"
     },
     {
       "id": "A27-02",
@@ -1911,7 +1940,8 @@
       "originalStatus": "CORRECTION_COMMITTED_TEST_PENDING",
       "scopeEvidence": "CI 46141492445; file-binding",
       "closureScope": "SCOPED_TECHNICAL_PASS_NOT_GLOBAL_CLOSURE",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000030"
     },
     {
       "id": "A27-03",
@@ -1978,7 +2008,8 @@
       "originalStatus": "CORRECTION_COMMITTED_TEST_PENDING",
       "scopeEvidence": "CI 46141492445; admin/subscriber/revocation",
       "closureScope": "SCOPED_TECHNICAL_PASS_NOT_GLOBAL_CLOSURE",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000031"
     },
     {
       "id": "A27-04",
@@ -2045,7 +2076,8 @@
       "originalStatus": "OPEN_HOLD",
       "scopeEvidence": "CI 46154542033 FAIL; 7 grupos/8 ocorrências históricas; bigint ensaiado, não promovido",
       "closureScope": "OPEN",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000032"
     },
     {
       "id": "A27-05",
@@ -2112,7 +2144,8 @@
       "originalStatus": "OPEN_HOLD",
       "scopeEvidence": "candidate.31 registry candidato; autoridade real não demonstrada",
       "closureScope": "OPEN",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000033"
     },
     {
       "id": "A27-06",
@@ -2179,7 +2212,8 @@
       "originalStatus": "OPEN_HOLD",
       "scopeEvidence": "candidate.32 aprovação candidata; trusted identity/revogação pendentes",
       "closureScope": "OPEN",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000034"
     },
     {
       "id": "A27-07",
@@ -2246,7 +2280,8 @@
       "originalStatus": "OPEN_HOLD",
       "scopeEvidence": "candidate.33 OPA binding candidato, live authority não verificada",
       "closureScope": "OPEN",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000035"
     },
     {
       "id": "A27-08",
@@ -2313,7 +2348,8 @@
       "originalStatus": "OPEN_HOLD",
       "scopeEvidence": "candidate.34 atestação candidata; retenção e prova operacional pendentes",
       "closureScope": "OPEN",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000036"
     },
     {
       "id": "A27-09",
@@ -2380,7 +2416,8 @@
       "originalStatus": "OPEN_HOLD",
       "scopeEvidence": "candidate.35/.38: 49 grants e acesso local; remoto HOLD",
       "closureScope": "OPEN",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000037"
     },
     {
       "id": "A27-10",
@@ -2447,7 +2484,8 @@
       "originalStatus": "OPEN_HOLD",
       "scopeEvidence": "candidate.38 M03 local PASS; inspeção visual independente/ambientes restantes pendentes",
       "closureScope": "OPEN",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000038"
     },
     {
       "id": "A27-11",
@@ -2514,7 +2552,8 @@
       "originalStatus": "OPEN_HOLD",
       "scopeEvidence": "candidate.38.6f: 187/187 projeções e FKs; aprovação semântica não verificada",
       "closureScope": "SCOPED_TECHNICAL_PASS_NOT_GLOBAL_CLOSURE",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000039"
     },
     {
       "id": "A27-12",
@@ -2581,7 +2620,8 @@
       "originalStatus": "OPEN_HOLD",
       "scopeEvidence": "SQL remediation: parser pgTAP validado em CI",
       "closureScope": "SCOPED_TECHNICAL_PASS_NOT_GLOBAL_CLOSURE",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000040"
     },
     {
       "id": "A27-13",
@@ -2648,7 +2688,8 @@
       "originalStatus": "OPEN_HOLD",
       "scopeEvidence": "candidate.37/.38 JSON página corrente; bulk/PDF/Excel/histórico OPA não concluídos",
       "closureScope": "OPEN",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000041"
     },
     {
       "id": "A28-01",
@@ -2715,7 +2756,8 @@
       "originalStatus": "OPEN_HOLD",
       "scopeEvidence": "catalog transacional e ensaio lock timeout; produção não verificada",
       "closureScope": "SCOPED_TECHNICAL_PASS_NOT_GLOBAL_CLOSURE",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000042"
     },
     {
       "id": "A28-02",
@@ -2782,7 +2824,8 @@
       "originalStatus": "OPEN_HOLD",
       "scopeEvidence": "remote denial validado; ledger real e admissão positiva não verificadas",
       "closureScope": "OPEN",
-      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED"
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000043"
     },
     {
       "id": "FIND-EXP-CAP-REF-001",
@@ -2828,7 +2871,8 @@
       "existingTaskRefs": [
         "TASK-PLAN-126"
       ],
-      "scopeEvidence": "Origem externa PR21; não prova defeito na main."
+      "scopeEvidence": "Origem externa PR21; não prova defeito na main.",
+      "pointId": "GOV-PT-000044"
     },
     {
       "id": "OBS-0387-001",
@@ -2896,7 +2940,8 @@
         "OBS-01"
       ],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000045"
     },
     {
       "id": "OBS-0387-002",
@@ -2958,7 +3003,8 @@
         "OBS-02"
       ],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000046"
     },
     {
       "id": "OBS-0387-003",
@@ -3021,7 +3067,8 @@
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
       "relatedExistingIds": [
         "FIND-CTR-013"
-      ]
+      ],
+      "pointId": "GOV-PT-000047"
     },
     {
       "id": "OBS-0387-004",
@@ -3080,7 +3127,8 @@
         "FIND-TRANS-ISO-20261024",
         "FIND-TRANS-PUBLIC-20261024",
         "FIND-CEPKG-006"
-      ]
+      ],
+      "pointId": "GOV-PT-000048"
     },
     {
       "id": "OBS-0387-005",
@@ -3158,7 +3206,8 @@
         "A27-07",
         "A27-08",
         "A28-02"
-      ]
+      ],
+      "pointId": "GOV-PT-000049"
     },
     {
       "id": "OBS-0387-006",
@@ -3213,7 +3262,8 @@
         "OBS-06"
       ],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000050"
     },
     {
       "id": "OBS-0387-007",
@@ -3267,7 +3317,8 @@
         "OBS-07"
       ],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000051"
     },
     {
       "id": "OBS-0387-008",
@@ -3321,7 +3372,8 @@
         "OBS-08"
       ],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000052"
     },
     {
       "id": "OBS-0387-009",
@@ -3382,7 +3434,8 @@
         "OBS-09"
       ],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000053"
     },
     {
       "id": "OBS-0387-010",
@@ -3436,7 +3489,8 @@
         "OBS-10"
       ],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000054"
     },
     {
       "id": "OBS-0387-011",
@@ -3504,7 +3558,8 @@
         "OBS-11"
       ],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000055"
     },
     {
       "id": "OBS-0387-012",
@@ -3558,7 +3613,8 @@
         "OBS-12"
       ],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000056"
     },
     {
       "id": "OBS-0387-013",
@@ -3619,7 +3675,8 @@
         "OBS-14"
       ],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000057"
     },
     {
       "id": "OBS-0387-014",
@@ -3683,7 +3740,8 @@
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
       "relatedExistingIds": [
         "FIND-CEPKG-001"
-      ]
+      ],
+      "pointId": "GOV-PT-000058"
     },
     {
       "id": "OBS-0387-015",
@@ -3735,7 +3793,8 @@
       "semanticKey": "SPEC-SEMANTIC",
       "sourceObservationIds": [],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000059"
     },
     {
       "id": "OBS-0387-016",
@@ -3791,7 +3850,8 @@
         "FIND-CEPKG-006",
         "FIND-CEPKG-009",
         "FIND-CEPKG-010"
-      ]
+      ],
+      "pointId": "GOV-PT-000060"
     },
     {
       "id": "OBS-0387-017",
@@ -3835,7 +3895,8 @@
       "semanticKey": "R83-SKIP",
       "sourceObservationIds": [],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000061"
     },
     {
       "id": "OBS-0387-018",
@@ -3886,7 +3947,8 @@
       "semanticKey": "PERFORMANCE",
       "sourceObservationIds": [],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000062"
     },
     {
       "id": "OBS-0387-019",
@@ -3930,7 +3992,8 @@
       "semanticKey": "MIGRATION-0086",
       "sourceObservationIds": [],
       "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
-      "relatedExistingIds": []
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000063"
     },
     {
       "id": "OBS-0387-020",
@@ -3986,7 +4049,19 @@
         "FND-COFEN-002",
         "FIND-CEPKG-003",
         "FIND-CEPKG-002"
-      ]
+      ],
+      "pointId": "GOV-PT-000064"
     }
-  ]
+  ],
+  "identityCrosswalk": {
+    "policyId": "AUD-POL-000001",
+    "reviewId": "REV-ENG-000001",
+    "planId": "AUD-PLN-000001",
+    "registryPath": "registers/governance/audit-identity-register.candidate.v1.json",
+    "status": "CANDIDATE_HOLD",
+    "mappingCount": 64,
+    "formalAuditExecution": "NOT_ESTABLISHED",
+    "legacyIdField": "id",
+    "neutralPointIdField": "pointId"
+  }
 }
