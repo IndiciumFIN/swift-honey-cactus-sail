@@ -10,7 +10,7 @@ const q=async(db,sql)=>(await db.query(sql)).rows;
 const id=(e,c)=>e+"."+c;
 const diff=(a,b)=>[...a].filter(x=>!b.has(x)).sort();
 const set=xs=>new Set(xs);
-const typeAlias=(p,d)=>({text:["texto","text"],integer:["inteiro","integer"],bigint:["bigint"],boolean:["booleano","boolean"],"timestamp with time zone":["timestamptz","instante","timestamp with time zone"]}[p]??[p]).includes(d);
+const typeAlias=(p,d)=>({text:["texto","text"],integer:["inteiro","integer"],smallint:["inteiro","smallint"],date:["data","date"],numeric:["numérico","numeric"],bigint:["bigint"],boolean:["booleano","boolean"],"timestamp with time zone":["timestamptz","instante","timestamp with time zone"]}[p]??[p]).includes(d);
 test("physical census and strict candidate metamodel reconciliation",async()=>{
  const {db}=await openMigrated();
  try{
@@ -67,6 +67,12 @@ test("physical census and strict candidate metamodel reconciliation",async()=>{
   const candidateColumns=phys.filter(c=>scope.includes(c.entity));
   const missingExact=candidateFK.filter(f=>!rel.some(r=>r.name==="fk-"+f.entity+"-"+f.name&&matches(f,r))).map(f=>id(f.entity,f.name));
   console.log("METAMODEL_CENSUS "+JSON.stringify({status:"CANDIDATE_HOLD",tables:tables.length,columns:phys.length,dictionaryEntities:ent.length,dictionaryColumns:dict.length,staticEntities:sn.size,foreignKeys:fk.length,relations:rel.length,constraints:constraints.length,indexes:idx.length,triggers:triggers.length,rlsTables:tables.filter(t=>t.rls).length,policies:policies.length,tableGrants:grants.length,diagnosticColumnGrants:colGrants.length,candidateTables:scope.length,candidateColumns:candidateColumns.length,candidateForeignKeys:candidateFK.length,issues:Object.fromEntries(Object.entries(issues).map(([k,v])=>[k,v.length])),candidateMissingExact:missingExact}));
+  const nominal=JSON.parse(await readFile("registers/governance/pmokernel-metamodel-gaps.candidate.38.1.json","utf8"));
+  for(const kind of ["missingMetadata","types","required"])assert.deepEqual(issues[kind],[],"candidate.38.2 "+kind);
+  assert.deepEqual(issues.missingRelations,["policy_decision.policy_decision_rule_fkey"]);
+  assert.equal(nominal.populations.find(p=>p.kind==="missingMetadata").count,55);
+  for(const item of nominal.populations.find(p=>p.kind==="missingMetadata").items)assert.ok(mc.has(item),item);
+  console.log("METAMODEL_PHYSICAL_ALIAS_DETAILS "+JSON.stringify(phys.filter(c=>["smallint","date","numeric"].includes(c.data_type)&&dm.has(id(c.entity,c.name))&&c.data_type!==dm.get(id(c.entity,c.name)).data_type).map(c=>({entity:c.entity,column:c.name,physical:c.data_type,documented:dm.get(id(c.entity,c.name)).data_type}))));
   assert.equal(rows.length,sn.size,"no duplicate static identities");
   assert.equal(candidateColumns.length,143);
   assert.equal(colGrants.length,49);
