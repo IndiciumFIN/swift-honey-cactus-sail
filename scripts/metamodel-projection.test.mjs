@@ -19,7 +19,17 @@ test("generated static metamodel matches full physical population and pinned sou
   assert.equal(result.additions.length,112);
   assert.deepEqual(result.additions.map(r=>r.entity).sort(),baseline.populations.find(p=>p.kind==="missingStatic").items);
   assert.deepEqual(catalogProjection,result.additions,"generated TS must match canonical projection byte values");
-  const bytes=Buffer.from(JSON.stringify(result),"utf8");
+  // Preserve the exact historical .38.4a pin: one explicit forward dictionary change only.
+  for(const rows of [result.rows,result.additions]){
+   const current=rows.filter(r=>r.entity==="kernel_policy_challenge");
+   assert.equal(current.length,1);
+   assert.equal(current[0].links,"order_id → kernel_order.id; key_id → kernel_trusted_key.key_id (FK validada no catálogo candidato; proveniência histórica não verificada)");
+  }
+  const restore=rows=>rows.map(r=>r.entity==="kernel_policy_challenge"?{...r,links:"order_id → kernel_order.id; key_id → kernel_trusted_key.key_id (FK NOT VALID)"}:r);
+  const historical={rows:restore(result.rows),additions:restore(result.additions)};
+  const bytes=Buffer.from(JSON.stringify(historical),"utf8");
+  const currentBytes=Buffer.from(JSON.stringify(result),"utf8");
+  console.log("METAMODEL_PROJECTION_FORWARD_SHA256 "+JSON.stringify({sha256:createHash("sha256").update(currentBytes).digest("hex"),bytes:currentBytes.length,changed:["kernel_policy_challenge.links"],status:"CANDIDATE_HOLD"}));
   assert.equal(bytes.length,evidence.bytes);
   assert.equal(createHash("sha256").update(bytes).digest("hex"),evidence.sha256);
   const current=[...legacy,...catalogProjection];

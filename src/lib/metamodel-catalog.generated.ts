@@ -1,6 +1,7 @@
 /** Generated from isolated root migration catalog and schema_entity; do not hand edit.
  * Source commit 144e4b384e36071ff0722e8b1c3402d2c02ea6d3; CI 46148450262 job 140989520395.
- * Source projection SHA-256 916a634cdcc380b732360c914f7bb7b389acd0dd833e1d4341c428297e04d1b4. Documentary, not an authority resolver.
+ * Historical source projection SHA-256 916a634cdcc380b732360c914f7bb7b389acd0dd833e1d4341c428297e04d1b4. Documentary, not an authority resolver.
+ * Forward .38.6e: kernel_policy_challenge.links follows migration 0158; test verifies historical pin plus exact delta.
  */
 export const catalogProjection = [
   {
@@ -477,7 +478,7 @@ export const catalogProjection = [
     "key": "nonce",
     "layerId": "processo",
     "stores": "Desafio candidato V2, sem autoridade de execução.",
-    "links": "order_id → kernel_order.id; key_id → kernel_trusted_key.key_id (FK NOT VALID)"
+    "links": "order_id → kernel_order.id; key_id → kernel_trusted_key.key_id (FK validada no catálogo candidato; proveniência histórica não verificada)"
   },
   {
     "entity": "kernel_policy_challenge_event",

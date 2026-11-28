@@ -52,8 +52,13 @@ jobs:
           set -euo pipefail
           dsn='postgres://postgres@127.0.0.1:5432/rehearsal_ci?sslmode=disable'
           for file in migrations/*.sql; do
+            if [ "$file" = migrations/0158_validate_kernel_challenge_trusted_key.sql ]; then
+              psql "$dsn" -X -v ON_ERROR_STOP=1 -f scripts/pmokernel-fk-clean-rehearsal.sql
+            fi
             psql "$dsn" -X -v ON_ERROR_STOP=1 --single-transaction -f "$file"
           done
+          psql "$dsn" -X -v ON_ERROR_STOP=1 -c "select 'METAMODEL_REAL_PG_FK_VALIDATION' as evidence,count(*) as physical,count(*) filter(where c.convalidated) as validated from pg_constraint c join pg_class t on t.oid=c.conrelid join pg_namespace n on n.oid=t.relnamespace where c.contype='f' and n.nspname='public' and t.relkind in ('r','p')"
+          test "$(psql "$dsn" -X -At -v ON_ERROR_STOP=1 -c "select count(*) from pg_constraint c join pg_class t on t.oid=c.conrelid join pg_namespace n on n.oid=t.relnamespace where c.contype='f' and n.nspname='public' and not c.convalidated")" = 0
           psql "$dsn" -X -v ON_ERROR_STOP=1 -f scripts/pmokernel-postgres16-rehearsal.sql
       - name: Rehearse NOT VALID boundary and rollback on clean and historical populations
         env:
@@ -61,7 +66,6 @@ jobs:
         run: |
           set -euo pipefail
           dsn='postgres://postgres@127.0.0.1:5432/rehearsal_ci?sslmode=disable'
-          psql "$dsn" -X -v ON_ERROR_STOP=1 -f scripts/pmokernel-fk-clean-rehearsal.sql
           psql "$dsn" -X -v ON_ERROR_STOP=1 -c 'create database legacy_fk_ci'
           legacy='postgres://postgres@127.0.0.1:5432/legacy_fk_ci?sslmode=disable'
           for file in migrations/*.sql; do
@@ -72,6 +76,12 @@ jobs:
             fi
             psql "$legacy" -X -v ON_ERROR_STOP=1 --single-transaction -f "$file"
           done
+          if psql "$legacy" -X -v ON_ERROR_STOP=1 --single-transaction -f migrations/0158_validate_kernel_challenge_trusted_key.sql > /tmp/ce-fk-legacy-denial.log 2>&1; then
+            echo "UNEXPECTED_LEGACY_VALIDATION"; exit 1
+          fi
+          cat /tmp/ce-fk-legacy-denial.log
+          grep -q 'TRUSTED_KEY_FK_ORPHANS_HOLD: 1' /tmp/ce-fk-legacy-denial.log
+          echo "PASS_ACTUAL_FORWARD_MIGRATION_DENIES_ORPHAN"
           psql "$legacy" -X -v ON_ERROR_STOP=1 -f scripts/pmokernel-fk-legacy-rehearsal.sql
       - name: Verify actual lock timeout and synthetic volume rehearsal
         env:

@@ -12,6 +12,6 @@ test("historical SQL remediation pins remain byte-identical and remote hold cann
   const sha=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
   assert.equal(sha,pin.gitBlobSha1,pin.path);
  }
- for(const file of ["0102_acervo_menu.sql","0103_acervo_hubs.sql","0130_kernel_manifest_version.sql","0153_amarracao_candidate_38_6a.sql"])
+ for(const file of ["0102_acervo_menu.sql","0103_acervo_hubs.sql","0130_kernel_manifest_version.sql","0153_amarracao_candidate_38_6a.sql","0158_validate_kernel_challenge_trusted_key.sql"])
   assert.throws(()=>assertRemoteMigrationPlanSafe([file],[]),/REMOTE_MIGRATION_HOLD/);
 });

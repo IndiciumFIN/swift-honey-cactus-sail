@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "source": {
+    "commit": "001571c976da864e56bba227503fffa8a31105f4",
+    "mainRun": 46150841986,
+    "mainJob": 140996927707,
+    "passed": 712,
+    "failed": 0,
+    "skipped": 8,
+    "pgTapRun": 46150842106,
+    "catalogRun": 46150841963,
+    "postgresRun": 46150841983,
+    "postgresJob": 140996927541,
+    "squawkRun": 46150842018,
+    "squawkJob": 140996927703,
+    "sqlHistoricalGroups": 7,
+    "sqlHistoricalOccurrences": 8
+  },
+  "operational": {
+    "lockElapsedMs": 2612,
+    "widenElapsedMs": 269,
+    "relationBytesBefore": 3260416,
+    "relationBytesAfter": 3514368,
+    "syntheticVersions": 2000,
+    "rollback": "PASS"
+  },
+  "before": {
+    "physical": 187,
+    "validated": 186,
+    "notValidated": [
+      "kernel_policy_challenge.kernel_challenge_trusted_key_fkey"
+    ]
+  },
+  "target": {
+    "physical": 187,
+    "validated": 187,
+    "notValidated": []
+  },
+  "migration": "migrations/0158_validate_kernel_challenge_trusted_key.sql",
+  "checks": [
+    "exact FK identity and column tuple",
+    "orphan count zero",
+    "native VALIDATE CONSTRAINT",
+    "all 187 validated",
+    "exact documentary delta",
+    "actual migration rollback and legacy orphan rejection",
+    "remote migration hold"
+  ],
+  "priorArtifact": {
+    "id": 15265552390,
+    "zipSha256": "264015edab0f8052b35c3c31f37562ed3f8554d82492b5489bc476ded5d412b6",
+    "jsonSha256": "4323a542ab30ad872e3521158e6c3d0a62977c89b6e77391ba6acfa6e25d113c",
+    "independentHashRechecked": true
+  },
+  "newCI": "PENDING",
+  "keyProvenance": "NOT_VERIFIED",
+  "remoteVerified": false,
+  "admission": false,
+  "execution": false,
+  "publication": false
+}

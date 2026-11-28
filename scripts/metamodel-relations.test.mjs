@@ -50,7 +50,9 @@ test("ordered FK pairs, cardinality evidence and documentary aliases",async()=>{
   assert.deepEqual(missing,[],"all FK identities have documentary mapping");
   assert.deepEqual(unresolved,[],"all documentary aliases resolve without guessing");
   assert.deepEqual(review,[],"all documentary cardinalities match supported maximum");
-  assert.deepEqual(counts.notValidated,["kernel_policy_challenge.kernel_challenge_trusted_key_fkey"],"retain explicit unvalidated FK HOLD");
+  assert.deepEqual(counts.notValidated,[],"all 187 physical FKs must be validated in the migrated candidate");
+  assert.equal(physical.filter(f=>f.validated).length,187);
+  console.log("METAMODEL_FK_PHYSICAL_VALIDATION "+JSON.stringify({physical:187,validated:187,unvalidated:0,status:"CANDIDATE_HOLD",remoteVerified:false}));
  }finally{await db.close();}
 });
 test("ordered pairing rejects cross-pair matches and conditional uniqueness is explicit",()=>{

@@ -22,7 +22,7 @@ begin
  exception when foreign_key_violation then null;
  end;
 end $$;
-alter table public.kernel_policy_challenge validate constraint kernel_challenge_trusted_key_fkey;
+\ir ../migrations/0158_validate_kernel_challenge_trusted_key.sql
 do $$
 begin
  if not exists(select 1 from pg_constraint where conrelid='public.kernel_policy_challenge'::regclass and conname='kernel_challenge_trusted_key_fkey' and convalidated) then raise exception 'VALIDATION_FAILED'; end if;
