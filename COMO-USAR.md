@@ -1,9 +1,7 @@
 # Como usar este repositório
 
 Repositório vigente: `IndiciumFIN/swift-honey-cactus-sail`.
-Não publicar em `IndiciumFIN/dev-chatgpt-workspace`. O script
-`tools/publicar-workspace.ps1` ainda aponta para aquele remoto antigo e não é
-o procedimento desta `main`.
+Não publicar em `IndiciumFIN/dev-chatgpt-workspace`. Não há script de publicação na raiz.
 
 ```bash
 npm ci

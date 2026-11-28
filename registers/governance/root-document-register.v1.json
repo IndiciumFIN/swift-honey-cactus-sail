@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "id": "root-document-register",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "DRAFT_FOR_GOVERNED_REVIEW",
   "asOf": "2026-11-28",
   "repository": "IndiciumFIN/swift-honey-cactus-sail",
   "scope": "arquivos regulares na raiz; diretórios não entram",
   "kernelAdmission": false,
-  "rule": "Arquivo novo na raiz, arquivo registrado ausente ou byte diferente do sha256 reprova o gate. Atualizar este registro e a versão é o único desbloqueio.",
+  "rule": "Arquivo novo na raiz, arquivo registrado ausente ou byte diferente do sha256 reprova o gate. Atualizar este registro e a versão é o único desbloqueio. 1.1.0 retira a citação do publicador antigo.",
   "denied": [
     "PENDENCIAS.md",
     "ANALISE-PENDENCIAS.md",
@@ -95,8 +95,8 @@
     {
       "path": "COMO-USAR.md",
       "role": "procedimento",
-      "bytes": 2088,
-      "sha256": "60af58a3c7484bf33fdad08b73e4e1a74937b2ca82a26fd469a68cb0c47d7fbf"
+      "bytes": 2011,
+      "sha256": "76cc2d8c32b5491e00452d99d83f5bd60371a7148360ad29a7065e41fb156cca"
     },
     {
       "path": "eslint.config.mjs",
@@ -149,8 +149,8 @@
     {
       "path": "WORKSPACE.md",
       "role": "destino de escrita vigente",
-      "bytes": 668,
-      "sha256": "6273aae54459749442301a950b89244008af28377e9600ec630200ff0969c855"
+      "bytes": 590,
+      "sha256": "3eeb5886af3f7505390c117d16fbcec2b568f2a5ae1717a32c8ac7c04a6c76da"
     }
   ]
 }

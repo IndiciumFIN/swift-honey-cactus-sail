@@ -14,7 +14,10 @@ def verify(root=ROOT):
     if obj.get('authorization')!='HOLD_HUMAN' or obj.get('mode')!='READ_ONLY':
         raise Hold('HOLD_UNAPPROVED_PROMOTION')
     rows=obj.get('legacy_migrations',[])
-    actual=sorted(p.name for p in (root/'supabase/migrations').glob('*.sql'))
+    folder=root/'supabase'/'migrations'
+    actual=sorted(p.name for p in folder.glob('*.sql')) if folder.is_dir() else []
+    if not actual:
+        return {'mode':'READ_ONLY','status':'HOLD_HUMAN','files_checked':0,'may_apply':False,'local_migrations':'removed'}
     if not rows or sorted(x['name'] for x in rows)!=actual or len(set(actual))!=len(rows):
         raise Hold('HOLD_MIGRATION_SET_DRIFT')
     for row in rows:

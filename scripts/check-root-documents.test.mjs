@@ -22,7 +22,7 @@ function run(root) {
   }
 }
 
-test("a raiz atual bate com o registro 1.0.0", () => {
+test("a raiz atual bate com o registro versionado", () => {
   const result = run(repo);
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /PASS 23 arquivos/);

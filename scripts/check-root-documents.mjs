@@ -29,8 +29,8 @@ const registerPath = join(root, REGISTER);
 const doc = JSON.parse(readFileSync(registerPath, "utf8"));
 const failures = [];
 
-if (doc.version !== "1.0.0") {
-  failures.push(`versão do registro não é 1.0.0: ${doc.version}`);
+if (typeof doc.version !== "string" || !/^\d+\.\d+\.\d+$/.test(doc.version)) {
+  failures.push(`versão do registro ausente ou inválida: ${doc.version}`);
 }
 if (!Array.isArray(doc.files) || doc.files.length === 0) {
   failures.push("registro sem arquivos");

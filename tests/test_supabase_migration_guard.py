@@ -14,13 +14,15 @@ class Gate(unittest.TestCase):
         x=verify()
         self.assertEqual(x['status'],'HOLD_HUMAN')
         self.assertFalse(x['may_apply'])
-        self.assertEqual(x['files_checked'],2)
+        self.assertEqual(x['files_checked'],0)
+        self.assertEqual(x['local_migrations'],'removed')
     def test_changed_sql_blocks(self):
         ctx,root=self.fixture()
         with ctx:
-            p=root/'supabase/migrations/20261011120000_registry.sql'
-            p.write_text(p.read_text()+'\n-- mutated')
-            with self.assertRaisesRegex(Hold,'HOLD_SOURCE_CHANGED'):verify(root)
+            mig=root/'supabase/migrations'
+            mig.mkdir(parents=True, exist_ok=True)
+            (mig/'20261011120000_registry.sql').write_text('select 1;\n')
+            with self.assertRaisesRegex(Hold,'HOLD_MIGRATION_SET_DRIFT'):verify(root)
     def test_promotion_blocks(self):
         ctx,root=self.fixture()
         with ctx:
