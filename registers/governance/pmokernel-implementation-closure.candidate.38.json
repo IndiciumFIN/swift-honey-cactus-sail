@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "scope": "IMPLEMENTED_CANDIDATE_TECHNICAL_VALIDATION_ONLY",
+  "status": "CANDIDATE_HOLD",
+  "audit": {
+    "phase": "38.7",
+    "state": "NOT_STARTED_SEPARATE"
+  },
+  "source": {
+    "commit": "41417ca52f014a25c419179da466932282907d86",
+    "mainRun": 46151245468,
+    "mainJob": 140998143092,
+    "passed": 712,
+    "failed": 0,
+    "skipped": 8,
+    "pgTapRun": 46151245477,
+    "catalogRun": 46151245531,
+    "postgresRun": 46151245456,
+    "postgresJob": 140998143163,
+    "squawkRun": 46151245614,
+    "squawkJob": 140998143624
+  },
+  "stages": [
+    {
+      "id": "38.1",
+      "scope": "nominal census",
+      "implementation": "COMPLETE",
+      "technicalValidation": "PASS"
+    },
+    {
+      "id": "38.2",
+      "scope": "objective metadata/type/required gaps",
+      "implementation": "COMPLETE",
+      "technicalValidation": "PASS"
+    },
+    {
+      "id": "38.3",
+      "scope": "1255 specification records; 952 drafts",
+      "implementation": "COMPLETE",
+      "technicalValidation": "PASS",
+      "semanticApproval": "NOT_VERIFIED"
+    },
+    {
+      "id": "38.4",
+      "scope": "187 static entity projections and PK",
+      "implementation": "COMPLETE",
+      "technicalValidation": "PASS"
+    },
+    {
+      "id": "38.5",
+      "scope": "187 physical FK mappings and 192 documentary cardinalities",
+      "implementation": "COMPLETE",
+      "technicalValidation": "PASS"
+    },
+    {
+      "id": "38.6",
+      "scope": "implemented candidate controls: runtime decimal transport, physical FK validation, synthetic widening/rollback, historical pins and lock tests",
+      "implementation": "COMPLETE_IN_DEFINED_CANDIDATE_SCOPE",
+      "technicalValidation": "PASS_IN_DEFINED_CANDIDATE_SCOPE",
+      "releaseRemediation": "HOLD"
+    }
+  ],
+  "relation": {
+    "artifactId": 15266181304,
+    "zipBytes": 14616,
+    "zipSha256": "49f40baeb39f7dde6179b0fddee4f160687953f0c50863dd3e2196b7a7464e2c",
+    "jsonBytes": 192653,
+    "jsonSha256": "bdddd78112d84e032df4146bc8262186d5b987b40fa1d904f2e44541aee06a7c",
+    "independentRetrieval": "PASS",
+    "independentHashes": "PASS",
+    "physical": 187,
+    "validated": 187,
+    "documentary": 192,
+    "composite": 33,
+    "unvalidated": 0,
+    "cardinalityReview": 0
+  },
+  "operational": {
+    "postgres": "16.16",
+    "lockElapsedMs": 3042,
+    "widenElapsedMs": 75,
+    "syntheticVersions": 2000,
+    "relationBytesBefore": 3260416,
+    "relationBytesAfter": 3514368,
+    "cleanValidation": "PASS",
+    "actualOrphanDenial": "PASS",
+    "rollback": "PASS",
+    "validatorRuns": 1,
+    "attestations": 1
+  },
+  "sql": {
+    "fullGate": "FAIL",
+    "historicalGroups": 7,
+    "historicalOccurrences": 8,
+    "baselineChanged": false,
+    "prospectiveStrictRange": {
+      "from": 146,
+      "through": 159,
+      "expectedWarnings": 0,
+      "state": "PENDING_CI"
+    }
+  },
+  "deferredTests": {
+    "total": 8,
+    "ckoEvidence": 7,
+    "r83ExternalSourceCheckouts": 1,
+    "state": "NOT_RUN",
+    "reason": "Original evidence unavailable/deferred or separate branch workflow; no synthesized records or false PASS"
+  },
+  "releaseBlockers": [
+    "Historical global Squawk FAIL; original migrations retained",
+    "BIGINT widening is rehearsal only, not root or remote promotion",
+    "Real remote migration ledger and cryptographic key provenance unverified",
+    "Production-equivalent performance not established",
+    "Semantic approval of specifications and admission not granted"
+  ],
+  "remoteVerified": false,
+  "admission": false,
+  "execution": false,
+  "publication": false
+}
