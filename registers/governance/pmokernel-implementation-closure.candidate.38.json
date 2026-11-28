@@ -97,7 +97,10 @@
       "from": 146,
       "through": 159,
       "expectedWarnings": 0,
-      "state": "PENDING_CI"
+      "state": "PASS",
+      "observedWarnings": 0,
+      "runId": 46151973244,
+      "jobId": 141000363512
     }
   },
   "deferredTests": {
@@ -117,5 +120,79 @@
   "remoteVerified": false,
   "admission": false,
   "execution": false,
-  "publication": false
+  "publication": false,
+  "technicalClosure": {
+    "state": "PASS_IMPLEMENTED_CANDIDATE_TECHNICAL_CLOSURE",
+    "scope": "DEFINED_IMPLEMENTED_CANDIDATE_ONLY",
+    "validatedCommit": "422c19d4c0e63f1fef7bac9e8c414b349986545a",
+    "implementedStages": 6,
+    "validatedStages": 6,
+    "gateImplementation": "COMPLETE",
+    "gateValidation": "PASS",
+    "auditIncluded": false,
+    "workflows": {
+      "main": {
+        "runId": 46151973244,
+        "jobId": 141000363512,
+        "result": "PASS",
+        "passed": 712,
+        "failed": 0,
+        "skipped": 8
+      },
+      "pgTap": {
+        "runId": 46151973205,
+        "result": "PASS"
+      },
+      "catalog": {
+        "runId": 46151973227,
+        "result": "PASS"
+      },
+      "postgres": {
+        "runId": 46151973209,
+        "jobId": 141000363314,
+        "result": "PASS",
+        "physicalFK": 187,
+        "validatedFK": 187,
+        "lockElapsedMs": 3042,
+        "widenElapsedMs": 74,
+        "syntheticVersions": 2000,
+        "relationBytesBefore": 3260416,
+        "relationBytesAfter": 3514368,
+        "orphanDenial": "PASS",
+        "rollback": "PASS"
+      },
+      "globalSquawk": {
+        "runId": 46151973266,
+        "jobId": 141000363240,
+        "result": "FAIL_HISTORICAL",
+        "groups": 7,
+        "occurrences": 8
+      }
+    },
+    "census": {
+      "tables": 187,
+      "columns": 1255,
+      "staticEntities": 187,
+      "physicalFK": 187,
+      "validatedFK": 187,
+      "documentaryRelations": 192,
+      "compositeFK": 33,
+      "structuralIssueClasses": 15,
+      "structuralIssueClassesWithFindings": 0
+    },
+    "artifact": {
+      "id": 15265523686,
+      "runId": 46151973244,
+      "zipBytes": 14616,
+      "zipSha256": "f809db4caadbcbd2bc89dbaa999d029663ee0cb72620d89a02bf3be0240be46c",
+      "jsonBytes": 192653,
+      "jsonSha256": "bdddd78112d84e032df4146bc8262186d5b987b40fa1d904f2e44541aee06a7c",
+      "independentRetrieval": "PASS",
+      "independentZipHash": "PASS",
+      "independentJsonHash": "PASS",
+      "sidecar": "PASS",
+      "population": "PASS",
+      "expiresAt": "2027-02-26T13:54:57Z"
+    }
+  }
 }
