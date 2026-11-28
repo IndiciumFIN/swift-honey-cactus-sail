@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "scope": "CYCLE_19_28_ONLY_NOT_PLATFORM_OR_RELEASE",
+  "repository": "IndiciumFIN/swift-honey-cactus-sail",
+  "branch": "main",
+  "baselineCommit": "2ef88f8f910d18313b29327a817952f3d359d8fc",
+  "baselineTree": "9adb0cb7d1f7e3a0b5799df7cfc068a138651e83",
+  "admission": false,
+  "execution": false,
+  "publication": false,
+  "remoteMigrationAuthorized": false,
+  "stages": [
+    {
+      "version": 19,
+      "title": "Bloqueio legado",
+      "implementation": "VERSIONED",
+      "release": "HOLD",
+      "document": "docs/versionamento/0.1.0-candidate.19.md"
+    },
+    {
+      "version": 20,
+      "title": "Reconciliação de fontes",
+      "implementation": "VERSIONED",
+      "release": "HOLD",
+      "document": "docs/versionamento/0.1.0-candidate.20.md"
+    },
+    {
+      "version": 21,
+      "title": "FIND TASK WO",
+      "implementation": "VERSIONED",
+      "release": "HOLD",
+      "document": "docs/versionamento/0.1.0-candidate.21.md"
+    },
+    {
+      "version": 22,
+      "title": "Manifest Registry",
+      "implementation": "VERSIONED",
+      "release": "HOLD",
+      "document": "docs/versionamento/0.1.0-candidate.22.md"
+    },
+    {
+      "version": 23,
+      "title": "Policy Bundle Registry",
+      "implementation": "VERSIONED",
+      "release": "HOLD",
+      "document": "docs/versionamento/0.1.0-candidate.23.md"
+    },
+    {
+      "version": 24,
+      "title": "Validator Evidence Registry",
+      "implementation": "VERSIONED",
+      "release": "HOLD",
+      "document": "docs/versionamento/0.1.0-candidate.24.md"
+    },
+    {
+      "version": 25,
+      "title": "Context Resolver V2",
+      "implementation": "VERSIONED",
+      "release": "HOLD",
+      "document": "docs/versionamento/0.1.0-candidate.25.md"
+    },
+    {
+      "version": 26,
+      "title": "Integração administrativa",
+      "implementation": "VERSIONED",
+      "release": "HOLD",
+      "document": "docs/versionamento/0.1.0-candidate.26.md"
+    },
+    {
+      "version": 27,
+      "title": "Auditoria transversal",
+      "implementation": "VERSIONED",
+      "release": "HOLD",
+      "document": "docs/versionamento/0.1.0-candidate.27.md"
+    },
+    {
+      "version": 28,
+      "title": "Consolidação técnica",
+      "implementation": "DOCUMENTED_IN_THIS_CANDIDATE",
+      "release": "HOLD",
+      "document": "docs/versionamento/0.1.0-candidate.28.md"
+    }
+  ],
+  "baselinePins": [
+    {
+      "path": "docs/versionamento/0.1.0-candidate.19.md",
+      "gitBlobSha1": "2885d0c13cc6b9c85b78024753fd8fb618e56568",
+      "bytes": 2259
+    },
+    {
+      "path": "docs/versionamento/0.1.0-candidate.20.md",
+      "gitBlobSha1": "e03498ae833328b2c4f2375d8862b27bf10b9907",
+      "bytes": 2059
+    },
+    {
+      "path": "docs/versionamento/0.1.0-candidate.21.md",
+      "gitBlobSha1": "32340149302de16e4e1fd191a3e58f8808310f7b",
+      "bytes": 1309
+    },
+    {
+      "path": "docs/versionamento/0.1.0-candidate.22.md",
+      "gitBlobSha1": "fe489bd654b779e85c220d4af3ef462c668aa4af",
+      "bytes": 1513
+    },
+    {
+      "path": "docs/versionamento/0.1.0-candidate.23.md",
+      "gitBlobSha1": "ec6043c9664c3240092eea28dca1de218c6c9db7",
+      "bytes": 1938
+    },
+    {
+      "path": "docs/versionamento/0.1.0-candidate.24.md",
+      "gitBlobSha1": "5b741f0fdf5806d3b1151f2ee1ff9b33c65b7db9",
+      "bytes": 1699
+    },
+    {
+      "path": "docs/versionamento/0.1.0-candidate.25.md",
+      "gitBlobSha1": "e8ffd8543267863710eb740120c0dc27807523af",
+      "bytes": 1656
+    },
+    {
+      "path": "docs/versionamento/0.1.0-candidate.26.md",
+      "gitBlobSha1": "af0f6bcdf2466765359d93b2fb8323e8bde6ff2d",
+      "bytes": 1716
+    },
+    {
+      "path": "docs/versionamento/0.1.0-candidate.27.md",
+      "gitBlobSha1": "910260c53c1e710edc472e8055903ebfe1e53ba7",
+      "bytes": 1149
+    },
+    {
+      "path": "docs/versionamento/0.1.0-candidate.26.1.md",
+      "gitBlobSha1": "31a6cdc3bc8ed16ae17fa972bb0fc557908294c3",
+      "bytes": 419
+    },
+    {
+      "path": "docs/PLAN-PMOKERNEL-FINALIZATION-v0.1.0.md",
+      "gitBlobSha1": "78debad3564ff8abe4361aff8ad40b9dc79cc107",
+      "bytes": 45947
+    },
+    {
+      "path": "docs/PLAN-TASKS-PMOKERNEL-v0.1.0.json",
+      "gitBlobSha1": "5ff75df50ca61a5fb0cf7f02a19aefe52ad8846d",
+      "bytes": 153701
+    },
+    {
+      "path": "registers/pmo/queue.v1.json",
+      "gitBlobSha1": "c713557a808857eab9952e511d1f2a10bfa6f828",
+      "bytes": 14417
+    },
+    {
+      "path": "registers/governance/find-register.v1.json",
+      "gitBlobSha1": "a961ca69b23e7431dac476cd78b433baade09083",
+      "bytes": 18312
+    },
+    {
+      "path": "registers/governance/pmokernel-source-reconciliation.v1.json",
+      "gitBlobSha1": "2a20dbbb3fd28576b4776bc7f7d387c8cc51a31a",
+      "bytes": 7214
+    },
+    {
+      "path": "registers/governance/find-task-wo-reconciliation.v1.json",
+      "gitBlobSha1": "be021b904cda967fd2786005bd2262b8b4c1d1f7",
+      "bytes": 11395
+    },
+    {
+      "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "gitBlobSha1": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+      "bytes": 7814
+    },
+    {
+      "path": "registers/governance/opa-bundle-candidate.v1.json",
+      "gitBlobSha1": "fc8d084f1ae46ff0893078c19561c55669781771",
+      "bytes": 1735
+    },
+    {
+      "path": "migrations/0026_control_plane.sql",
+      "gitBlobSha1": "b754cc79d3625456adbef96bcdb2d93c9f91dfd2",
+      "bytes": 12500
+    },
+    {
+      "path": "migrations/0027_kernel_admission.sql",
+      "gitBlobSha1": "bd42b910fbd1a7f0ed662636baf3efc8cdc37a98",
+      "bytes": 4002
+    },
+    {
+      "path": "migrations/0115_kernel_challenge.sql",
+      "gitBlobSha1": "f9e5d6b3aa5bb5b252b83e939d6ce028f6e34166",
+      "bytes": 5597
+    },
+    {
+      "path": "migrations/0117_kernel_trusted_key.sql",
+      "gitBlobSha1": "bd39938913e7c58d3a0aaec53e622e63f7fb573a",
+      "bytes": 5355
+    },
+    {
+      "path": "migrations/0119_kernel_candidate_rbac.sql",
+      "gitBlobSha1": "5c261f97cb29f826054f5c08009a876b4f94942f",
+      "bytes": 5412
+    },
+    {
+      "path": "migrations/0122_kernel_opa_correlation.sql",
+      "gitBlobSha1": "13b2c68893af0f18476e2fd346d25d06942aaf74",
+      "bytes": 2468
+    },
+    {
+      "path": "migrations/0126_kernel_legacy_hold.sql",
+      "gitBlobSha1": "31910bbd17b4da12d0ebd001b9db00efe60554bc",
+      "bytes": 849
+    },
+    {
+      "path": "migrations/0130_kernel_manifest_version.sql",
+      "gitBlobSha1": "0eec1af44d18fefccb44f9412c38df8354a23b44",
+      "bytes": 4440
+    },
+    {
+      "path": "migrations/0131_policy_bundle_version.sql",
+      "gitBlobSha1": "174b60a9d2b2948d785c92552e5e59870b157ae3",
+      "bytes": 12918
+    },
+    {
+      "path": "migrations/0132_kernel_validator_evidence.sql",
+      "gitBlobSha1": "12d6d5342db8a5185403820844e25c2280638043",
+      "bytes": 10982
+    },
+    {
+      "path": "migrations/0135_amarracao_candidate_27.sql",
+      "gitBlobSha1": "89046de18bdb2784216c70425ceca83408525d39",
+      "bytes": 651
+    },
+    {
+      "path": "src/core/kernel/context-resolver-v2.server.ts",
+      "gitBlobSha1": "8ee9765b12623d6fca92582ee41ddcf7dff97af1",
+      "bytes": 9793
+    },
+    {
+      "path": "src/core/kernel/crypto.server.ts",
+      "gitBlobSha1": "8b8632a176df531b7d719713421c3f8e52c2a116",
+      "bytes": 10463
+    },
+    {
+      "path": "src/core/kernel/challenge.server.ts",
+      "gitBlobSha1": "ec1c88250c8bd05cea2ce8115f8461fd581071ba",
+      "bytes": 7512
+    },
+    {
+      "path": "src/core/kernel/opa-candidate.server.ts",
+      "gitBlobSha1": "5fdd5933f4c8c24993fd146c4d53b2515d4e5ed1",
+      "bytes": 2644
+    },
+    {
+      "path": "src/components/admin/shell.tsx",
+      "gitBlobSha1": "41a24f8a797c09f81da5dea59de231a41220d577",
+      "bytes": 2923
+    },
+    {
+      "path": "src/components/admin/kernel-candidate-desk.tsx",
+      "gitBlobSha1": "ead1a6e3e1f0f31d949207d235aabd48752406e1",
+      "bytes": 6988
+    },
+    {
+      "path": "src/lib/source.functions.ts",
+      "gitBlobSha1": "0a5476d388da1bbcd1451ee6c3efb82377a9bdbf",
+      "bytes": 23567
+    },
+    {
+      "path": "src/lib/metamodel.ts",
+      "gitBlobSha1": "ed18298e0240955cf8b7641de8427c4e09aba2d4",
+      "bytes": 6800
+    },
+    {
+      "path": "src/lib/file-binding.test.ts",
+      "gitBlobSha1": "f21edc08a6126ceebe23c95a6bc015c27a3937a2",
+      "bytes": 3482
+    },
+    {
+      "path": "pgtap/pmokernel_transversal_audit.sql",
+      "gitBlobSha1": "198bc3804b7ccb050ee5951a3c98e08ede4e673b",
+      "bytes": 4221
+    },
+    {
+      "path": "scripts/kernel-context-resolver-v2.test.mjs",
+      "gitBlobSha1": "64ce03060adf714298879b0f0ecc6fdcc42370ad",
+      "bytes": 7375
+    },
+    {
+      "path": "scripts/admin-ux-e2e.mjs",
+      "gitBlobSha1": "2903f05e17c7ac17502bc0d7d517f74a7545aecf",
+      "bytes": 5172
+    },
+    {
+      "path": "scripts/migrate.mjs",
+      "gitBlobSha1": "d3bc5b659ce28ace70c78e25592f58ad7bd22141",
+      "bytes": 3528
+    },
+    {
+      "path": "scripts/migration-plan.mjs",
+      "gitBlobSha1": "cab10e0e92aac377aaee481b354196a805033719",
+      "bytes": 2222
+    },
+    {
+      "path": "scripts/pgtap-run.mjs",
+      "gitBlobSha1": "82f79d724d95ff836db9e785cbe4034d330b60ac",
+      "bytes": 1753
+    },
+    {
+      "path": "scripts/lib/pgtap-result.mjs",
+      "gitBlobSha1": "2275029a9068da1df074dc2f768a30e29b283ee4",
+      "bytes": 174
+    },
+    {
+      "path": "scripts/squawk-baseline.json",
+      "gitBlobSha1": "c9bb747ac138f092adac90fcea5bd78d73ea5874",
+      "bytes": 9784
+    }
+  ],
+  "gateEvidence": {
+    "main": {
+      "runId": 46141492445,
+      "jobId": 140968207851,
+      "result": "PASS",
+      "tests": 694,
+      "passed": 686,
+      "skipped": 8,
+      "failed": 0
+    },
+    "pgtap": {
+      "runId": 46141492484,
+      "jobId": 140968208053,
+      "result": "PASS",
+      "transversalAssertions": 9
+    },
+    "catalog": {
+      "runId": 46141492414,
+      "jobId": 140968207744,
+      "result": "PASS_WITH_TIMEOUT_WARNING"
+    },
+    "squawk": {
+      "runId": 46141492427,
+      "jobId": 140968207945,
+      "result": "FAIL",
+      "groups": 7,
+      "occurrences": 8
+    }
+  },
+  "verifiedFindings": [
+    {
+      "id": "A27-01",
+      "state": "VERIFIED_IN_CI_SCOPE",
+      "runId": 46141492445,
+      "jobId": 140968207851,
+      "evidence": "Main workflow success; explicit typed diagnostic return contract."
+    },
+    {
+      "id": "A27-02",
+      "state": "VERIFIED_IN_CI_SCOPE",
+      "runId": 46141492445,
+      "jobId": 140968207851,
+      "evidence": "Test 35: all tracked files bound; only frozen tokens canonical."
+    },
+    {
+      "id": "A27-03",
+      "state": "VERIFIED_IN_CI_SCOPE",
+      "runId": 46141492445,
+      "jobId": 140968207851,
+      "evidence": "Tests 298 and 299 passed, including persisted admin/subscriber/revocation, no live session certification."
+    }
+  ],
+  "openFindings": [
+    {
+      "id": "A27-04",
+      "severity": "HIGH",
+      "area": "SQL_LINT",
+      "state": "OPEN_HOLD",
+      "fact": "7 Squawk rule/file groups: six historical 0102/0103, two int occurrences grouped in 0130; no waiver or historical edits.",
+      "acceptance": "forward remediation with lock and dependency analysis; separately govern historical baseline"
+    },
+    {
+      "id": "A27-05",
+      "severity": "HIGH",
+      "area": "AUTHORITY",
+      "state": "OPEN_HOLD",
+      "fact": "WO immutable digest and PMO/Commander/Kernel identity not authoritative; 9 bindings remain HOLD.",
+      "acceptance": "reconcile identity and proof"
+    },
+    {
+      "id": "A27-06",
+      "severity": "HIGH",
+      "area": "APPROVAL",
+      "state": "OPEN_HOLD",
+      "fact": "Actor and approval attestation absent; role references are not authenticated approval.",
+      "acceptance": "authenticated approval registry and transactional revalidation"
+    },
+    {
+      "id": "A27-07",
+      "severity": "HIGH",
+      "area": "OPA",
+      "state": "OPEN_HOLD",
+      "fact": "Composition hash not signed archive or OPA context digest; remote cko_orch mapping and multipackage not proven.",
+      "acceptance": "operational bundle attestation and reconciliation"
+    },
+    {
+      "id": "A27-08",
+      "severity": "HIGH",
+      "area": "EVIDENCE",
+      "state": "OPEN_HOLD",
+      "fact": "Validator result/executor declared; JSONB collapses duplicate keys; retention and sensitive payload policy absent.",
+      "acceptance": "strict decoding, independent execution attestation, retention"
+    },
+    {
+      "id": "A27-09",
+      "severity": "HIGH",
+      "area": "ACCESS",
+      "state": "OPEN_HOLD",
+      "fact": "Admin uses shared application client; no independent least-privilege service role; revocation after SELECT not covered.",
+      "acceptance": "dedicated reader provisioning and end-to-end access test"
+    },
+    {
+      "id": "A27-10",
+      "severity": "MEDIUM",
+      "area": "UI",
+      "state": "OPEN_HOLD",
+      "fact": "Existing admin browser workflow tests navigation /admin and /oficina-local; not M03 diagnostic or authenticated lookup.",
+      "acceptance": "specific M03 desktop/mobile E2E; screenshots and live session validation"
+    },
+    {
+      "id": "A27-11",
+      "severity": "MEDIUM",
+      "area": "METAMODEL",
+      "state": "OPEN_HOLD",
+      "fact": "Persisted dictionary is read by ModelDesk. Static metamodel.ts omits seven candidate tables and repeats legacy kernel entries. Do not create competing authority.",
+      "acceptance": "reconcile static projection consumers and structured schema_relation population"
+    },
+    {
+      "id": "A27-12",
+      "severity": "MEDIUM",
+      "area": "TEST_ASSURANCE",
+      "state": "OPEN_HOLD",
+      "fact": "pgTAP parser recognizes not ok only; does not independently validate TAP plan or zero assertions.",
+      "acceptance": "strengthen TAP parsing and negative harness cases"
+    },
+    {
+      "id": "A27-13",
+      "severity": "MEDIUM",
+      "area": "UI_SCOPE",
+      "state": "OPEN_HOLD",
+      "fact": "Current view resolves latest manifest only; full history/export absent; static 11 FINDs exclude separate R89 candidate.",
+      "acceptance": "history/export and explicit separate candidate view, no invented authority"
+    },
+    {
+      "id": "A28-01",
+      "severity": "MEDIUM",
+      "area": "CATALOG_EXECUTION",
+      "state": "OPEN_HOLD",
+      "fact": "Catalog job 140968207744 warns SET LOCAL outside transaction for 0130; catalog success does not validate actual timeout enforcement. Remote migrator uses per-file transactions.",
+      "acceptance": "Run catalog migrations in transaction-equivalent harness and verify effective timeouts; retain historical migration bytes."
+    },
+    {
+      "id": "A28-02",
+      "severity": "HIGH",
+      "area": "RELEASE_BOUNDARY",
+      "state": "OPEN_HOLD",
+      "fact": "assertRemoteMigrationPlanSafe blocks unapplied 0102/0103 only; root candidate migrations can be planned if historical files already recorded. No actual remote inventory or release authorization verified.",
+      "acceptance": "Enforce explicit release admission for candidate migrations and verify applied ledger hashes/privileges; do not run remote migrator while HOLD."
+    }
+  ],
+  "authorityGaps": 5,
+  "previousAuthorityBindings": 9,
+  "physical": {
+    "tables": 7,
+    "columns": 65
+  },
+  "planning": {
+    "workOrders": 10,
+    "tasks": 112,
+    "finds": 11,
+    "separateCandidate": 1,
+    "evidenceRefs": 36,
+    "sources": 18
+  },
+  "notes": "Snapshot of parent CI; candidate.28 CI not yet observed. Pin integrity is not semantic or production assurance. Local audit identifiers are not canonical FIND/TASK/WO."
+}
