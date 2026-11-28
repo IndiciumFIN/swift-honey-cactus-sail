@@ -95,6 +95,10 @@ test("physical census and strict candidate metamodel reconciliation",async()=>{
   }
   console.log("SPECIFICATION_CENSUS "+JSON.stringify({physical:pc.size,existing:sc.size-newSpecs.length,newDrafts:newSpecs.length,dictionaryDerived:newSpecs.length-unresolved.length,explicitlyUnresolved:unresolved.length,semanticApproval:"NOT_VERIFIED",unresolved}));
   assert.equal(rows.length,sn.size,"no duplicate static identities");
+  assert.deepEqual(issues.missingStatic,[]);
+  assert.deepEqual(issues.orphanStatic,[]);
+  assert.equal(sn.size,187);
+  for(const r of rows)assert.equal(r.key,pk.get(r.entity).join(" + "),r.entity);
   assert.equal(candidateColumns.length,143);
   assert.equal(colGrants.length,49);
   for(const e of scope){

@@ -5,7 +5,7 @@
 import {openMigrated} from "./lib/migrated-pglite.mjs";
 import {deriveMetamodelProjection} from "./lib/metamodel-projection.mjs";
 import {metamodel} from "../src/lib/metamodel.ts";
-const names=Object.entries(metamodel).filter(([k])=>k!=="notStored").flatMap(([,rows])=>rows.map(r=>r.entity));
+const names=Object.entries(metamodel).filter(([k])=>k!=="notStored"&&k!=="catalogProjection").flatMap(([,rows])=>rows.map(r=>r.entity));
 const {db}=await openMigrated();
 try {
  const result=await deriveMetamodelProjection(db,names);

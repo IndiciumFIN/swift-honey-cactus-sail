@@ -1,3 +1,5 @@
+import { catalogProjection } from "./metamodel-catalog.generated.ts";
+
 /** Metamodelo do banco. Paciente e escore da visita não são tabela. */
 
 export const metamodel = {
@@ -47,7 +49,7 @@ export const metamodel = {
     { entity: "schema_relation", key: "from_entity + name", stores: "ligação 1:1 ou 1:N entre tabelas", links: "schema_entity" },
     { entity: "business_rule", key: "id", stores: "regra de negócio em rascunho até aprovação" },
     { entity: "content_object", key: "slug", stores: "objeto de conteúdo; a página em português é a origem", links: "instrumento: tool_slug → source_tool.slug" },
-    { entity: "content_text", key: "slug, locale, view", stores: "texto de uma vista em um idioma; só publicado abre", links: "slug → content_object.slug" },
+    { entity: "content_text", key: "slug + locale + view", stores: "texto de uma vista em um idioma; só publicado abre", links: "slug → content_object.slug" },
     { entity: "content_alias", key: "path", stores: "endereço que aponta para o objeto, o idioma e a vista", links: "slug → content_object.slug" },
   ],
   clinical: [
@@ -86,6 +88,7 @@ export const metamodel = {
     { entity: "content_place", key: "id", stores: "a mesma página no objeto, na seção e no institucional" },
     { entity: "screen_dest", key: "id", stores: "destino de menu, card e item" },
   ],
+  catalogProjection,
   notStored: ["paciente", "escore da visita"],
 } as const;
 
