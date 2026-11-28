@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "source": {
+    "commit": "3950f5e4e966762bd72aa0c1f521988a4af5e26c",
+    "branch": "main",
+    "scope": "isolated CI synthetic fixtures only"
+  },
+  "runs": {
+    "main": {
+      "id": 46147303886,
+      "job": 140986082203,
+      "result": "PASS",
+      "nodePass": 707,
+      "nodeFail": 0,
+      "nodeSkip": 8
+    },
+    "pgtap": {
+      "id": 46147303848,
+      "job": 140986082134,
+      "result": "PASS"
+    },
+    "catalog": {
+      "id": 46147303862,
+      "result": "PASS"
+    },
+    "browser": {
+      "id": 46147303849,
+      "job": 140986082152,
+      "result": "PASS",
+      "marker": "PASS_M03_LOCAL_AUTH_HISTORY_EXPORT_REVOCATION",
+      "legacyAdminDatabase": "HOLD",
+      "artifact": {
+        "id": 15264332386,
+        "sha256": "6e3e1af89b5238e72efdb9378ebb74b8aa080c52411092a291e8bb26570b46da",
+        "digestSource": "GitHub upload log",
+        "independentVisualInspection": false
+      }
+    },
+    "squawk": {
+      "id": 46147303914,
+      "job": 140986082231,
+      "result": "FAIL",
+      "groups": 7,
+      "occurrences": 8
+    }
+  },
+  "decision": {
+    "localM03": "PASS_TESTED_SCOPE",
+    "roadmapCI": "10/10",
+    "globalHomologation": "HOLD",
+    "admission": false,
+    "execution": false,
+    "publication": false,
+    "remoteMigrationAuthorized": false
+  },
+  "remaining": [
+    "Historical SQL immutable findings A27-04; candidate widening not promoted",
+    "Global nominal metamodel reconciliation",
+    "Independent inspection of browser screenshots",
+    "Remote identity and database provisioning",
+    "Full signed or bulk export, PDF/Excel and approval/OPA history"
+  ]
+}

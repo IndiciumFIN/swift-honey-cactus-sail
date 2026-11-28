@@ -46,6 +46,23 @@ test("physical census and strict candidate metamodel reconciliation",async()=>{
   const required=phys.filter(c=>dm.has(id(c.entity,c.name))&&dm.get(id(c.entity,c.name)).required!==(c.is_nullable==="NO"||c.is_generated==="ALWAYS")).map(c=>id(c.entity,c.name));
   const keys=phys.filter(c=>dm.has(id(c.entity,c.name))&&dm.get(id(c.entity,c.name)).key_part!==(pk.get(c.entity)??[]).includes(c.name)).map(c=>id(c.entity,c.name));
   const issues={missingEntities:diff(pn,dn),orphanEntities:diff(dn,pn),missingStatic:diff(pn,sn),orphanStatic:diff(sn,pn),missingColumns:diff(pc,dc),orphanColumns:diff(dc,pc),missingSpecifications:diff(pc,sc),orphanSpecifications:diff(sc,pc),missingMetadata:diff(pc,mc),orphanMetadata:diff(mc,pc),types,required,keys,missingRelations:fk.filter(f=>!rel.some(r=>matches(f,r))).map(f=>id(f.entity,f.name)),orphanRelations:rel.filter(r=>!fk.some(f=>matches(f,r))).map(r=>id(r.from_entity,r.name))};
+  // Nominal remediation population: physical metadata only, no business rows.
+  const sortedIssues=Object.fromEntries(Object.entries(issues).map(([k,v])=>[k,[...v].sort()]));
+  const typeDetails=phys.filter(c=>types.includes(id(c.entity,c.name))).map(c=>({entity:c.entity,column:c.name,physical:c.data_type,documented:dm.get(id(c.entity,c.name)).data_type}));
+  const requiredDetails=phys.filter(c=>required.includes(id(c.entity,c.name))).map(c=>({entity:c.entity,column:c.name,physicalRequired:c.is_nullable==="NO"||c.is_generated==="ALWAYS",documentedRequired:dm.get(id(c.entity,c.name)).required}));
+  const physicalRelations=fk.map(f=>({entity:f.entity,constraint:f.name,parent:f.parent,columns:f.columns,parentColumns:f.parent_columns,definition:f.definition,validated:f.validated,firstPairMatches:rel.filter(r=>matches(f,r)).map(r=>({from:r.from_entity,name:r.name,to:r.to_entity})).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))}));
+  const documentaryGaps=rel.filter(r=>!fk.some(f=>matches(f,r))).sort((a,b)=>id(a.from_entity,a.name).localeCompare(id(b.from_entity,b.name)));
+  for(const [kind,items] of Object.entries(sortedIssues)){
+   assert.equal(new Set(items).size,items.length,"unique issue identity: "+kind);
+   // A separate line per issue class keeps logs machine-readable and bounded.
+   console.log("METAMODEL_ISSUES "+JSON.stringify({kind,count:items.length,items,status:"CANDIDATE_HOLD"}));
+  }
+  console.log("METAMODEL_TYPE_DETAILS "+JSON.stringify(typeDetails));
+  console.log("METAMODEL_REQUIRED_DETAILS "+JSON.stringify(requiredDetails));
+  for(const item of physicalRelations.filter(r=>r.firstPairMatches.length!==1))console.log("METAMODEL_RELATION_REVIEW "+JSON.stringify(item));
+  for(const item of documentaryGaps)console.log("METAMODEL_DOCUMENTARY_RELATION_REVIEW "+JSON.stringify(item));
+  // First-pair comparison is only a discovery heuristic for legacy documentation.
+  // Verify full ordered tuples for strict candidate relations using the exact SQL formatter.
   const candidateFK=fk.filter(f=>scope.includes(f.entity));
   const candidateColumns=phys.filter(c=>scope.includes(c.entity));
   const missingExact=candidateFK.filter(f=>!rel.some(r=>r.name==="fk-"+f.entity+"-"+f.name&&matches(f,r))).map(f=>id(f.entity,f.name));
@@ -62,6 +79,15 @@ test("physical census and strict candidate metamodel reconciliation",async()=>{
   }
   for(const name of ["missingColumns","orphanColumns","missingSpecifications","orphanSpecifications","missingMetadata","orphanMetadata","types","required","keys"])assert.deepEqual(issues[name].filter(k=>scope.includes(k.split(".")[0])),[],name);
   assert.deepEqual(missingExact,[]);
+  const exactTuples=await q(db,`select child.relname as entity,c.conname as name,parent.relname as parent,
+    (select string_agg(quote_ident(a.attname),', ' order by k.ord) from unnest(c.conkey) with ordinality k(attnum,ord) join pg_attribute a on a.attrelid=c.conrelid and a.attnum=k.attnum) as child_tuple,
+    (select string_agg(quote_ident(a.attname),', ' order by k.ord) from unnest(c.confkey) with ordinality k(attnum,ord) join pg_attribute a on a.attrelid=c.confrelid and a.attnum=k.attnum) as parent_tuple
+    from pg_constraint c join pg_class child on child.oid=c.conrelid join pg_class parent on parent.oid=c.confrelid join pg_namespace n on n.oid=child.relnamespace where n.nspname='public' and c.contype='f'`);
+  for(const f of exactTuples.filter(t=>scope.includes(t.entity))){
+   const expected="FK física "+f.name+": "+f.entity+" ("+f.child_tuple+") -> "+f.parent+" ("+f.parent_tuple+"). Cardinalidade máxima; nulabilidade no catálogo.";
+   const matchesExact=rel.filter(r=>r.name==="fk-"+f.entity+"-"+f.name&&r.from_entity===f.parent&&r.to_entity===f.entity&&r.definition===expected);
+   assert.equal(matchesExact.length,1,"exact ordered FK tuples: "+f.entity+"."+f.name);
+  }
   assert.ok(candidateFK.length>0);
  }finally{await db.close();}
 });
