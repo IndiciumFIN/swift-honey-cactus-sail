@@ -1,14 +1,31 @@
 import {useEffect,useMemo,useState,type Dispatch,type FormEvent,type ReactNode,type SetStateAction} from "react";
+import {Link} from "@tanstack/react-router";
 import {Breadcrumb} from "@/components/site/breadcrumb";
 import {Callout} from "@/components/site/callout";
 import { PageHero } from "@/components/page-hero";
 import {allows} from "@/lib/cookie-banner";
 import {addCareerApplication,addCareerMilestone,getCareerSnapshot,saveCareerProfile,saveCareerSkill,setCareerCredential,updateCareerApplication,type CareerAudience,type CareerSnapshot} from "@/lib/career.functions";
+import {CurriculumEditor} from "@/components/career/curriculum-editor";
+import {StudyDesk} from "@/components/education/study-desk";
+import {ResearchDesk} from "@/components/research/research-desk";
+import {SbarEditor} from "@/components/sbar/sbar-editor";
+import jobSites from "@/lib/career/job-sites.json";
 import "@/styles/career.css";
 
 const stageLabels:Record<string,string>={EXPLORING:"Explorando",STUDENT:"Estudante",FIRST_JOB:"Primeiro emprego",PROFESSIONAL:"Profissional",SPECIALIST:"Especialização",LEADERSHIP:"Liderança",RESEARCH:"Pesquisa",INTERNATIONAL:"Internacional"};
 const appStageLabels:Record<string,string>={SAVED:"Salva",APPLIED:"Candidatura enviada",INTERVIEW:"Entrevista",TECHNICAL_STAGE:"Etapa técnica",OFFER:"Proposta",APPROVED:"Aprovado",DECLINED:"Encerrado/recusado",CLOSED:"Fechado"};
 const credentialLabels:Record<string,string>={PLANNED:"Planejada",IN_PROGRESS:"Em andamento",COMPLETED:"Concluída",RENEWAL_REVIEW:"Revisar renovação"};
+const jobSentKey="ce.career.jobs.v1";
+const laborTools=[
+ {id:"ferias",title:"Férias",text:"Férias e o terço constitucional.",inputs:"salário base mensal, dias de férias e faltas",base:"CLT art. 129 a 153 · CF/88 art. 7º, XVII"},
+ {id:"adicional-noturno",title:"Adicional noturno",text:"Adicional sobre a hora e hora noturna reduzida. A enfermagem pode ter percentual próprio.",inputs:"salário base mensal, horas noturnas e percentual",base:"CLT art. 73 · Lei 11.901/2009"},
+ {id:"horas-extras",title:"Horas extras",text:"Hora extra de dia útil e de domingo ou feriado.",inputs:"salário base mensal, horas a 50% e horas em domingo ou feriado",base:"CLT art. 59 a 62 · CF/88 art. 7º, XVI"},
+ {id:"rescisao",title:"Rescisão",text:"Saldo, férias, 13º, aviso e FGTS. O tipo de desligamento muda as verbas.",inputs:"salário base, meses trabalhados e tipo de desligamento",base:"CLT art. 477 a 482 · Lei 12.506/2011"},
+];
+
+const hashAlias:Record<string,string>={estudo:"aprendizagem",pesquisa:"aprendizagem",sbar:"vida-profissional"};
+function moduleFromHash(hash:string,slugs:string[]){if(slugs.includes(hash))return hash;if(hashAlias[hash])return hashAlias[hash];return slugs[0]??""}
+function readJobSent(){if(typeof window==="undefined"||!allows("memory"))return {} as Record<string,string>;try{const raw=JSON.parse(localStorage.getItem(jobSentKey)||"{}");return raw&&typeof raw==="object"?raw as Record<string,string>:{}}catch{return {}}}
 
 function participantKey(){if(typeof window==="undefined")return"";const k="ce.career.participant.v1";let v=localStorage.getItem(k);if(!v){v=`anon-${crypto.randomUUID()}`;if(allows("memory"))localStorage.setItem(k,v)}return v}
 function Field({label,children}:{label:string;children:ReactNode}){return <label className="ce-career-field"><span>{label}</span>{children}</label>}
@@ -19,20 +36,20 @@ export function CareerHub({audience}:{audience:CareerAudience}){
  const key=useMemo(()=>participantKey(),[]);
  const refresh=()=>getCareerSnapshot({data:{audience,participantKey:key}}).then(x=>{setSnapshot(x);setStatus("Banco candidato PGLite sincronizado.");return x}).catch((e:Error)=>{setStatus(`Falha no candidato: ${e.message}`);throw e});
  useEffect(()=>{void refresh()},[audience]);
- useEffect(()=>{if(!snapshot)return;const h=location.hash.slice(1);const slug=snapshot.modules.some(m=>m.slug===h)?h:snapshot.modules[0]?.slug??"";setActive(slug);const f=()=>{const n=location.hash.slice(1);if(snapshot.modules.some(m=>m.slug===n))setActive(n)};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f)},[snapshot]);
+ useEffect(()=>{if(!snapshot)return;const slugs=snapshot.modules.map(m=>m.slug);const apply=()=>{const h=location.hash.slice(1);setActive(moduleFromHash(h,slugs));if(hashAlias[h])requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView({block:"start"}))};apply();addEventListener("hashchange",apply);return()=>removeEventListener("hashchange",apply)},[snapshot]);
  const mod=snapshot?.modules.find(m=>m.slug===active)??snapshot?.modules[0];
  const choose=(slug:string)=>{setActive(slug);history.replaceState(null,"",`#${slug}`)};
- if(!snapshot||!mod)return <main id="conteudo" className="ce-career"><Breadcrumb items={[{label:"Início",to:"/"},{label:audience==="YOUTH"?"Jovens":"Carreira"}]}/><PageHero eyebrow="Carreira · candidato DB-first" title={audience==="YOUTH"?"Portal do Jovem":"Carreira e Desenvolvimento"} lead={status}/></main>;
- return <main id="conteudo" className="ce-career" tabIndex={-1}>
+ if(!snapshot||!mod)return <div className="ce-career"><Breadcrumb items={[{label:"Início",to:"/"},{label:audience==="YOUTH"?"Jovens":"Carreira"}]}/><PageHero eyebrow="Carreira · candidato" title={audience==="YOUTH"?"Portal do Jovem":"Carreira"} lead={status}/></div>;
+ return <div className="ce-career" tabIndex={-1}>
   <Breadcrumb items={[{label:"Início",to:"/"},{label:snapshot.projection.title}]}/>
   <PageHero eyebrow={audience==="YOUTH"?"Jovens · descoberta e carreira":"Carreira · DB-first"} title={snapshot.projection.title} lead={snapshot.projection.lead}/>
-  <div className="ce-career-meta"><span className="ce-career-chip">CANDIDATE · branch isolada</span><span className="ce-career-chip">Fonte da interface: PGLite</span><span className="ce-career-chip">{audience==="YOUTH"?"projeção YOUTH":"projeção PROFESSIONAL"}</span></div>
+  <div className="ce-career-meta"><span className="ce-career-chip">CANDIDATE</span><span className="ce-career-chip">Sem homologação</span><span className="ce-career-chip">{audience==="YOUTH"?"projeção jovem":"projeção profissional"}</span></div>
   <Callout tone="warn"><b>Ambiente candidato.</b> Conteúdo editorial, requisitos profissionais, salários, vagas, concursos, credenciais e regras por jurisdição só podem ser promovidos quando a fonte correspondente for qualificada. Dados pessoais identificáveis não são armazenados neste workspace.</Callout>
   <div className="ce-career-shell">
    <nav className="ce-career-nav" aria-label={audience==="YOUTH"?"Portal do Jovem":"Módulos de Carreira"}>{snapshot.modules.map(m=><button key={m.id} type="button" aria-current={mod.slug===m.slug?"page":undefined} onClick={()=>choose(m.slug)}><small>{m.objectClass} · {m.family}</small>{m.title}</button>)}</nav>
    <section className="ce-career-main"><article className="ce-career-screen"><header className="ce-career-head"><div><p className="ce-career-kicker">{mod.objectClass} · {mod.family}</p><h2>{mod.title}</h2><p>{mod.description}</p></div><span className="ce-career-badge">{mod.objectClass}</span></header><CareerModule module={mod.slug} audience={audience} snapshot={snapshot} refresh={refresh} status={status}/></article></section>
   </div>
- </main>
+ </div>
 }
 
 function CareerModule({module,audience,snapshot,refresh,status}:{module:string;audience:CareerAudience;snapshot:CareerSnapshot;refresh:()=>Promise<CareerSnapshot>;status:string}){
@@ -90,7 +107,7 @@ function Skills({snapshot,refresh}:{snapshot:CareerSnapshot;refresh:()=>Promise<
 function Paths({snapshot}:{snapshot:CareerSnapshot}){return <div className="ce-career-grid">{snapshot.paths.map(p=><article className="ce-career-card" key={p.id}><h3>{p.title}</h3><p>{p.summary}</p><div className="ce-career-path" style={{marginTop:14}}>{snapshot.pathSteps.filter(s=>s.pathId===p.id).map(s=><div className="ce-career-step" key={s.stepOrder}><strong>{s.stepOrder}. {s.title}</strong><span>{s.description}</span></div>)}</div></article>)}</div>}
 
 function Opportunities({snapshot}:{snapshot:CareerSnapshot}){
- return <><div className="ce-career-grid is-3">{snapshot.opportunityTypes.map(o=><article className="ce-career-card" key={o.id}><h3>{o.title}</h3><p>{o.description}</p><footer><span className="ce-career-badge">{o.kind}</span>{o.officialSourceRequired?<span className="ce-career-badge">fonte oficial requerida</span>:null}</footer></article>)}</div><h3 style={{marginTop:18}}>Registros qualificados</h3>{snapshot.opportunities.length?<div className="ce-career-list">{snapshot.opportunities.map(o=><div className="ce-career-row" key={o.id}><div><h3>{o.title}</h3><p>{o.organization} · {o.locationText??o.jurisdiction}</p></div><span className="ce-career-badge">{o.status}</span></div>)}</div>:<div className="ce-career-empty">Nenhuma oportunidade real foi promovida. O banco está pronto para receber registros somente após source qualification, deduplicação e validade.</div>}</>
+ return <><div className="ce-career-grid is-3">{snapshot.opportunityTypes.map(o=><article className="ce-career-card" key={o.id}><h3>{o.title}</h3><p>{o.description}</p><footer><span className="ce-career-badge">{o.kind}</span>{o.officialSourceRequired?<span className="ce-career-badge">fonte oficial requerida</span>:null}</footer></article>)}</div><JobSites/><PublicExams/><h3 style={{marginTop:18}}>Registros qualificados</h3>{snapshot.opportunities.length?<div className="ce-career-list">{snapshot.opportunities.map(o=><div className="ce-career-row" key={o.id}><div><h3>{o.title}</h3><p>{o.organization} · {o.locationText??o.jurisdiction}</p></div><span className="ce-career-badge">{o.status}</span></div>)}</div>:<div className="ce-career-empty">Nenhuma vaga real foi promovida. Os sites abaixo são páginas externas de trabalhe conosco, não um quadro de vagas deste site.</div>}</>
 }
 
 function Applications({snapshot,refresh}:{snapshot:CareerSnapshot;refresh:()=>Promise<CareerSnapshot>}){
@@ -108,7 +125,7 @@ function Credentials({snapshot,refresh}:{snapshot:CareerSnapshot;refresh:()=>Pro
 function Documents({snapshot}:{snapshot:CareerSnapshot}){
  const role=snapshot.roles.find(x=>x.id===snapshot.profile?.targetRoleId);const skills=snapshot.profileSkills.filter(x=>x.selfLevel>0).sort((a,b)=>b.selfLevel-a.selfLevel).map(x=>snapshot.skills.find(s=>s.id===x.skillId)?.name).filter(Boolean);const creds=snapshot.profileCredentials.filter(x=>x.state==="COMPLETED").map(x=>snapshot.credentials.find(c=>c.id===x.credentialId)?.title).filter(Boolean);
  const preview=[role?`Papel-alvo: ${role.title}`:"Papel-alvo: não definido",snapshot.profile?.goal?`Objetivo: ${snapshot.profile.goal}`:"Objetivo: não definido",skills.length?`Competências: ${skills.join(", ")}`:"Competências: ainda não registradas",creds.length?`Credenciais: ${creds.join(", ")}`:"Credenciais concluídas: nenhuma registrada"].join("\n\n");
- return <><div className="ce-career-grid">{snapshot.documents.map(d=><article className="ce-career-card" key={d.id}><h3>{d.title}</h3><p>{d.description}</p><footer><span className="ce-career-badge">{d.kind}</span></footer></article>)}</div><h3 style={{marginTop:18}}>Projeção do passaporte</h3><div className="ce-career-doc">{preview}</div><h3 style={{marginTop:18}}>Gates de saída</h3><div className="ce-career-grid">{snapshot.projectionContracts.map(p=><article className="ce-career-card" key={p.id}><h3>{p.projectionKind}</h3><p>{p.sourceObjectFamily}</p><footer><span className="ce-career-badge">fontes {p.sourcesGate}</span><span className="ce-career-badge">direitos {p.rightsGate}</span><span className="ce-career-badge">a11y {p.a11yGate}</span><span className="ce-career-badge">privacidade {p.privacyGate}</span><span className="ce-career-badge">humano {p.humanGate}</span></footer></article>)}</div><p className="ce-career-status">PDF/print só deve ser habilitado quando o contrato de projeção correspondente sair de HOLD nos gates aplicáveis.</p></>
+ return <><div className="ce-career-grid">{snapshot.documents.map(d=><article className="ce-career-card" key={d.id}><h3>{d.title}</h3><p>{d.description}</p><footer><span className="ce-career-badge">{d.kind}</span></footer></article>)}</div><h3 style={{marginTop:18}}>Projeção do passaporte</h3><div className="ce-career-doc">{preview}</div><h3 style={{marginTop:18}}>Editor de currículo</h3><p className="ce-career-status">O editor abaixo grava só neste navegador. Ele ainda não é a projeção do passaporte. PDF só sai quando o gate correspondente deixar o HOLD.</p><CurriculumEditor/><h3 style={{marginTop:18}}>Gates de saída</h3><div className="ce-career-grid">{snapshot.projectionContracts.map(p=><article className="ce-career-card" key={p.id}><h3>{p.projectionKind}</h3><p>{p.sourceObjectFamily}</p><footer><span className="ce-career-badge">fontes {p.sourcesGate}</span><span className="ce-career-badge">direitos {p.rightsGate}</span><span className="ce-career-badge">a11y {p.a11yGate}</span><span className="ce-career-badge">privacidade {p.privacyGate}</span><span className="ce-career-badge">humano {p.humanGate}</span></footer></article>)}</div><p className="ce-career-status">PDF/print só deve ser habilitado quando o contrato de projeção correspondente sair de HOLD nos gates aplicáveis.</p></>
 }
 
 function Market({snapshot}:{snapshot:CareerSnapshot}){
@@ -168,7 +185,7 @@ function Reflection({snapshot}:{snapshot:CareerSnapshot}){
 
 
 function Learning({snapshot}:{snapshot:CareerSnapshot}){
- return <><div className="ce-career-grid">{snapshot.learningResources.map(item=><article className="ce-career-card" key={item.id}><h3>{item.title}</h3><p>{item.description}</p><footer><span className="ce-career-badge">{item.kind}</span><span className="ce-career-badge">{item.status}</span>{item.sourceRequired?<span className="ce-career-badge">fonte requerida</span>:null}</footer></article>)}</div><h3 style={{marginTop:18}}>Recursos qualificados</h3>{snapshot.learningItems.length?<div className="ce-career-list">{snapshot.learningItems.map(item=><div className="ce-career-row" key={item.id}><div><h3>{item.title}</h3><p>{item.provider} · {item.modality??"modalidade não informada"} · {item.workloadText??"carga não informada"}</p></div><span className="ce-career-badge">{item.status}</span></div>)}</div>:<div className="ce-career-empty">Nenhum curso/recurso real foi promovido. Disponibilidade, instituição, carga e condições só entram após qualificação da fonte.</div>}</>
+ return <><div className="ce-career-grid">{snapshot.learningResources.map(item=><article className="ce-career-card" key={item.id}><h3>{item.title}</h3><p>{item.description}</p><footer><span className="ce-career-badge">{item.kind}</span><span className="ce-career-badge">{item.status}</span>{item.sourceRequired?<span className="ce-career-badge">fonte requerida</span>:null}</footer></article>)}</div><h3 style={{marginTop:18}}>Recursos qualificados</h3>{snapshot.learningItems.length?<div className="ce-career-list">{snapshot.learningItems.map(item=><div className="ce-career-row" key={item.id}><div><h3>{item.title}</h3><p>{item.provider} · {item.modality??"modalidade não informada"} · {item.workloadText??"carga não informada"}</p></div><span className="ce-career-badge">{item.status}</span></div>)}</div>:<div className="ce-career-empty">Nenhum curso/recurso real foi promovido. Disponibilidade, instituição, carga e condições só entram após qualificação da fonte.</div>}<section id="estudo" style={{marginTop:22}}><h3>Estudo</h3><p className="ce-career-status">Quizzes, flashcards e simulados ficam neste navegador. Não são edital, banca nem prova homologada.</p><StudyDesk/></section><section id="pesquisa" style={{marginTop:22}}><h3>Pesquisa</h3><p className="ce-career-status">Citações ABNT, fontes e PICO para a trajetória de pesquisa. Gravado só neste navegador. Não é produção científica homologada.</p><ResearchDesk/></section></>
 }
 
 function InterviewScenarios({snapshot}:{snapshot:CareerSnapshot}){
@@ -185,7 +202,9 @@ function International({snapshot}:{snapshot:CareerSnapshot}){
 }
 
 function Worklife({snapshot}:{snapshot:CareerSnapshot}){
- return <div className="ce-career-grid">{snapshot.worklifeCapabilities.map(item=><article className="ce-career-card" key={item.id}><h3>{item.title}</h3><p>{item.description}</p><footer><span className="ce-career-badge">{item.kind}</span><span className="ce-career-badge">{item.status}</span>{item.normativeSourceRequired?<span className="ce-career-badge">fonte normativa requerida</span>:null}</footer></article>)}</div>
+ const[open,setOpen]=useState(laborTools[0].id);
+ const item=laborTools.find(row=>row.id===open)??laborTools[0];
+ return <><div className="ce-career-grid">{snapshot.worklifeCapabilities.map(item=><article className="ce-career-card" key={item.id}><h3>{item.title}</h3><p>{item.description}</p><footer><span className="ce-career-badge">{item.kind}</span><span className="ce-career-badge">{item.status}</span>{item.normativeSourceRequired?<span className="ce-career-badge">fonte normativa requerida</span>:null}</footer></article>)}</div><h3 style={{marginTop:18}}>Calculadoras trabalhistas</h3><p className="ce-career-status">Apoio de leitura. A conta não roda: a fórmula não está homologada, e acordo ou convenção da categoria pode mudar o resultado. Não substitui advogado ou sindicato.</p><div className="ce-career-grid" style={{marginTop:12}}>{laborTools.map(row=><button type="button" className="ce-career-card" key={row.id} aria-current={row.id===item.id?"page":undefined} onClick={()=>setOpen(row.id)} style={{textAlign:"left",font:"inherit",cursor:"pointer",color:"inherit"}}><h3>{row.title}</h3><p>{row.text}</p></button>)}</div><article className="ce-career-card" style={{marginTop:12}}><h3>{item.title}</h3><p>{item.text}</p><p style={{marginTop:8}}><b>Entradas previstas:</b> {item.inputs}</p><p style={{marginTop:8}}><b>Base citada, sem cálculo:</b> {item.base}</p></article><section id="sbar" style={{marginTop:22}}><h3>Passagem de plantão</h3><p className="ce-career-status">SBAR gravado só neste navegador. Não substitui o prontuário nem a passagem oficial do serviço.</p><SbarEditor/></section></>
 }
 
 function YouthActivities({snapshot}:{snapshot:CareerSnapshot}){
@@ -210,4 +229,17 @@ function RoleComparator({snapshot}:{snapshot:CareerSnapshot}){
 function DatabaseModule({snapshot,slug,audience}:{snapshot:CareerSnapshot;slug:string;audience?:"PROFESSIONAL"|"YOUTH"}){
  const module=snapshot.modules.find(x=>x.slug===slug);
  return <article className="ce-career-card"><h3>{module?.title??(audience==="YOUTH"?"Portal do Jovem":"Carreira")}</h3><p>{module?.description??"Módulo candidato alimentado pelo banco."}</p><footer><span className="ce-career-badge">{module?.objectClass??"CANDIDATE"}</span><span className="ce-career-badge">{module?.family??"db-first"}</span></footer></article>
+}
+
+function JobSites(){
+ const[query,setQuery]=useState("");const[sent,setSent]=useState<Record<string,string>>({});const[limit,setLimit]=useState(12);
+ useEffect(()=>{setSent(readJobSent())},[]);
+ const rows=useMemo(()=>{const q=query.trim().toLocaleLowerCase("pt-BR");return jobSites.filter(row=>!q||`${row.name} ${row.type} ${row.location} ${row.gestao}`.toLocaleLowerCase("pt-BR").includes(q))},[query]);
+ const visible=rows.slice(0,limit);
+ function toggle(id:string){if(!allows("memory"))return;const next={...readJobSent()};if(next[id])delete next[id];else next[id]=new Date().toISOString();localStorage.setItem(jobSentKey,JSON.stringify(next));setSent(next)}
+ return <section style={{marginTop:18}}><h3>Sites de emprego</h3><p className="ce-career-status">Lista pública de páginas externas de trabalhe conosco e quadros de vagas. Não é vaga publicada neste site e não guarda dados pessoais. A marcação fica só neste navegador.</p><label className="ce-career-field" style={{marginTop:12}}><span>Buscar instituição ou plataforma</span><input value={query} onChange={e=>{setQuery(e.target.value);setLimit(12)}} placeholder="Ex.: Einstein, Gupy, Santos"/></label><p className="ce-career-status">{rows.length} página(s) externa(s). {Object.keys(sent).length} marcada(s) neste navegador.</p><div className="ce-career-list">{visible.map(row=><div className="ce-career-row" key={row.id}><div><h3>{row.name}</h3><p>{row.type} · {row.location}{row.gestao?` · ${row.gestao}`:""}</p>{sent[row.id]?<p>Marcado neste navegador.</p>:null}</div><div className="ce-career-level"><a href={row.link} target="_blank" rel="noreferrer">Abrir página de {row.name}</a><label><input type="checkbox" checked={Boolean(sent[row.id])} onChange={()=>toggle(row.id)}/> Já enviei</label></div></div>)}</div>{visible.length<rows.length?<button type="button" className="ce-career-btn is-ghost" style={{marginTop:12}} onClick={()=>setLimit(n=>n+24)}>Mostrar mais</button>:null}</section>
+}
+
+function PublicExams(){
+ return <section style={{marginTop:18}}><h3>Concursos</h3><div className="ce-career-grid"><article className="ce-career-card"><h3>Concurso Público de Santos 74/2026</h3><p>Entrada do guia de estudos para enfermeiro. O caderno do edital não é reproduzido aqui e o edital não está homologado nesta página.</p><footer><span className="ce-career-badge">guia de estudos</span></footer></article><article className="ce-career-card"><h3>Provas e treino</h3><p>Documentos de concurso ficam em Recursos. O treino interativo fica nos simulados. Nenhum dos dois é um edital vigente.</p><footer><Link to="/recursos/$hub" params={{hub:"provas"}}>Provas de concurso</Link><a href="#estudo">Simulados</a></footer></article></div></section>
 }

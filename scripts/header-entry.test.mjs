@@ -14,7 +14,7 @@ const slotEnd = nav.indexOf("function go(", slotStart);
 const slot = nav.slice(slotStart, slotEnd);
 
 test("topbar always mounts governed AccountSlot, not a stale unconditional login link", () => {
-  assert.match(shell, /<AccountSlot className="utility-login"\s*\/>/);
+  assert.match(shell, /<AccountSlot className="btn-entrar utility-login"\s*\/>/);
   assert.ok(slotStart >= 0 && slotEnd > slotStart, "AccountSlot has a defined implementation");
   assert.match(slot, /<Link to=\{to\}/);
   assert.match(slot, /role === "admin"\s*\? "\/admin"\s*:\s*role === "subscriber"\s*\? "\/assinante"\s*:\s*"\/login"/);

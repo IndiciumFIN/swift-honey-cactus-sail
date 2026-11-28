@@ -272,25 +272,25 @@ test("Aldrete separa 6, 7 e 8", () => {
   if (instavel.ok) {
     assert.equal(instavel.total, 0);
     assert.equal(instavel.max, 10);
-    assert.equal(instavel.band?.label, "Paciente instável");
+    assert.equal(instavel.band?.label, "0 a 6 pontos");
   }
   const seis = evaluateScale(tool, marcar(tool, { atividade: 2, respiracao: 2, circulacao: 2, consciencia: 0, saturacao: 0 }));
   assert.equal(seis.ok, true);
   if (seis.ok) {
     assert.equal(seis.total, 6);
-    assert.equal(seis.band?.label, "Paciente instável");
+    assert.equal(seis.band?.label, "0 a 6 pontos");
   }
   const observa = evaluateScale(tool, marcar(tool, { atividade: 2, respiracao: 2, circulacao: 2, consciencia: 1, saturacao: 0 }));
   assert.equal(observa.ok, true);
   if (observa.ok) {
     assert.equal(observa.total, 7);
-    assert.equal(observa.band?.label, "Manter em observação");
+    assert.equal(observa.band?.label, "7 pontos");
   }
   const alta = evaluateScale(tool, marcar(tool, { atividade: 2, respiracao: 2, circulacao: 2, consciencia: 2, saturacao: 0 }));
   assert.equal(alta.ok, true);
   if (alta.ok) {
     assert.equal(alta.total, 8);
-    assert.equal(alta.band?.label, "Critério de recuperação atingido");
+    assert.equal(alta.band?.label, "8 a 10 pontos");
   }
 });
 

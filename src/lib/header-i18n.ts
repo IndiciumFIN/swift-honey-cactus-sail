@@ -17,6 +17,33 @@ export type HeaderLocale = typeof headerLocales[number]["id"];
  */
 export const selectableLocales = localeRegistry.filter((item) => item.interfaceDictionary === "partial_existing");
 
+const localeFlags: Record<string, string> = {
+  "pt-BR": "🇧🇷",
+  pt: "🇧🇷",
+  en: "🇺🇸",
+  es: "🇪🇸",
+  fr: "🇫🇷",
+  de: "🇩🇪",
+  it: "🇮🇹",
+  hi: "🇮🇳",
+  zh: "🇨🇳",
+  ar: "🇸🇦",
+  ja: "🇯🇵",
+  ru: "🇷🇺",
+  ko: "🇰🇷",
+  tr: "🇹🇷",
+  nl: "🇳🇱",
+  pl: "🇵🇱",
+  sv: "🇸🇪",
+  id: "🇮🇩",
+  vi: "🇻🇳",
+  uk: "🇺🇦",
+};
+
+export function localeFlag(code: string) {
+  return localeFlags[code] ?? localeFlags[code.split("-")[0]] ?? "";
+}
+
 export const headerWords: Record<HeaderLocale, Record<"accessibility" | "fontDown" | "fontUp" | "contrast" | "dyslexia" | "dark" | "shortcuts" | "reset" | "search" | "language", string>> = {
   "pt-BR": {
     "accessibility": "Acessibilidade",

@@ -41,4 +41,7 @@ test("o tipo discrimina a lista obrigatória", () => {
   const outroTipo = structuredClone(braden);
   outroTipo.kind = "protocolo" as "escala";
   assert.equal(catalogListIssues(outroTipo)[0]?.path, "kind");
+  const extra = structuredClone(braden) as typeof braden & { desconhecido?: boolean };
+  extra.desconhecido = true;
+  assert.ok(catalogListIssues(extra).length > 0);
 });

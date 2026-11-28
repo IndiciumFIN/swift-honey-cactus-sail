@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 export type Crumb = {
   label: ReactNode;
-  to?: "/" | "/admin" | "/assinante" | "/modelos" | "/blog/mary-eliza-mahoney" | "/pacote" | "/sistema" | "/secao/$slug" | "/institucional" | "/institucional/$hub";
+  to?: "/" | "/admin" | "/assinante" | "/modelos" | "/blog" | "/blog/mary-eliza-mahoney" | "/bibliotecas" | "/bibliotecas/$slug" | "/recursos" | "/recursos/$hub" | "/pacote" | "/sistema" | "/secao/$slug" | "/institucional" | "/institucional/$hub";
   params?: { slug?: string; hub?: string };
   hash?: string;
 };
@@ -19,6 +19,10 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
               <Link to="/secao/$slug" params={{ slug: item.params?.slug ?? "" }} hash={item.hash}>{item.label}</Link>
             ) : item.to === "/institucional/$hub" ? (
               <Link to="/institucional/$hub" params={{ hub: item.params?.hub ?? "" }}>{item.label}</Link>
+            ) : item.to === "/recursos/$hub" ? (
+              <Link to="/recursos/$hub" params={{ hub: item.params?.hub ?? "" }}>{item.label}</Link>
+            ) : item.to === "/bibliotecas/$slug" ? (
+              <Link to="/bibliotecas/$slug" params={{ slug: item.params?.slug ?? "" }}>{item.label}</Link>
             ) : item.to ? (
               <Link to={item.to}>{index === 0 && item.to === "/" ? <Home size={14} aria-hidden="true" /> : null}{item.label}</Link>
             ) : (

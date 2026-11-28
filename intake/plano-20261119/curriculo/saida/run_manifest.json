@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "reviewed_revision": "local-20261127",
+  "input_files_sha256": {
+    "academicComponents": "c5fbd4985de4bbc93ba1a31ee6117dc621f912596db261fd3bfa74d7c7dc69e6",
+    "cofen": "4857f1c6ec926f38f189ce2b07106784916e90ead8361ca7e7e519a99a30ccf3",
+    "contentIndex": "de81f43c322d37ea647828058a0bf2b82884cccba972b585642ca48d8d4b158c",
+    "manifest": "b3a8da63cb2cbe10243adcd1cf63b4906f1219edcf478954fa14fd9e1f1810bc",
+    "marketAds": "960d236629f3ac7714507a39970cae99b8ea44f87bf6ad69bf1bf0b6b4f2bccd",
+    "marketCrosswalk": "79709aaf21c83db93e55b08fb7487e04854e9014961d34b56f156f74ab907bfc",
+    "marketTaxonomy": "e02115a0866665dd3549d94ad864fe7f465be2b0d5ada579057297fe829428e1",
+    "programs": "66133058721d03b4c237c1f0ecb1fffeebf83343e7169cc15874f97391bd698f",
+    "rightsCoverage": "9e69b98755dac8c8bab7fb1a1112f96657d4ce7070498b5c148b2002fd03447d",
+    "ufcspaComponents": "2e636288d30d5f82e4580736c29dcc43b40acd214190f612d38b5b06dc91dd5e",
+    "workorders": "32ce384f923ed7222809efef4dbccc929826e6b237bc6f337553344f3680a9b3"
+  },
+  "outputs": [
+    "coverage.json",
+    "specialty_matrix.csv",
+    "backlog.jsonl",
+    "status.md",
+    "run_manifest.json"
+  ],
+  "clinical_publication_allowed": false,
+  "supabase_write": false,
+  "merge_main": false
+}

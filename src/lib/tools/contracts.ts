@@ -65,6 +65,12 @@ export type TipoFonte =
   | "INTERNAL_GOVERNED";
 
 export type FonteNormativa = IdentidadeContrato & {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
   source_type: TipoFonte;
   title: string;
   /** Quem assina: "Conselho Federal de Medicina (CFM)", "CAPES/MEC", "OMS/WHO". */
@@ -86,6 +92,12 @@ export type FonteNormativa = IdentidadeContrato & {
 
 /* ── authority_binding.schema.json ──────────────────────────────────────── */
 export type AuthorityBinding = IdentidadeContrato & {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
   /** Caminho do campo dentro da ferramenta. Um binding POR CAMPO (UTC-002). */
   field_path: string;
   requirement_id: string;
@@ -103,6 +115,12 @@ export type AuthorityBinding = IdentidadeContrato & {
 
 /* ── field_definition.schema.json ───────────────────────────────────────── */
 export type CampoDefinido = IdentidadeContrato & {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
   field_path: string;
   semantic_concept_ref: string;
   value_type: string;
@@ -118,6 +136,12 @@ export type CampoDefinido = IdentidadeContrato & {
 
 /* ── formula.schema.json ────────────────────────────────────────────────── */
 export type FormulaContrato = IdentidadeContrato & {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
   expression_ast_ref: string;
   input_field_refs: string[];
   output_quantity_ref: string;
@@ -133,6 +157,12 @@ export type FormulaContrato = IdentidadeContrato & {
 
 /* ── clinical_rule.schema.json ──────────────────────────────────────────── */
 export type RegraClinica = IdentidadeContrato & {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
   rule_kind: string;
   antecedents: string[];
   consequences: string[];
@@ -145,6 +175,12 @@ export type RegraClinica = IdentidadeContrato & {
 
 /* ── clinical_result.schema.json ────────────────────────────────────────── */
 export type ResultadoContrato = IdentidadeContrato & {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
   tool_ref: string;
   raw_value_ref: string;
   normalized_value_ref: string;
@@ -166,6 +202,12 @@ export type ResultadoContrato = IdentidadeContrato & {
 
 /* ── interpretation.schema.json ─────────────────────────────────────────── */
 export type InterpretacaoContrato = IdentidadeContrato & {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
   result_ref: string;
   rule_refs: string[];
   population_ref: string;
@@ -178,6 +220,12 @@ export type InterpretacaoContrato = IdentidadeContrato & {
 
 /* ── inference.schema.json ──────────────────────────────────────────────── */
 export type InferenciaContrato = IdentidadeContrato & {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
   inference_class:
     | "DETERMINISTIC"
     | "RULE_BASED"
@@ -197,6 +245,12 @@ export type InferenciaContrato = IdentidadeContrato & {
 
 /* ── component.schema.json ──────────────────────────────────────────────── */
 export type ComponenteContrato = IdentidadeContrato & {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
   component_key: string;
   owner_module: string;
   semantic_role: string;
@@ -211,6 +265,12 @@ export type ComponenteContrato = IdentidadeContrato & {
 
 /* ── tool.schema.json ───────────────────────────────────────────────────── */
 export type ToolContrato = IdentidadeContrato & {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
   tool_kind: "ESCALA" | "CALCULADORA";
   input_bindings: string[];
   engine_ref: string;
@@ -296,3 +356,217 @@ export function estadoPublicavel(estado: EstadoContrato): boolean {
   if (POLITICA_FERRAMENTAS.md_gate === "CLOSED" && estado === "RELEASED") return false;
   return estado !== "HOLD_HUMAN";
 }
+
+export type MaquinaEstadoContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
+  states: string[];
+  initial_state: string;
+  transitions: string[][];
+  side_effect_policy: "NONE" | "AUDIT_ONLY";
+};
+
+export type ReferenciaContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
+  source_id: string;
+  citation_style: string;
+  direct_uri: string;
+  citation_type: string;
+  locator: string;
+  accessed_at: string;
+  rights_status: string;
+};
+
+export type ReleaseGateContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
+  upstream_gate_refs: string[];
+  required_approvals: string[];
+  evidence_bundle_refs: string[];
+  decision: "HOLD_HUMAN" | "REJECTED";
+  replay_hash: string;
+  deployment_scope: string;
+};
+
+export type RuntimeTestContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: EstadoContrato;
+  updated_at: string;
+  provenance_refs: string[];
+  target_ref: string;
+  test_kind: string;
+  viewport: string;
+  steps: string[];
+  assertions: string[];
+  source_version_refs: string[];
+  run_status: "PASS" | "FAIL";
+  evidence_ref: string;
+};
+
+export type FindContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: string;
+  updated_at: string;
+  provenance_refs: string[];
+  finding_type: string;
+  severity: string;
+  fact: string;
+  evidence_refs: string[];
+  root_cause_status: string;
+  remediation_task_refs: string[];
+};
+
+export type BibliotecaContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: string;
+  updated_at: string;
+  provenance_refs: string[];
+  slug: string;
+  title_key: string;
+  library_kind: string;
+  object_ids: string[];
+  hub_profile_id: string;
+  object_profile_id: string;
+  publication_gate: "CLOSED";
+};
+
+export type RotaContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: string;
+  updated_at: string;
+  provenance_refs: string[];
+  object_id: string;
+  locale: string;
+  path: string;
+  canonical_ref: string;
+  robots_status: "NOT_DECIDED";
+  route_kind: string;
+};
+
+export type I18nContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: string;
+  updated_at: string;
+  provenance_refs: string[];
+  locale: string;
+  key: string;
+  value: string;
+  source_locale: string;
+  translation_status: string;
+  clinical_review: string;
+};
+
+export type PrivacidadeContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: string;
+  updated_at: string;
+  provenance_refs: string[];
+  privacy_class: "NO_SENSITIVE_CAPTURE";
+  sensitive_capture: "NO_SENSITIVE_CAPTURE";
+  allowed_persistence: "NONE";
+  analytics_allowlist: string[];
+  advertising_policy: "EXCLUDED";
+};
+
+export type EvidenciaAuditoriaContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: string;
+  updated_at: string;
+  provenance_refs: string[];
+  artifact_ref: string;
+  validator_id: string;
+  test_case_id: string;
+  result: "PASS" | "FAIL";
+  run_at: string;
+  input_sha256: string;
+  output_sha256: string;
+  runner_version: string;
+};
+
+export type ChecagemSegurancaContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: string;
+  updated_at: string;
+  provenance_refs: string[];
+  rule_refs: string[];
+  severity: string;
+  trigger_states: string[];
+  actions: string[];
+  source_refs: string[];
+  disclosure_policy: string;
+};
+
+export type PublicacaoContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: string;
+  updated_at: string;
+  provenance_refs: string[];
+  artifact_id: string;
+  resolved_projection_id: string;
+  required_gate_ids: string[];
+  gate_results: string[];
+  human_approval: false;
+  output_sha256: string;
+};
+
+export type FluxoContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: string;
+  updated_at: string;
+  provenance_refs: string[];
+  workflow_kind: string;
+  stages: string[];
+  failure_policy: "FAIL_CLOSED";
+  publication_restriction: "CLOSED";
+};
+
+export type AplicabilidadeContrato = {
+  schema_version: string;
+  canonical_id: string;
+  version: string;
+  status: string;
+  updated_at: string;
+  provenance_refs: string[];
+  jurisdiction: string;
+  population_ref: string;
+  indications: string[];
+  exclusions: string[];
+  decision: "HOLD";
+  source_refs: string[];
+};
+
+
+

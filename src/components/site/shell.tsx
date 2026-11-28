@@ -6,7 +6,7 @@ import { cookieCategories, syncCookieOffset, type OptionalConsent } from "@/lib/
 import { useChrome, type FocusColor } from "@/lib/chrome";
 import { brandLogo } from "@/lib/contracts";
 import { focusColorName } from "@/lib/focus-color-i18n";
-import { selectableLocales } from "@/lib/header-i18n";
+import { localeFlag, selectableLocales } from "@/lib/header-i18n";
 import { navLabel } from "@/lib/translate";
 import { storedFooter, useStored } from "@/lib/stored";
 
@@ -187,14 +187,7 @@ export function Shell({ children, editions = [], currentPath }: { children: Reac
             document.querySelector<HTMLElement>("#menu-principal a, #menu-principal button")?.focus();
           }
         },
-        Digit3: () => {
-          if (visible(".hamburger")) {
-            pendingNav.current = "search";
-            setMenu(true);
-          } else {
-            window.dispatchEvent(new Event("cde-open-search"));
-          }
-        },
+        Digit3: () => openHeaderSearch(),
         Digit4: () => document.getElementById("rodape")?.focus(),
         Digit0: () => setShortcuts(true),
       };
@@ -209,6 +202,18 @@ export function Shell({ children, editions = [], currentPath }: { children: Reac
 
   const editionCode = currentPath?.replace(/^\//, "").split("/")[0] ?? "";
   const footer = storedFooter(stored.labels, /^[a-z]{2}$/.test(editionCode) ? editionCode : chrome.locale);
+
+  function openHeaderSearch() {
+    setLangOpen(false);
+    setA11yOpen(false);
+    setShortcuts(false);
+    setMenu(false);
+    window.dispatchEvent(new Event("cde-open-search"));
+  }
+
+  function closeHeaderSearch() {
+    window.dispatchEvent(new Event("cde-close-search"));
+  }
 
   function openPrefs() {
     setCookieDraft(chrome.consent === "unknown" ? { translation: false, audience: false, memory: false } : chrome.consent);
@@ -228,13 +233,20 @@ export function Shell({ children, editions = [], currentPath }: { children: Reac
           <div className="a11y-lang" ref={langWrap}>
             <button
               ref={langBtn}
-              className="lang-trigger"
+              className="lang-trigger bar-btn"
               type="button"
               aria-expanded={langOpen}
               aria-controls="header-language-menu"
               aria-label={chrome.t("language")}
-              onClick={() => setLangOpen((v) => !v)}
+              onClick={() => {
+                closeHeaderSearch();
+                setA11yOpen(false);
+                setLangOpen((v) => !v);
+              }}
             >
+              {localeFlag(currentPath ? (editions.find((item) => item.path === currentPath)?.code ?? "pt") : chrome.locale) ? (
+                <span className="lang-flag" aria-hidden="true">{localeFlag(currentPath ? (editions.find((item) => item.path === currentPath)?.code ?? "pt") : chrome.locale)}</span>
+              ) : null}
               {currentPath ? (editions.find((item) => item.path === currentPath)?.code ?? "PT").toUpperCase() : chrome.locale === "pt-BR" ? "PT" : chrome.locale.toUpperCase()}
               <ChevronDown size={12} aria-hidden="true" />
             </button>
@@ -250,6 +262,7 @@ export function Shell({ children, editions = [], currentPath }: { children: Reac
                         aria-current={item.path === currentPath ? "page" : undefined}
                         onClick={() => setLangOpen(false)}
                       >
+                        <span className="lang-flag" aria-hidden="true">{localeFlag(item.code)}</span>
                         {item.label}
                       </Link>
                     ))
@@ -266,6 +279,7 @@ export function Shell({ children, editions = [], currentPath }: { children: Reac
                       langBtn.current?.focus();
                     }}
                   >
+                    <span className="lang-flag" aria-hidden="true">{localeFlag(item.id)}</span>
                     {item.label}
                   </button>
                 ))}
@@ -273,39 +287,32 @@ export function Shell({ children, editions = [], currentPath }: { children: Reac
             ) : null}
           </div>
           <button
-            className="utility-search"
+            className="bar-btn utility-search"
             type="button"
             aria-label={chrome.t("search")}
-            onClick={() => {
-              if (window.matchMedia("(max-width: 1179px)").matches) {
-                pendingNav.current = "search";
-                setMenu(true);
-              } else {
-                window.dispatchEvent(new Event("cde-open-search"));
-              }
-            }}
+            onClick={() => openHeaderSearch()}
           >
             <Search size={16} aria-hidden="true" />
             <span>{chrome.t("search").split(" ")[0]}</span>
           </button>
         </div>
         <div ref={a11yBar} id="barra-acessibilidade" className={`a11y-tools${a11yOpen ? " is-open" : ""}`} role="toolbar" aria-label={chrome.t("a11y")}>
-          <button type="button" disabled={chrome.font === "sm"} aria-label={chrome.t("fontDown")} onClick={() => chrome.setFont(chrome.font === "lg" ? "md" : "sm")}>
+          <button type="button" className="bar-btn" disabled={chrome.font === "sm"} aria-label={chrome.t("fontDown")} onClick={() => chrome.setFont(chrome.font === "lg" ? "md" : "sm")}>
             A−
           </button>
-          <button type="button" disabled={chrome.font === "lg"} aria-label={chrome.t("fontUp")} onClick={() => chrome.setFont(chrome.font === "sm" ? "md" : "lg")}>
+          <button type="button" className="bar-btn" disabled={chrome.font === "lg"} aria-label={chrome.t("fontUp")} onClick={() => chrome.setFont(chrome.font === "sm" ? "md" : "lg")}>
             A+
           </button>
-          <button type="button" aria-pressed={chrome.contrast} onClick={() => chrome.setContrast(!chrome.contrast)}>
+          <button type="button" className="bar-btn" aria-pressed={chrome.contrast} onClick={() => chrome.setContrast(!chrome.contrast)}>
             {chrome.t("contrast")}
           </button>
-          <button type="button" aria-pressed={chrome.dyslexia} onClick={() => chrome.setDyslexia(!chrome.dyslexia)}>
+          <button type="button" className="bar-btn" aria-pressed={chrome.dyslexia} onClick={() => chrome.setDyslexia(!chrome.dyslexia)}>
             {chrome.t("dyslexia")}
           </button>
-          <button type="button" aria-pressed={chrome.theme === "dark"} onClick={() => chrome.setTheme(chrome.theme === "dark" ? "light" : "dark")}>
+          <button type="button" className="bar-btn" aria-pressed={chrome.theme === "dark"} onClick={() => chrome.setTheme(chrome.theme === "dark" ? "light" : "dark")}>
             {chrome.t("dark")}
           </button>
-          <button ref={shortcutBtn} type="button" aria-expanded={shortcuts} aria-controls="atalhos" onClick={() => setShortcuts((open) => !open)}>
+          <button ref={shortcutBtn} className="bar-btn" type="button" aria-expanded={shortcuts} aria-controls="atalhos" onClick={() => setShortcuts((open) => !open)}>
             {chrome.t("shortcuts")}
           </button>
           {focusColors.map((color) => (
@@ -320,22 +327,27 @@ export function Shell({ children, editions = [], currentPath }: { children: Reac
               onClick={() => chrome.setFocus(color.id)}
             />
           ))}
-          <button type="button" onClick={chrome.resetA11y}>
+          <button type="button" className="bar-btn" onClick={chrome.resetA11y}>
             {chrome.t("reset")}
           </button>
         </div>
         <div className="header-utility-end">
-          <Link to="/secao/$slug" params={{ slug: "assinatura" }} className="utility-subscribe">
+          <Link to="/secao/$slug" params={{ slug: "assinatura" }} className="btn-assine utility-subscribe">
             {chrome.t("subscribe")}
           </Link>
-          <AccountSlot className="utility-login" />
+          <AccountSlot className="btn-entrar utility-login" />
           <button
             ref={a11yBtn}
-            className="a11y-mobile-toggle"
+            className="bar-btn a11y-mobile-toggle"
             type="button"
             aria-expanded={a11yOpen}
             aria-controls="barra-acessibilidade"
-            onClick={() => setA11yOpen((open) => !open)}
+            aria-label={chrome.t("a11y")}
+            onClick={() => {
+              closeHeaderSearch();
+              setLangOpen(false);
+              setA11yOpen((open) => !open);
+            }}
           >
             <Accessibility size={18} aria-hidden="true" />
             <span>{chrome.t("a11y")}</span>
@@ -495,7 +507,7 @@ export function Shell({ children, editions = [], currentPath }: { children: Reac
               <a href="https://www.youtube.com/channel/UC_6runTDHz8u5S1Yab842pg" rel="noreferrer" aria-label="YouTube"><Youtube size={18} aria-hidden="true" /></a>
               <a href="https://linkedin.com/company/calculadoras-de-enfermagem" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} aria-hidden="true" /></a>
             </div>
-            <button className="linkish" type="button" onClick={openPrefs}>
+            <button className="footer-cookie" type="button" onClick={openPrefs}>
               {footer.manageCookies}
             </button>
           </div>
@@ -562,8 +574,9 @@ export function Shell({ children, editions = [], currentPath }: { children: Reac
       ) : null}
 
       {showTop ? (
-        <button className="to-top" type="button" aria-label="Voltar ao topo" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+        <button className="to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
           <ArrowUp size={18} aria-hidden="true" />
+          Voltar ao topo
         </button>
       ) : null}
     </>

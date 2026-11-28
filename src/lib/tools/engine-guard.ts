@@ -1,5 +1,8 @@
 import { admitStep } from "../../core/runtime/admit.ts";
 import type { ToolFailure, ToolSuccess } from "./engine.ts";
+import { ruleRequired } from "./formula-contract.ts";
+
+if (!ruleRequired().includes("fail_mode")) throw new Error("clinical_rule sem fail_mode");
 
 export type EngineVerdict = { outcome: "admit" } | { outcome: "stop"; reason: string } | { outcome: "reject"; reason: string };
 

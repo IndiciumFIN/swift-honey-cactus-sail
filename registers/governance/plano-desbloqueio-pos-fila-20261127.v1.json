@@ -1,0 +1,106 @@
+{
+  "schema": "CE-DESBLOQUEIO-POS-FILA-20261127",
+  "starts_after": "CE-FILA-PLANO-20261119 passo 10",
+  "rule": "Não começa antes da fila inicial. Não altera a ordem dela. Cada item só sai com a evidência nomeada, sem aprovação inferida.",
+  "clinical_publication": false,
+  "itens": [
+    {
+      "ordem": 1,
+      "pendencia": "Rotação da credencial OAuth no broker",
+      "fase_de_origem": 2,
+      "evidencia": "O arquivo local não contém o segredo. scripts/test-auth-secret-env.mjs passou 6/6. Este ambiente não tem a API do broker.",
+      "desbloqueio": "Prova de revogação e de nova credencial só em variável de ambiente, mais o teste negativo ainda verde.",
+      "estado": "ABERTO",
+      "evidencia_desta_rodada": "A main do workspace em d1ad016ae023 não tem segredo literal e lê GROK_PREVIEW_CLIENT_SECRET. O commit a30d3f33e0e1, de 2026-10-26, ainda tem literal no histórico. Não houve prova de revogação no broker e o histórico não foi reescrito."
+    },
+    {
+      "ordem": 2,
+      "pendencia": "Aplicar migrations em staging",
+      "fase_de_origem": 4,
+      "evidencia": "Guard leu as duas SQL legadas, SHA-256 confere, saiu HOLD_HUMAN e may_apply false. 255 versões remotas não foram aplicadas.",
+      "desbloqueio": "WO, staging separado de produção, rollback e o guard ainda em HOLD até decisão humana. Sem db push a partir deste relatório.",
+      "estado": "ABERTO",
+      "evidencia_desta_rodada": "Guard reexecutado: 4 testes, saída HOLD_HUMAN, may_apply false. Nenhuma migration aplicada."
+    },
+    {
+      "ordem": 3,
+      "pendencia": "Hash do registro curricular",
+      "fase_de_origem": 5,
+      "evidencia": "hash_match false. Atual e325d280d9238b022d4b85a632245500288e18983e8f839c1251dfa7c1da16da. Histórico 58550a174dfe78de18ef217d149b9f2122cb05417a106fe1febf1b7229d28bc6.",
+      "desbloqueio": "Comparação byte a byte dos dois arquivos. Sem declarar cobertura de 100%.",
+      "estado": "PARCIAL",
+      "evidencia_desta_rodada": "ver desbloqueio-evidencia-20261127"
+    },
+    {
+      "ordem": 4,
+      "pendencia": "34 fontes com auditoria de direitos aberta",
+      "fase_de_origem": 5,
+      "evidencia": "rights_by_status.rights_audit_required = 34 em 118 fontes. publication_allowed false. Os 20 contratos locais estão HOLD_RIGHTS_UNSPECIFIED.",
+      "desbloqueio": "Revisão por fonte, com arquivo, versão e decisão de direito. Não marcar PASS em lote.",
+      "estado": "CONFERIDO_AINDA_PENDENTE",
+      "evidencia_desta_rodada": "ver desbloqueio-evidencia-20261127"
+    },
+    {
+      "ordem": 5,
+      "pendencia": "Vínculo clínico canônico vazio na fotografia de 15/11",
+      "fase_de_origem": 4,
+      "evidencia": "ce_platform.clinical_evidence_bindings = 0 na fotografia do crosswalk. Não foi recontado ao vivo nesta rodada.",
+      "desbloqueio": "Nova leitura somente de staging ou produção autorizada, sem seed inventado.",
+      "estado": "SEM_LEITURA_NOVA",
+      "evidencia_desta_rodada": "Não há DATABASE_URL nem SUPABASE_URL neste ambiente. A última contagem local continua a do crosswalk de 15/11/2026: ce_platform.clinical_evidence_bindings = 0. Nenhuma linha foi inserida."
+    },
+    {
+      "ordem": 6,
+      "pendencia": "Amostra de mercado incompleta e dois números em conflito",
+      "fase_de_origem": 6,
+      "evidencia": "Esta árvore: 34 anúncios, 14 de 65 especialidades. O programa de 19/11 citou 21 de 65. 51 especialidades seguem NO_AD_IN_SAMPLE_NOT_NO_DEMAND.",
+      "desbloqueio": "Recolher a amostra que sustenta o 21, ou corrigir o programa para o 14, com o arquivo. Não tratar falta de anúncio como falta de demanda.",
+      "estado": "EXPLICADO_SEM_PROMOCAO",
+      "evidencia_desta_rodada": "14 é a base que o auditor lê. 21 é a união com os três incrementos. Os dois números são verdadeiros e nenhum libera publicação."
+    },
+    {
+      "ordem": 7,
+      "pendencia": "Grade não admitida",
+      "fase_de_origem": 6,
+      "evidencia": "114 programas, 83 com átomos, curriculum_admitted 0, publication_allowed false em todos.",
+      "desbloqueio": "Admissão humana por programa, com ementa e fonte. O auditor tem de continuar sem gate de publicação verdadeiro.",
+      "estado": "LISTA_PRONTA_SEM_ADMISSAO",
+      "evidencia_desta_rodada": "114 programas gravados em registers/governance/grade-nao-admitida-20261127.v1.json. curriculum_admitted é false em todos e publication_allowed é false em todos."
+    },
+    {
+      "ordem": 8,
+      "pendencia": "Conteúdo educacional abaixo do índice e sem revisão",
+      "fase_de_origem": 7,
+      "evidencia": "38 microaulas de 1055 tópicos no recorte parcial. 7 artigos. clinical_publication false. clinical_approval_count não foi promovido.",
+      "desbloqueio": "Produzir o que falta só com fonte e direito já resolvidos no item 4. Sem texto clínico inventado.",
+      "estado": "BLOQUEADO_POR_DIREITO",
+      "evidencia_desta_rodada": "Os 5 blobs novos do índice W7 conferem com o Git. Os 10 identificadores citados (MS_RUE, MS_URGENCIA, AHRQ_IPASS, AHRQ_CHECK, ANVISA_RDC36, AHRQ_LEAD, AHRQ_DEBRIEF, MS_PNSP, ANVISA_NSP, ANVISA_NOTIF) não existem em sources.jsonl. Conteúdo não foi publicado."
+    },
+    {
+      "ordem": 9,
+      "pendencia": "15 idiomas bloqueados para entrega completa",
+      "fase_de_origem": 8,
+      "evidencia": "test-locale-registry: 19 candidatos, 4 selecionáveis, 15 bloqueados, SEO clínico não aprovado.",
+      "desbloqueio": "Cada idioma sai do bloqueio com o registro canônico e o teste ainda verde. Sem SEO clínico junto.",
+      "estado": "MANTIDO",
+      "evidencia_desta_rodada": "O registro marca 15 idiomas como blocked_pending_verified_localization. O teste exige essa conta. Nenhum idioma foi liberado."
+    },
+    {
+      "ordem": 10,
+      "pendencia": "94 PRs e o gate de CI da PR 70",
+      "fase_de_origem": 1,
+      "evidencia": "94 branches classificadas como integrar_candidato_sem_merge. O auditor curricular emite P0-PR70 HOLD_CI. Nenhum merge nesta rodada.",
+      "desbloqueio": "Uma PR por vez, depois dos itens 1 a 4, com o teste do que ela muda. Sem fundir o conjunto.",
+      "estado": "ABERTO",
+      "evidencia_desta_rodada": "PR 70 continua aberta, head c9ce5c026d36, não mesclada. No mesmo SHA, os testes de parser candidato e a checagem das 65 especialidades passaram. Full admission blockers e Canonical contracts and CLI smoke terminaram com exit code 2."
+    },
+    {
+      "ordem": 11,
+      "pendencia": "Os identificadores do conteúdo educacional não estão no inventário de direitos",
+      "fase_de_origem": 7,
+      "evidencia": "O índice educacional e o inventário de direitos usam identificadores diferentes. Os 10 ids do conteúdo não são nenhum dos 34 pendentes; eles simplesmente não estão no arquivo de 118 fontes.",
+      "desbloqueio": "Cruzar cada id do índice com um source_id do sources.jsonl, ou registrar a fonte ausente com direito próprio. Não publicar enquanto o id não existir no inventário.",
+      "estado": "NOVO"
+    }
+  ]
+}

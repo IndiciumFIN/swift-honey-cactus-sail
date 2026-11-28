@@ -48,19 +48,19 @@ export const sideCards: { title: string; text: string; slug?: string; section?: 
 export const resourceCards = [
   {
     title: "Formulários de Escalas Assistenciais",
-    text: "Acesse os mais de 60 escalas assistenciais em branco para imprimir e usar durante o seu plantão!",
+    text: "Folhas em branco no hub de recursos. A impressão abre na ferramenta.",
     section: "biblioteca",
     hash: "formularios",
   },
   {
-    title: "Biblioteca de Enfermagem",
-    text: "Construindo um acervo exclusivo para os profissionais de enfermagem.",
+    title: "Bibliotecas",
+    text: "Hub das bibliotecas. Imagens que não são da plataforma ficam aqui.",
     section: "biblioteca",
-    hash: "acervo",
+    hash: "bibliotecas",
   },
   {
     title: "Blog de Enfermagem",
-    text: "Notícias, artigos, atualizações e tendências da profissão.",
+    text: "Notas originais no hub do blog. Não entram na biblioteca nem nos recursos.",
     section: "biblioteca",
     hash: "blog",
   },

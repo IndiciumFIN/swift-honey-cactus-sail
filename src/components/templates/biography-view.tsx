@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArticlePage } from "@/components/article/article-page";
 import { RelatedContent } from "@/components/site/related-content";
+import { blogPeers } from "@/lib/page-relations";
 import { useChrome } from "@/lib/chrome";
 import { imageAlt, useStored } from "@/lib/stored";
 import { ArticleFaq, ArticlePortrait, Chronology, Cite, ContextGrid, Keyline, ReferenceList, type ChronologyEvent } from "@/components/article/pieces";
@@ -52,7 +53,7 @@ export function BiographyView() {
       kind="artigo"
       crumbs={[
         { label: "Início", to: "/" },
-        { label: "Pessoas e pioneiros", to: "/secao/$slug", params: { slug: "biblioteca" }, hash: "blog" },
+        { label: "Blog", to: "/blog" },
         { label: "Mary Eliza Mahoney" },
       ]}
       eyebrow="História da enfermagem · Pessoas e pioneiros"
@@ -61,10 +62,8 @@ export function BiographyView() {
       toc={toc.map(([id, label]) => ({ id, label }))}
       related={
         <RelatedContent
-          items={[
-            { to: "/modelos/$id", params: { id: "guia" }, title: "Guia", text: "O mesmo molde de página longa." },
-            { to: "/secao/$slug", params: { slug: "biblioteca" }, title: "Biblioteca", text: "Acervo em que esta biografia está." },
-          ]}
+          title="Mesma categoria"
+          items={blogPeers("mary-eliza-mahoney", [], "people")}
         />
       }
       footer={<p className="inst-note">Direitos sobre imagens: a fotografia é documento histórico de autoria não identificada, via Wikimedia Commons. <Link to="/secao/$slug" params={{ slug: "contato" }}>Solicitar revisão de crédito ou remoção</Link>.</p>}

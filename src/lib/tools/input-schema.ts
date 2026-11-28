@@ -3,6 +3,39 @@ import { admitStep } from "../../core/runtime/admit.ts";
 import { typeErrorMessage } from "./type-error.ts";
 import type { ClinicalTool, NumericField, SelectField } from "./types.ts";
 
+function decimals(value: number) {
+  const text = String(value);
+  const point = text.indexOf(".");
+  return point < 0 ? 0 : text.length - point - 1;
+}
+
+export function decimalComma(value: number) {
+  const text = String(value);
+  if (!Number.isFinite(value) || text.includes("e")) return text;
+  const [whole, fraction] = text.split(".");
+  return fraction ? `${whole},${fraction}` : whole;
+}
+
+export function exampleOnStep(field: NumericField) {
+  const scale = Math.max(decimals(field.min), decimals(field.step));
+  const factor = 10 ** scale;
+  const origin = Math.round(field.min * factor);
+  const stride = Math.round(field.step * factor);
+  const limit = Math.round(field.max * factor);
+  const steps = stride > 0 ? Math.floor((limit - origin) / stride) : 0;
+  return (origin + Math.floor(steps / 2) * stride) / factor;
+}
+
+function onStep(text: string, min: number, step: number) {
+  const scale = Math.max(decimals(min), decimals(step), text.includes(".") ? text.length - text.indexOf(".") - 1 : 0);
+  if (scale > 8) return false;
+  const factor = 10 ** scale;
+  const scaled = Math.round(Number(text) * factor);
+  const origin = Math.round(min * factor);
+  const stride = Math.round(step * factor);
+  return stride > 0 && (scaled - origin) % stride === 0;
+}
+
 function numberField(field: NumericField) {
   return z.string({ error: "O campo precisa ser texto." }).transform((value, ctx) => {
     const text = value.trim().replace(",", ".");
@@ -13,6 +46,10 @@ function numberField(field: NumericField) {
     const parsed = Number(text);
     if (parsed < field.min || parsed > field.max) {
       ctx.addIssue({ code: "custom", message: `Use um valor entre ${field.min} e ${field.max}.` });
+      return z.NEVER;
+    }
+    if (!onStep(text, field.min, field.step)) {
+      ctx.addIssue({ code: "custom", message: `Use o passo de ${decimalComma(field.step)}.` });
       return z.NEVER;
     }
     return parsed;
@@ -75,6 +112,18 @@ export function parseScaleAnswers(tool: ClinicalTool, answers: Record<string, nu
   return step.outcome === "stop" ? step.value : result;
 }
 
+function calendarDate(value: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1) return false;
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return day <= days[month - 1];
+}
+
 function limitedText(max: number) {
   return z.string().trim().max(max, `Use até ${max} caracteres.`);
 }
@@ -85,12 +134,14 @@ function patientSchema(tool: ClinicalTool) {
     nome: limitedText(120),
     idade: z.string().trim().refine((value) => value === "" || (/^\d{1,3}$/.test(value) && Number(value) <= 130), "Informe a idade em anos ou deixe em branco."),
     setor: limitedText(80),
-    data: z.string().trim().refine((value) => value === "" || /^\d{4}-\d{2}-\d{2}$/.test(value), "Use a data do calendário."),
+    data: z.string().trim().refine((value) => value === "" || calendarDate(value), "Use a data do calendário."),
     meta: z.record(z.string(), z.string()).superRefine((meta, ctx) => {
-      for (const [key, value] of Object.entries(meta)) {
+      const keys = Object.keys(meta);
+      if (keys.length > 12) ctx.addIssue({ code: "custom", message: "Há campos demais." });
+      for (const key of keys) {
         const options = known.get(key);
         if (!options) ctx.addIssue({ code: "custom", path: [key], message: "Campo não faz parte desta ferramenta." });
-        else if (value !== "" && !options.has(value)) ctx.addIssue({ code: "custom", path: [key], message: "Escolha uma opção." });
+        else if (meta[key] !== "" && !options.has(meta[key])) ctx.addIssue({ code: "custom", path: [key], message: "Escolha uma opção." });
       }
     }),
   }).strict();
@@ -101,8 +152,9 @@ function nestedIssues(error: z.ZodError) {
   const missing: string[] = [];
   for (const issue of error.issues) {
     const path = issue.path.map(String);
-    const key = path[0] === "raw" || path[0] === "answers" ? path[1] : path.join(".");
-    if (key && !fieldErrors[key]) fieldErrors[key] = typeErrorMessage(issue);
+    const key = path[0] === "raw" || path[0] === "answers" ? (path[1] ?? path[0]) : path.join(".");
+    const message = typeErrorMessage(issue);
+    if (key) fieldErrors[key] = fieldErrors[key] ? `${fieldErrors[key]} ${message}` : message;
     if (path[0] === "answers" && path[1]) missing.push(path[1]);
   }
   return { fieldErrors, missing };
@@ -124,14 +176,23 @@ export function clinicalSchema(tool: ClinicalTool) {
     ...Object.fromEntries((tool.selects ?? []).map((field) => [field.id, choiceField(field)])),
   }).strict();
   return z.discriminatedUnion("kind", [
-    z.object({ kind: z.literal("escala"), patient: patientSchema(tool), answers: scaleAnswers }),
-    z.object({ kind: z.literal("calculadora"), patient: patientSchema(tool), raw: formulaRaw }),
+    z.object({ kind: z.literal("escala"), patient: patientSchema(tool), answers: scaleAnswers }).strict(),
+    z.object({ kind: z.literal("calculadora"), patient: patientSchema(tool), raw: formulaRaw }).strict(),
   ]);
 }
 
 /** Paciente, campos e critérios entram juntos. Dado inválido para o cálculo. */
 export function parseClinicalSubmission(tool: ClinicalTool, submission: ClinicalSubmission) {
-  const parsed = clinicalSchema(tool).safeParse({ ...submission, kind: tool.kind });
+  if (!submission || typeof submission !== "object") {
+    const result = { ok: false as const, message: "O envio não é um objeto." };
+    const step = admitStep("schema", result, () => ({ outcome: "stop" as const, reason: "schema:conjunto" }));
+    return step.outcome === "stop" ? step.value : { ok: false as const, message: "O motor recusou o resultado." };
+  }
+  const parsed = clinicalSchema(tool).safeParse(
+    tool.kind === "escala"
+      ? { kind: "escala", patient: submission.patient, answers: submission.answers }
+      : { kind: "calculadora", patient: submission.patient, raw: submission.raw },
+  );
   if (parsed.success) {
     const step = admitStep("schema", { ok: true as const }, () => ({ outcome: "admit" as const }));
     return step.outcome === "admit" ? { ok: true as const } : { ok: false as const, message: "O motor recusou o resultado." };

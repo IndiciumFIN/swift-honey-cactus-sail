@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import type { ResourceHubId } from "@/lib/acervo-hubs";
 import type { Dest } from "@/lib/sections";
 import type { NavNode } from "@/lib/nav";
 import type { LibraryShelf } from "@/lib/library-shelves";
@@ -23,13 +24,29 @@ function on(value: unknown) {
   return value === true || value === "t" || value === "true" || value === 1;
 }
 
+const LIBRARY_PAGE = /^\/bibliotecas\/([a-z0-9-]+)$/;
+const RESOURCE_PAGE = /^\/recursos\/(formularios|formatos|provas|pdfs|slides|infograficos)$/;
+const ACERVO_PAGE = /^\/acervo\/(formularios|formatos|imagens|provas|pdfs|slides|infograficos)$/;
+
 function destOf(row: NavRow): Dest | undefined {
   if (row.dest_kind === "home") return { kind: "home" };
   if (row.dest_kind === "section" && row.dest_slug) {
     return row.dest_hash ? { kind: "section", slug: row.dest_slug, hash: row.dest_hash } : { kind: "section", slug: row.dest_slug };
   }
   if (row.dest_kind === "tool" && row.dest_slug) return { kind: "tool", slug: row.dest_slug };
-  if (row.dest_kind === "page" && row.dest_to) return { kind: "page", to: row.dest_to as Dest extends { kind: "page" } ? Dest["to"] : never };
+  if (row.dest_kind === "page" && row.dest_to) {
+    const hub = LIBRARY_PAGE.exec(row.dest_to);
+    if (hub?.[1]) return { kind: "library", slug: hub[1] };
+    if (row.dest_to === "/recursos") return { kind: "page", to: "/recursos" };
+    const resource = RESOURCE_PAGE.exec(row.dest_to);
+    if (resource?.[1]) return { kind: "acervo", hub: resource[1] as ResourceHubId };
+    const acervo = ACERVO_PAGE.exec(row.dest_to);
+    if (acervo?.[1] === "imagens") return { kind: "page", to: "/bibliotecas" };
+    if (acervo?.[1]) return { kind: "acervo", hub: acervo[1] as ResourceHubId };
+    const page = row.dest_to as Dest extends { kind: "page" } ? Dest["to"] : never;
+    if (page === "/carreira" && row.dest_hash) return { kind: "page", to: "/carreira", hash: row.dest_hash };
+    return { kind: "page", to: page };
+  }
   if (row.dest_kind === "model" && row.dest_model) {
     const id = row.dest_model as "biblioteca";
     return row.dest_hash ? { kind: "model", id, hash: row.dest_hash } : { kind: "model", id };
@@ -37,20 +54,54 @@ function destOf(row: NavRow): Dest | undefined {
   return undefined;
 }
 
+/** Menu groups by existing item id. Not a new registry and not a database column. */
+const MENU_GROUP: Record<string, string> = {
+  seringas: "Dispositivos clínicos",
+  luvas: "Dispositivos clínicos",
+  feridas: "Dispositivos clínicos",
+  antissepsia: "Dispositivos clínicos",
+  anatomia: "Conhecimento",
+  nutricao: "Conhecimento",
+  processo: "Método",
+  "dispositivos-medicos": "Hubs",
+  "educacao-e-pesquisa": "Hubs",
+  nsp: "Conhecimento",
+  sus: "Conhecimento",
+  leis: "Módulos",
+  literatura: "Consulta",
+  "notificacao-compulsoria": "Consulta",
+  urgencia: "Assistência",
+  centro: "Assistência",
+  materno: "Assistência",
+};
+
+function groupChildren(items: NavNode[]): { label?: string; items: NavNode[] }[] {
+  const groups: { label?: string; items: NavNode[] }[] = [];
+  for (const item of items) {
+    const label = MENU_GROUP[item.id];
+    const last = groups[groups.length - 1];
+    if (last && last.label === label) last.items.push(item);
+    else groups.push({ ...(label ? { label } : {}), items: [item] });
+  }
+  return groups;
+}
+
 function navTree(rows: NavRow[], parent: string | null): NavNode[] {
+  const hidden = new Set(["catalogo-interno"]);
   return rows
-    .filter((row) => row.parent_id === parent)
+    .filter((row) => row.parent_id === parent && !hidden.has(row.id))
     .sort((a, b) => a.position - b.position)
     .map((row) => {
       const children = navTree(rows, row.id);
       const tone = row.tone === "guide" || row.tone === "enter" || row.tone === "subscribe" ? row.tone : undefined;
+      const groups = groupChildren(children);
       return {
         id: row.id,
         label: row.label,
         dest: destOf(row),
         ...(tone ? { tone } : {}),
         ...(on(row.live) ? { live: true } : {}),
-        ...(children.length ? { groups: [{ items: children }] } : {}),
+        ...(groups.length ? { groups } : {}),
       };
     });
 }

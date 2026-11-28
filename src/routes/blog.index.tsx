@@ -8,8 +8,8 @@ import { curiosityCatalog, curiosityCategoryLabels } from "@/lib/content/curiosi
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "Curiosidades de Enfermagem · Calculadoras de Enfermagem" },
-      { name: "description", content: "87 notas originais sobre a história e a cultura da enfermagem. Não são orientação clínica." },
+      { title: "Blog de enfermagem · Calculadoras de Enfermagem" },
+      { name: "description", content: "Hub do blog. Notas originais sobre a história e a cultura da enfermagem. Não são orientação clínica." },
     ],
   }),
   component: BlogIndex,
@@ -28,13 +28,13 @@ function BlogIndex() {
     <Shell>
       <ArticlePage
         kind="secao"
-        crumbs={[{ label: "Início", to: "/" }, { label: "Curiosidades" }]}
-        eyebrow="Blog · Notas originais"
-        title="Curiosidades de Enfermagem"
-        lead="Notas escritas aqui, sem obra de terceiro. Não substituem fonte clínica nem norma."
+        crumbs={[{ label: "Início", to: "/" }, { label: "Blog" }]}
+        eyebrow="Blog"
+        title="Blog de enfermagem"
+        lead="Hub exclusivo das notas originais. Não é biblioteca, não é recurso e não substitui fonte clínica nem norma."
       >
         <section className="inst-sec" aria-labelledby="blog-explore">
-          <h2 id="blog-explore">Explore o acervo</h2>
+          <h2 id="blog-explore">Notas deste hub</h2>
           <p>São {curiosityCatalog.length} notas publicadas por autorização do responsável. Nenhuma é orientação clínica.</p>
           <div className="patient-grid">
             <label className="field">

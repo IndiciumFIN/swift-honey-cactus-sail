@@ -5,6 +5,7 @@ import { RelatedContent } from "@/components/site/related-content";
 import { lorem } from "@/lib/lorem";
 import { evaluateScale } from "@/lib/tools/engine";
 import { getTool } from "@/lib/tools/catalog";
+import { toolPeers } from "@/lib/page-relations";
 
 const tool = getTool("braden");
 
@@ -22,10 +23,13 @@ export function ReportView() {
       toc={[{ id: "folha", label: "Folha" }]}
       related={
         <RelatedContent
-          items={[
-            { to: "/modelos/$id", params: { id: "formulario" }, title: "Formulário", text: "Checklist preenchível, separado do laudo." },
-            { to: "/ferramentas/$slug", params: { slug: "braden" }, title: "Escala de Braden", text: "Abre a ferramenta que gera esta folha." },
-          ]}
+          title="Mesmo tipo"
+          items={toolPeers(tool).map((item) => ({
+            to: "/ferramentas/$slug" as const,
+            params: { slug: item.slug },
+            title: item.title,
+            text: item.category,
+          }))}
         />
       }
     >

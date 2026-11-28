@@ -6,6 +6,7 @@ import {
   curiosityReferenceNumbers, curiosityToc, normalizeFaqParagraphs,
   type CuriosityBlock, type CuriosityContent, type CuriositySource,
 } from "@/lib/content/curiosidades/model";
+import { blogPeers } from "@/lib/page-relations";
 
 /**
  * Projeção de Curiosidades no MESMO frame de Mary Eliza Mahoney (MEM).
@@ -31,15 +32,14 @@ export function CuriosityView({
   }[];
 }) {
   const citationNumbers = curiosityReferenceNumbers(content);
-  const available = new Set(publishedRelatedSlugs);
-  const related = (content.related_slugs ?? []).filter((slug) => available.has(slug));
+  const related = blogPeers(content.slug, publishedRelatedSlugs);
 
   return (
     <ArticlePage
       kind="artigo"
       crumbs={[
         { label: "Início", to: "/" },
-        { label: "Biblioteca", to: "/secao/$slug", params: { slug: "biblioteca" }, hash: "blog" },
+        { label: "Blog", to: "/blog" },
         { label: content.title },
       ]}
       eyebrow={"História e curiosidades da enfermagem · " + content.category}
@@ -47,9 +47,7 @@ export function CuriosityView({
       lead={content.hero_lead}
       toc={curiosityToc(content)}
       related={related.length > 0
-        ? <RelatedContent items={related.map((slug) => ({
-            to: "/blog/$slug" as const, params: { slug }, title: slug.replace(/-/g, " "),
-          }))} />
+        ? <RelatedContent title="Mesma categoria" items={related} />
         : undefined}
       footer={<p className="inst-note">Conteúdo educativo com referências identificadas. Consulte as fontes originais e as respectivas datas de revisão.</p>}
     >

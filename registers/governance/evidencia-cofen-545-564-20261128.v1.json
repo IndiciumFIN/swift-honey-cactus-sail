@@ -1,0 +1,26 @@
+{
+  "id": "evidencia-cofen-545-564-20261128",
+  "lido_em": "2026-11-27",
+  "nao_e": ["admissao de atomo", "ocr do pdf", "homologacao", "copia de clausula ISO ou ABNT"],
+  "itens": [
+    {
+      "norma": "COFEN 545/2017",
+      "url": "https://www.cofen.gov.br/resolucao-cofen-no-05452017/",
+      "ementa_visivel": "Anotação de Enfermagem e mudança nas siglas das categorias profissionais.",
+      "frase_cortada_no_atomo_local": "Atualiza a norma que dispõe sobre a forma de",
+      "frase_cortada_na_pagina_oficial": false,
+      "artigos_visiveis": ["1", "2", "3", "4", "5", "6", "7", "8"],
+      "pagina_termina_com_assinatura": true,
+      "ocr_pdf_local": "A página 3 do PDF local continua vazia. Esta leitura não substitui o OCR."
+    },
+    {
+      "norma": "COFEN 564/2017",
+      "url": "https://www.cofen.gov.br/resolucao-cofen-no-5642017/",
+      "ementa_visivel": "Aprova o novo Código de Ética dos Profissionais de Enfermagem.",
+      "art_1": "Aprovar o novo Código de Ética dos Profissionais de Enfermagem, conforme o anexo desta Resolução.",
+      "art_5": "Entra em vigor 120 dias após a publicação no Diário Oficial da União e revoga a Resolução Cofen 311/2007.",
+      "cabecalho_dou_antes_da_ementa": false,
+      "data_no_bloco_de_assinatura": "Brasília, 6 de novembro de 2017."
+    }
+  ]
+}

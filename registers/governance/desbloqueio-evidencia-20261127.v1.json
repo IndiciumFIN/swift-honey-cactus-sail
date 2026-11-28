@@ -1,0 +1,281 @@
+{
+  "schema": "CE-DESBLOQUEIO-EVIDENCIA-20261127",
+  "clinical_publication": false,
+  "itens": {
+    "1": {
+      "estado": "ABERTO",
+      "evidencia": "A main do workspace em d1ad016ae023 não tem segredo literal e lê GROK_PREVIEW_CLIENT_SECRET. O commit a30d3f33e0e1, de 2026-10-26, ainda tem literal no histórico. Não houve prova de revogação no broker e o histórico não foi reescrito."
+    },
+    "2": {
+      "estado": "ABERTO",
+      "evidencia": "Guard reexecutado: 4 testes, saída HOLD_HUMAN, may_apply false. Nenhuma migration aplicada."
+    },
+    "3": {
+      "estado": "PARCIAL",
+      "arquivo_atual": {
+        "origem": "Google Drive microtopic_registry.csv",
+        "file_id": "1Tr17u5GHdRjnXWrp4r7B44ARI7Ll9VVP",
+        "bytes": 322801,
+        "linhas": 1056,
+        "sha256": "e325d280d9238b022d4b85a632245500288e18983e8f839c1251dfa7c1da16da",
+        "confere_com_auditoria": true
+      },
+      "arquivo_historico": {
+        "sha256_procurado": "58550a174dfe78de18ef217d149b9f2122cb05417a106fe1febf1b7229d28bc6",
+        "encontrado": false
+      }
+    },
+    "4": {
+      "estado": "CONFERIDO_AINDA_PENDENTE",
+      "sources_sha256": "39352bc418844e563f85908cdac03f1cf1e12d01eac2ce513b9e97744187649e",
+      "fontes": 118,
+      "pendentes": 34,
+      "revisadas": 84,
+      "lista": [
+        {
+          "source_id": "SRC-MS-ST",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MS-PNSTT",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MS-RENAST",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MS-VISAT",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MS-LDRT",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MTE-NRS-INDEX",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MTE-NR01",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MTE-NR04",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MTE-NR06",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MTE-NR07",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MTE-NR09",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MTE-NR17",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MTE-NR26",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MTE-NR32",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-FUNDACENTRO-NHO",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-ESOCIAL-DOC",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-ESOCIAL-MOS",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-ESOCIAL-TABLES",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-PREV-FAP",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-PREV-FAP-2027",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-PREV-NTEP",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-INSS-APOS-ESP",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-COFEN-238",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-COFEN-609",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-COFEN-581",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-COFEN-610",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-MEC-CNCT4",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-WHO-OH",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-WHO-HCW",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-NIOSH-HOC",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-NIOSH-TWH",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-ILO-OSH",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-IARC-MONOGRAPHS",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        },
+        {
+          "source_id": "SRC-ISO-45001",
+          "rights_gate_status": "RIGHTS_AUDIT_REQUIRED",
+          "rights_review_status": "PENDING",
+          "license_class": "UNKNOWN"
+        }
+      ]
+    },
+    "6": {
+      "estado": "EXPLICADO_SEM_PROMOCAO",
+      "baseline": {
+        "anuncios": 34,
+        "especialidades": 14,
+        "arquivo": "JOB_DESCRIPTIONS_34_v0.5.7.jsonl"
+      },
+      "uniao": {
+        "anuncios": 41,
+        "especialidades": 21,
+        "especialidades_acrescentadas": 7,
+        "autorizacao_clinica_inferida": false
+      },
+      "leitura": "14 é a base que o auditor lê. 21 é a união com os três incrementos. Os dois números são verdadeiros e nenhum libera publicação."
+    },
+    "5": {
+      "estado": "SEM_LEITURA_NOVA",
+      "evidencia": "Não há DATABASE_URL nem SUPABASE_URL neste ambiente. A última contagem local continua a do crosswalk de 15/11/2026: ce_platform.clinical_evidence_bindings = 0. Nenhuma linha foi inserida."
+    },
+    "7": {
+      "estado": "LISTA_PRONTA_SEM_ADMISSAO",
+      "evidencia": "114 programas gravados em registers/governance/grade-nao-admitida-20261127.v1.json. curriculum_admitted é false em todos e publication_allowed é false em todos."
+    },
+    "8": {
+      "estado": "BLOQUEADO_POR_DIREITO",
+      "evidencia": "Os 5 blobs novos do índice W7 conferem com o Git. Os 10 identificadores citados (MS_RUE, MS_URGENCIA, AHRQ_IPASS, AHRQ_CHECK, ANVISA_RDC36, AHRQ_LEAD, AHRQ_DEBRIEF, MS_PNSP, ANVISA_NSP, ANVISA_NOTIF) não existem em sources.jsonl. Conteúdo não foi publicado."
+    },
+    "9": {
+      "estado": "MANTIDO",
+      "evidencia": "O registro marca 15 idiomas como blocked_pending_verified_localization. O teste exige essa conta. Nenhum idioma foi liberado."
+    },
+    "10": {
+      "estado": "ABERTO",
+      "evidencia": "PR 70 continua aberta, head c9ce5c026d36, não mesclada. No mesmo SHA, os testes de parser candidato e a checagem das 65 especialidades passaram. Full admission blockers e Canonical contracts and CLI smoke terminaram com exit code 2."
+    },
+    "11": {
+      "estado": "NOVO",
+      "evidencia": "O índice educacional e o inventário de direitos usam identificadores diferentes. Os 10 ids do conteúdo não são nenhum dos 34 pendentes; eles simplesmente não estão no arquivo de 118 fontes."
+    }
+  }
+}

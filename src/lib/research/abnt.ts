@@ -23,6 +23,7 @@
  */
 
 import type { Reference, Source, SourceAuthor } from "./types";
+import { toReferenceContract } from "./reference-contract.ts";
 
 // ============================================================
 // Helpers de formatação
@@ -433,6 +434,7 @@ export function formatReference(
   reference: Reference,
   secondarySource?: Source,
 ): string {
+  toReferenceContract(source, reference);
   // Primeiro os tipos de citação especiais (não dependem do tipo de fonte)
   switch (reference.citationType) {
     case "DIRECT_SHORT":

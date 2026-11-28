@@ -6,7 +6,7 @@ const shell = readFileSync(new URL("../src/components/site/shell.tsx", import.me
 const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
 const checks = {
   "menu takes initial focus": shell.includes('const initialFocus = requestAnimationFrame(') && shell.includes('panel?.querySelector<HTMLElement>("header button")?.focus()'),
-  "menu search focuses input": shell.includes('target === "search" ? ".off-search input"') && shell.includes('pendingNav.current = "search"'),
+  "menu search focuses input": shell.includes("function openHeaderSearch()") && shell.includes('window.dispatchEvent(new Event("cde-open-search"))') && !shell.includes('pendingNav.current = "search"'),
   "mobile closes and restores focus after navigate": shell.includes('onNavigate={() => { setMenu(false); menuBtn.current?.focus(); }}'),
   "mobile prevents background scroll": shell.includes('document.body.style.overflow = "hidden"'),
   "body scrolling restored on cleanup": shell.includes("document.body.style.overflow = previous"),

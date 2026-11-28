@@ -418,6 +418,38 @@ export const contractTools = [
   {
     "id": "CE-TOOL-elpo",
     "slug": "elpo"
+  },
+  {
+    "id": "CE-TOOL-balancohidrico",
+    "slug": "balancohidrico"
+  },
+  {
+    "id": "CE-TOOL-dimensionamento-cofen",
+    "slug": "dimensionamento-cofen"
+  },
+  {
+    "id": "CE-TOOL-medicamentos",
+    "slug": "medicamentos"
+  },
+  {
+    "id": "CE-TOOL-pressao-arterial-media",
+    "slug": "pressao-arterial-media"
+  },
+  {
+    "id": "CE-TOOL-superficie-corporal",
+    "slug": "superficie-corporal"
+  },
+  {
+    "id": "CE-TOOL-parkland",
+    "slug": "parkland"
+  },
+  {
+    "id": "CE-TOOL-debito-cardiaco",
+    "slug": "debito-cardiaco"
+  },
+  {
+    "id": "CE-TOOL-calculadoravacina",
+    "slug": "calculadoravacina"
   }
 ] as const;
 export const contractComponents = [
@@ -628,6 +660,18 @@ export const contractToolSources = [
     "source_type": "REGULATOR"
   },
   {
+    "canonical_id": "SRC-ALDRETE-MOD-1995",
+    "authority": "Aldrete JA",
+    "jurisdiction": "BR",
+    "source_type": "PRIMARY_STUDY"
+  },
+  {
+    "canonical_id": "SRC-COREN-SP-017-2021",
+    "authority": "Conselho Regional de Enfermagem de São Paulo",
+    "jurisdiction": "BR",
+    "source_type": "REGULATOR"
+  },
+  {
     "canonical_id": "SRC-REV-ENF-USP-BRADEN-1999",
     "authority": "Revista de Enfermagem da USP",
     "jurisdiction": "BR",
@@ -663,7 +707,7 @@ export const contractToolBindings = [
     "canonical_id": "AB-ALDRETE-ATIVIDADE",
     "field_path": "tool.aldrete.criteria.atividade",
     "source_ids": [
-      "SRC-CFM-PARECER-28-2020"
+      "SRC-ALDRETE-MOD-1995"
     ],
     "authority_class": "CLINICAL",
     "decision": "HOLD_HUMAN"
@@ -672,7 +716,7 @@ export const contractToolBindings = [
     "canonical_id": "AB-ALDRETE-RESPIRACAO",
     "field_path": "tool.aldrete.criteria.respiracao",
     "source_ids": [
-      "SRC-CFM-PARECER-28-2020"
+      "SRC-ALDRETE-MOD-1995"
     ],
     "authority_class": "CLINICAL",
     "decision": "HOLD_HUMAN"
@@ -681,7 +725,7 @@ export const contractToolBindings = [
     "canonical_id": "AB-ALDRETE-CIRCULACAO",
     "field_path": "tool.aldrete.criteria.circulacao",
     "source_ids": [
-      "SRC-CFM-PARECER-28-2020"
+      "SRC-ALDRETE-MOD-1995"
     ],
     "authority_class": "CLINICAL",
     "decision": "HOLD_HUMAN"
@@ -690,7 +734,7 @@ export const contractToolBindings = [
     "canonical_id": "AB-ALDRETE-CONSCIENCIA",
     "field_path": "tool.aldrete.criteria.consciencia",
     "source_ids": [
-      "SRC-CFM-PARECER-28-2020"
+      "SRC-ALDRETE-MOD-1995"
     ],
     "authority_class": "CLINICAL",
     "decision": "HOLD_HUMAN"
@@ -699,7 +743,7 @@ export const contractToolBindings = [
     "canonical_id": "AB-ALDRETE-SATURACAO",
     "field_path": "tool.aldrete.criteria.saturacao",
     "source_ids": [
-      "SRC-CFM-PARECER-28-2020"
+      "SRC-ALDRETE-MOD-1995"
     ],
     "authority_class": "CLINICAL",
     "decision": "HOLD_HUMAN"
@@ -708,7 +752,7 @@ export const contractToolBindings = [
     "canonical_id": "AB-ALDRETE-BAND-OK",
     "field_path": "tool.aldrete.bands.ok",
     "source_ids": [
-      "SRC-CFM-PARECER-28-2020"
+      "SRC-ALDRETE-MOD-1995"
     ],
     "authority_class": "CLINICAL",
     "decision": "HOLD_HUMAN"
@@ -717,7 +761,7 @@ export const contractToolBindings = [
     "canonical_id": "AB-ALDRETE-BAND-WARN",
     "field_path": "tool.aldrete.bands.warn",
     "source_ids": [
-      "SRC-CFM-PARECER-28-2020"
+      "SRC-ALDRETE-MOD-1995"
     ],
     "authority_class": "CLINICAL",
     "decision": "HOLD_HUMAN"
@@ -726,7 +770,7 @@ export const contractToolBindings = [
     "canonical_id": "AB-ALDRETE-BAND-DANGER",
     "field_path": "tool.aldrete.bands.danger",
     "source_ids": [
-      "SRC-CFM-PARECER-28-2020"
+      "SRC-ALDRETE-MOD-1995"
     ],
     "authority_class": "CLINICAL",
     "decision": "HOLD_HUMAN"

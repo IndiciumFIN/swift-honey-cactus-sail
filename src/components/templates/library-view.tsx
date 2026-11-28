@@ -17,12 +17,12 @@ export function LibraryView() {
       crumbs={[{ label: "Início", to: "/" }, { label: "Templates", to: "/modelos" }, { label: "Biblioteca" }]}
       eyebrow="Amostra visual"
       title="Biblioteca"
-      lead={lorem("Molde da biblioteca com módulos e prateleiras. O acervo publicado fica na seção.")}
+      lead={lorem("Molde da biblioteca com módulos e prateleiras. O hub publicado fica em Bibliotecas.")}
       toc={[...slots, { id: "prancha", label: "Prancha" }, { id: "dispositivo", label: "Dispositivo" }, { id: "imagem", label: "Imagem" }, { id: "capa", label: "Capa" }, { id: "arquivo", label: "Arquivo" }, { id: "lamina", label: "Lâmina" }, { id: "sintese", label: "Painel" }]}
       related={
         <RelatedContent
           items={[
-            { to: "/secao/$slug", params: { slug: "biblioteca" }, title: "Biblioteca", text: "A seção com as fichas publicadas." },
+            { to: "/bibliotecas", title: "Bibliotecas", text: "Hub das categorias e das imagens que não são da plataforma." },
           ]}
         />
       }

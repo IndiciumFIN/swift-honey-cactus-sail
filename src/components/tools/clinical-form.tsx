@@ -4,8 +4,9 @@ import { ReferenceList } from "@/components/article/pieces";
 import { CalcMemory, Hint, MemoryTable, Meter, Panel, ScoreCard, Toast } from "@/components/tools/interface";
 import { hasBlock } from "@/lib/component-contract";
 import type { ToolFailure, ToolSuccess } from "@/lib/tools/engine";
-import type { ClinicalSubmission } from "@/lib/tools/input-schema";
+import { decimalComma, exampleOnStep, type ClinicalSubmission } from "@/lib/tools/input-schema";
 import type { ClinicalTool } from "@/lib/tools/types";
+import { deriveToolState, toolStateLabel } from "@/lib/tools/tool-state";
 
 export type ClinicalPatient = { nome: string; idade: string; setor: string; data: string; meta: Record<string, string> };
 export type ClinicalValues = ClinicalSubmission & { kind: ClinicalTool["kind"] };
@@ -44,6 +45,13 @@ export function ClinicalForm({
   const rawErrors = errors.raw as Record<string, { message?: string }> | undefined;
   const answerErrors = errors.answers as Record<string, { message?: string }> | undefined;
   const toastMessage = result && !result.ok ? result.message : result?.ok ? "Cálculo pronto." : null;
+  const required = tool.kind === "escala" ? criteria.length : (tool.fields?.length ?? 0);
+  const toolState = deriveToolState({
+    result,
+    filled: tool.kind === "escala" ? filled : 0,
+    required: tool.kind === "escala" ? required : 0,
+    holds: tool.holds,
+  });
   return (
     <div className="clinical-form tool-layout">
       <div className="tool-stack">
@@ -123,6 +131,23 @@ export function ClinicalForm({
               })
             : (
               <>
+                {(tool.fields ?? []).length ? (
+                  <table className="calc-table">
+                    <caption className="tool-help">Exemplos dentro do passo. Valor fora dele não calcula.</caption>
+                    <thead><tr><th>Campo</th><th>Mínimo</th><th>Máximo</th><th>Passo</th><th>Exemplo</th></tr></thead>
+                    <tbody>
+                      {(tool.fields ?? []).map((field) => (
+                        <tr key={field.id}>
+                          <td>{field.label}</td>
+                          <td>{decimalComma(field.min)} {field.unit}</td>
+                          <td>{decimalComma(field.max)} {field.unit}</td>
+                          <td>{decimalComma(field.step)}</td>
+                          <td>{decimalComma(exampleOnStep(field))} {field.unit}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : null}
                 {(tool.fields ?? []).map((field) => {
                   const message = textOf(rawErrors?.[field.id]);
                   return (
@@ -138,13 +163,13 @@ export function ClinicalForm({
                         aria-required="true"
                         aria-invalid={message ? true : undefined}
                         aria-describedby={message ? `limite-${field.id} erro-${field.id}` : `limite-${field.id}`}
-                        title={`De ${field.min} a ${field.max} ${field.unit}`}
+                        title={`De ${decimalComma(field.min)} a ${decimalComma(field.max)} ${field.unit}, no passo ${decimalComma(field.step)}`}
                         value={item.value ?? ""}
                         aria-label={field.label}
                         onChange={(event) => item.onChange(event.target.value)}
                       />
                     )} />
-                    <small id={`limite-${field.id}`} className="tool-help">De {field.min} a {field.max} {field.unit}.</small>
+                    <small id={`limite-${field.id}`} className="tool-help">De {decimalComma(field.min)} a {decimalComma(field.max)} {field.unit}, no passo {decimalComma(field.step)}. Exemplo: {decimalComma(exampleOnStep(field))}.</small>
                     {message ? <small id={`erro-${field.id}`} className="err">{message}</small> : null}
                   </label>
                   );
@@ -184,8 +209,9 @@ export function ClinicalForm({
           </div>
         </section>
       </div>
-      <aside className="paper tool-result" id="resultado" tabIndex={-1} aria-live="polite">
+      <aside className="paper tool-result" id="resultado" tabIndex={-1} aria-live="polite" data-tool-state={toolState}>
         <h2>Resultado</h2>
+        <p className="tool-help">{toolStateLabel(toolState)}</p>
         {!result ? (
           <div className="tool-result-placeholder">
             <p className="tool-help">Aguardando cálculo. Confira o preenchimento antes de calcular.</p>

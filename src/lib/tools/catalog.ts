@@ -3,6 +3,7 @@ import { acceptedCatalogTool } from "@/lib/tools/catalog-list";
 import { examesLaboratoriais } from "@/lib/tools/exames-laboratoriais";
 import { implanted } from "@/lib/tools/implanted";
 import { frozenScales } from "@/lib/tools/frozen-scales";
+import { contasAbertas } from "@/lib/tools/contas-abertas";
 import { dimensionamento } from "@/lib/tools/dimensionamento";
 
 const braden: ClinicalTool = {
@@ -248,9 +249,9 @@ const aldrete: ClinicalTool = {
   slug: "aldrete",
   kind: "escala",
   category: "Centro cirúrgico",
-  title: "Escala de Aldrete",
-  lead: "Avalia a recuperação pós-anestésica na sala de recuperação para apoiar a decisão de alta. Cinco critérios, escore de 0 a 10 pontos.",
-  nandaMode: "sugerir",
+  title: "Escala de Aldrete modificada",
+  lead: "Versão de 1995: a cor da pele saiu e entrou a saturação. Cinco itens, de 0 a 2, soma até 10. A faixa não autoriza alta.",
+  nandaMode: "nao-fechar",
   criteria: [
     { id: "atividade", label: "Atividade (motricidade)", help: "Capacidade de mover extremidades sob comando.", choices: [{ value: 2, label: "Move 4 extremidades voluntariamente ou sob comando" }, { value: 1, label: "Move 2 extremidades voluntariamente ou sob comando" }, { value: 0, label: "Incapaz de mover extremidades" }] },
     { id: "respiracao", label: "Respiração", help: "Avaliação do padrão respiratório e da tosse.", choices: [{ value: 2, label: "Capaz de respirar profundamente e tossir" }, { value: 1, label: "Dispneia ou limitação à respiração" }, { value: 0, label: "Apneia ou suporte ventilatório" }] },
@@ -259,23 +260,23 @@ const aldrete: ClinicalTool = {
     { id: "saturacao", label: "Saturação de O₂ (SpO₂)", help: "Necessidade de oxigênio suplementar.", choices: [{ value: 2, label: "Mantém SpO₂ acima de 92% em ar ambiente" }, { value: 1, label: "Precisa de O₂ para manter SpO₂ acima de 90%" }, { value: 0, label: "SpO₂ abaixo de 90% mesmo com suplementação de O₂" }] },
   ],
   bands: [
-    { min: 8, max: 10, label: "Critério de recuperação atingido", tone: "ok", note: "Critério de recuperação atingido. A decisão de alta cabe ao médico responsável, considerando o quadro clínico.", nanda: [] },
-    { min: 7, max: 7, label: "Manter em observação", tone: "warn", note: "Manter em observação e reavaliar antes de considerar alta.", nanda: [] },
-    { min: 0, max: 6, label: "Paciente instável", tone: "danger", note: "Critério de recuperação não atingido. Manter monitorização e acionar o protocolo institucional.", nanda: [] },
+    { min: 8, max: 10, label: "8 a 10 pontos", tone: "ok", note: "Soma alta. Esta página não autoriza alta e não usa parecer de conselho de medicina.", nanda: [] },
+    { min: 7, max: 7, label: "7 pontos", tone: "warn", note: "Soma intermediária. A conduta é do serviço, não deste escore.", nanda: [] },
+    { min: 0, max: 6, label: "0 a 6 pontos", tone: "danger", note: "Soma baixa. Mantenha a vigilância conforme o protocolo do serviço.", nanda: [] },
   ],
   howTo: [
-    "Avalie cada um dos cinco critérios após a cirurgia, conferindo o paciente e o registro intraoperatório.",
-    "Some os pontos: o escore vai de 0 a 10.",
-    "Leia a faixa: 8 ou mais atinge o critério de recuperação; 7 pede observação; abaixo de 7 o paciente está instável.",
-    "O resultado não autoriza alta de forma autônoma: a decisão considera o quadro clínico e a avaliação do médico responsável.",
+    "Avalie os cinco itens e some. O total vai de 0 a 10.",
+    "A faixa só agrupa a soma. Não é critério de alta de conselho de medicina.",
   ],
   faqs: [
-    { q: "Qual escore permite alta da sala de recuperação pós-anestésica?", a: "O critério de recuperação é atingido com 8 pontos ou mais. Com 7 pontos, a recomendação é manter em observação. Abaixo de 7, o paciente permanece instável. A alta é decisão do médico responsável, não do escore isolado." },
-    { q: "Quais são os cinco critérios?", a: "Atividade (motricidade), respiração, circulação (pressão arterial em relação ao pré-anestésico), nível de consciência e saturação de O₂." },
-    { q: "A escala substitui a avaliação do anestesiologista?", a: "Não. O escore apoia a decisão; a alta da SRPA depende do quadro clínico e da avaliação do médico responsável, conforme o Parecer nº 28/2020 do CFM." },
+    { q: "O escore dá alta da recuperação?", a: "Não. O Parecer Coren-SP 017/2021 diz que a equipe de enfermagem pode preencher a escala e que a decisão de alta, a partir dela, não é desta página. O texto não fixa corte de 8 nem de 9." },
+    { q: "Quais são os cinco critérios?", a: "Atividade, respiração, circulação, consciência e saturação. Cada um vai de 0 a 2. O artigo da Revista Brasileira de Enfermagem de 2018 descreve esses cinco parâmetros." },
   ],
   references: [
-    "CONSELHO FEDERAL DE MEDICINA. Parecer nº 28/2020. Assunto: Critérios para alta da sala de recuperação pós-anestésica. Brasília: CFM, 2020.",
+    "Aldrete JA, Kroulik D. A postanesthetic recovery score. Anesth Analg. 1970;49(6):924-934.",
+    "Aldrete JA. The post-anesthesia recovery score revisited. J Clin Anesth. 1995;7(1):89-91.",
+    "CONSELHO REGIONAL DE ENFERMAGEM DE SÃO PAULO. Parecer nº 017/2021. São Paulo: Coren-SP, 2021.",
+    "Cruz LF, Felix MMS, Ferreira MBG, Pires PS, Barichello E, Barbosa MH. Influência de variáveis sociodemográficas, clínicas e cirúrgicas no Índice de Aldrete-Kroulik. Rev Bras Enferm. 2018;71(6):3013-3019. doi:10.1590/0034-7167-2017-0813.",
   ],
   publicacao: "candidata",
   holds: [
@@ -286,8 +287,9 @@ const aldrete: ClinicalTool = {
     "UTC-072: E2E de browser",
     "UTC-080/081/082: verificador de ABNT/citação/pinpoint",
     "UTC-097: decisão sobre aplicabilidade do aviso de emergência",
+    "O artigo de 1995, PMID 7772368, não tem resumo nem texto livre. A troca da cor pela saturação não foi conferida na página do periódico.",
   ],
-  sourceIds: ["SRC-CFM-PARECER-28-2020"],
+  sourceIds: ["SRC-ALDRETE-MOD-1995", "SRC-COREN-SP-017-2021"],
   related: ["braden", "morse", "apgar"],
   version: "1.0.0-piloto",
 };
@@ -295,7 +297,7 @@ const aldrete: ClinicalTool = {
 export const tools: ClinicalTool[] = [braden, morse, apgar, gotejamento, imc];
 
 /** Fora do menu publicado das cinco. A rota abre quando a fonte marca a capa. */
-export const candidateTools: ClinicalTool[] = [aldrete, examesLaboratoriais, dimensionamento, ...implanted, ...frozenScales];
+export const candidateTools: ClinicalTool[] = [aldrete, examesLaboratoriais, dimensionamento, ...implanted, ...frozenScales, ...contasAbertas];
 
 export function getTool(slug: string) {
   const found = tools.find((tool) => tool.slug === slug) ?? candidateTools.find((tool) => tool.slug === slug);

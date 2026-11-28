@@ -28,7 +28,7 @@ export function statusTone(state: string): StatusTone {
 export const deskGates = [
   { label: "Pacote atômico", state: "Hash conferido", detail: "61f3bc0a…912d91. O arquivo existe. Isso não admite o conteúdo." },
   { label: "Portão de publicação", state: "Fechado", detail: "Nada desta mesa vai a publicado. Aprovar um cartão não abre o portão." },
-  { label: "Átomos COFEN", state: "Não admitidos", detail: "Resolução 545 cortada. Resolução 564 com cabeçalho do Diário Oficial." },
+  { label: "Átomos COFEN", state: "Não admitidos", detail: "A página oficial da 545 e da 564 foi lida. O átomo local não foi trocado." },
   { label: "Texto de ISO e ABNT", state: "Só metadado", detail: "Cláusula não está guardada e não é copiada." },
   { label: "Banco remoto", state: "Desligado", detail: "Esta mesa lê o que está aqui. Não é a fonte do repositório." },
 ] as const;
@@ -45,14 +45,14 @@ export const extractionQueue = [
 export const lineageSteps = [
   { id: "fonte", title: "Fonte oficial", state: "Parcial", detail: "Há mapa de 3.421 URLs. Os 749 PDFs oficiais não foram baixados." },
   { id: "versao", title: "Versão", state: "Aberto", detail: "Ano e emenda ficam no registro. O identificador não carrega a edição." },
-  { id: "atomo", title: "Átomo", state: "Bloqueado", detail: "Piloto de 3 átomos e 2 normas. Não é a cadeia das 674 resoluções." },
+  { id: "atomo", title: "Átomo", state: "Bloqueado", detail: "Fonte oficial lida. O piloto segue com 3 átomos. Nenhum foi admitido." },
   { id: "requisito", title: "Requisito", state: "Não emitido", detail: "Claim derivado da 545 está inválido até a ementa inteira." },
   { id: "ferramenta", title: "Ferramenta", state: "No código", detail: "A fórmula ainda não nasce do átomo. A Aldrete segue fora do índice." },
 ] as const;
 
 export const atomQueue = [
-  { id: "ATOM-RES545-2017-EMENTA", state: "Bloqueado", detail: "A ementa para em “dispõe sobre a forma de”. Não republicar o trecho cortado." },
-  { id: "ATOM-RES564-2017-EMENTA", state: "Bloqueado", detail: "O fragmento traz cabeçalho do Diário Oficial. A ementa oficial ainda não substituiu este átomo." },
+  { id: "ATOM-RES545-2017-EMENTA", state: "Fonte lida", detail: "No Cofen a ementa visível é a anotação e as siglas. A frase cortada não está nessa página. O PDF local segue sem a página 3." },
+  { id: "ATOM-RES564-2017-EMENTA", state: "Fonte lida", detail: "No Cofen a ementa é aprovar o Código de Ética. Não há cabeçalho do Diário Oficial antes dela. O átomo local não foi substituído." },
   { id: "PILOTO-2-NORMAS", state: "Não é o acervo", detail: "30 elos para 2 normas. A matriz das 674 resoluções não existe." },
   { id: "ISO-METADADO", state: "Sem texto", detail: "Não há átomo de cláusula. O fundamento interno aponta o identificador e para aí." },
 ] as const;

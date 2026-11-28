@@ -1,16 +1,17 @@
 import { useStored } from "@/lib/stored";
 import { lorem } from "@/lib/lorem";
 
-export function LibraryShelves() {
+export function LibraryShelves({ ids }: { ids?: string[] }) {
   const { shelves } = useStored();
-  const listed = shelves.filter((shelf) => "items" in shelf && shelf.items.length > 0);
+  const picked = shelves.filter((shelf) => !ids || ids.includes(shelf.id));
+  if (picked.length === 0) return null;
   return (
     <>
-      {listed.map((shelf) => (
+      {picked.map((shelf) => (
         <section key={shelf.id} className="inst-sec" id={shelf.id}>
           <h2>{shelf.title}</h2>
           <p>{shelf.lead}</p>
-          {shelf.kind === "images" ? (
+          {"items" in shelf && shelf.items.length > 0 && shelf.kind === "images" ? (
             <ul className="lib-figures">
               {shelf.items.map((item) => (
                 <li key={item.src}>
@@ -20,7 +21,7 @@ export function LibraryShelves() {
               ))}
             </ul>
           ) : null}
-          {shelf.kind === "thumbs" ? (
+          {"items" in shelf && shelf.items.length > 0 && shelf.kind === "thumbs" ? (
             <ul className="lib-thumbs">
               {shelf.items.map((item) => (
                 <li key={item.href}>
@@ -32,7 +33,7 @@ export function LibraryShelves() {
               ))}
             </ul>
           ) : null}
-          {shelf.kind === "pdfs" ? (
+          {"items" in shelf && shelf.items.length > 0 && shelf.kind === "pdfs" ? (
             <ul className="lib-files">
               {shelf.items.map((item) => (
                 <li key={item.href}>
@@ -44,6 +45,7 @@ export function LibraryShelves() {
               ))}
             </ul>
           ) : null}
+          {"items" in shelf && shelf.items.length === 0 ? <p>Nenhum item publicado nesta prateleira.</p> : null}
         </section>
       ))}
     </>

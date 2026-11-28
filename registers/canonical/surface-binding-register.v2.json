@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0.0",
   "scope": "CE_PUBLIC_BACKUP_ONLY",
-  "generatedAt": "2026-11-14T23:33:28.804Z",
+  "generatedAt": "2026-11-28T01:03:30.525Z",
   "status": "STATIC_PASS_NOT_VISUAL",
   "summary": {
     "total": 53,
@@ -167,7 +167,7 @@
       "kind": "page",
       "role": "public",
       "templateKind": "artigo",
-      "sourceSha256": "e7b2d475e0f655d141b303d0697a77f0b42b1c416d2aa8d71e644ccc27a1c35c",
+      "sourceSha256": "5340489801eeb777dbe0dbe3e1c92258a09b40cea35d64ec18d2afc17462f409",
       "requiredImports": [
         "@/components/site/shell",
         "@/components/templates/biography-view",
@@ -185,7 +185,7 @@
       "kind": "page",
       "role": "public",
       "templateKind": "secao",
-      "sourceSha256": "7f59c8efc1fd91cfa5028d6c279791a3c72dee88b48e67d1c1cc03266d3edc8f",
+      "sourceSha256": "97b3b6901217b19c444ad6f8793bd1a3e6a11ec99e6fd9ab6af92cb2af372470",
       "requiredImports": [
         "@/components/site/shell",
         "@/components/article/article-page",

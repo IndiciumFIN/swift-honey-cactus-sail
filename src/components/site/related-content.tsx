@@ -3,8 +3,8 @@ import { Link } from "@tanstack/react-router";
 export type RelatedItem = {
   title: string;
   text?: string;
-  to: "/secao/$slug" | "/ferramentas/$slug" | "/assinante/ferramentas/$slug" | "/blog/$slug" | "/blog/mary-eliza-mahoney" | "/modelos" | "/modelos/$id";
-  params?: { slug?: string; id?: string };
+  to: "/secao/$slug" | "/ferramentas/$slug" | "/assinante/ferramentas/$slug" | "/blog" | "/blog/$slug" | "/blog/mary-eliza-mahoney" | "/bibliotecas" | "/bibliotecas/$slug" | "/bibliotecas/$slug/$object" | "/recursos" | "/recursos/$hub" | "/modelos" | "/modelos/$id";
+  params?: { slug?: string; id?: string; hub?: string; object?: string };
   hash?: string;
 };
 
@@ -23,6 +23,21 @@ export function RelatedContent({ title = "Conteúdo relacionado", items }: { tit
               </Link>
             ) : item.to === "/blog/$slug" ? (
               <Link className="nav-card" to="/blog/$slug" params={{ slug: item.params?.slug ?? "" }}>
+                <h3>{item.title}</h3>
+                {item.text ? <p>{item.text}</p> : null}
+              </Link>
+            ) : item.to === "/recursos/$hub" ? (
+              <Link className="nav-card" to="/recursos/$hub" params={{ hub: item.params?.hub ?? "" }}>
+                <h3>{item.title}</h3>
+                {item.text ? <p>{item.text}</p> : null}
+              </Link>
+            ) : item.to === "/bibliotecas/$slug" ? (
+              <Link className="nav-card" to="/bibliotecas/$slug" params={{ slug: item.params?.slug ?? "" }}>
+                <h3>{item.title}</h3>
+                {item.text ? <p>{item.text}</p> : null}
+              </Link>
+            ) : item.to === "/bibliotecas/$slug/$object" ? (
+              <Link className="nav-card" to="/bibliotecas/$slug/$object" params={{ slug: item.params?.slug ?? "", object: item.params?.object ?? "" }}>
                 <h3>{item.title}</h3>
                 {item.text ? <p>{item.text}</p> : null}
               </Link>

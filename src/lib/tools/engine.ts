@@ -1,4 +1,5 @@
 import { formulas } from "./formulas.ts";
+import { assertFormulaHasVectors } from "./formula-contract.ts";
 import { admitEngineResult } from "./engine-guard.ts";
 import { parseFormulaInput, parseScaleAnswers } from "./input-schema.ts";
 import { acceptRoundingAttribute, formatNumber, ieeeDecimal, numericFailure, roundFinite } from "./numeric-rule.ts";
@@ -31,6 +32,8 @@ export function reductionNote(result: { reduced?: boolean }) {
 }
 
 export { formatNumber } from "./numeric-rule.ts";
+
+assertFormulaHasVectors();
 
 function findBand(bands: Band[] | undefined, value: number) {
   return bands?.find((band) => value >= band.min && value <= band.max);

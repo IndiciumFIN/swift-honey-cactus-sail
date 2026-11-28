@@ -16,6 +16,7 @@ import { Route as AlbumRouteImport } from './routes/album'
 import { Route as AssinanteRouteImport } from './routes/assinante'
 import { Route as BolsasRouteImport } from './routes/bolsas'
 import { Route as CalculadorasTrabalhistasRouteImport } from './routes/calculadoras-trabalhistas'
+import { Route as CarreiraRouteImport } from './routes/carreira'
 import { Route as CentralComandoRouteImport } from './routes/central-comando'
 import { Route as ConcursoRouteImport } from './routes/concurso'
 import { Route as ConcursosRouteImport } from './routes/concursos'
@@ -40,6 +41,7 @@ import { Route as SessaoRouteImport } from './routes/sessao'
 import { Route as SistemaRouteImport } from './routes/sistema'
 import { Route as VagasRouteImport } from './routes/vagas'
 import { Route as ViladocuidadoRouteImport } from './routes/viladocuidado'
+import { Route as AcervoHubRouteImport } from './routes/acervo.$hub'
 import { Route as BibliotecasIndexRouteImport } from './routes/bibliotecas.index'
 import { Route as BibliotecasSlugRouteImport } from './routes/bibliotecas.$slug'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -54,6 +56,8 @@ import { Route as KidsColorirRouteImport } from './routes/kids.colorir'
 import { Route as KidsJogosRouteImport } from './routes/kids.jogos'
 import { Route as ModelosIndexRouteImport } from './routes/modelos.index'
 import { Route as ModelosIdRouteImport } from './routes/modelos.$id'
+import { Route as RecursosIndexRouteImport } from './routes/recursos.index'
+import { Route as RecursosHubRouteImport } from './routes/recursos.$hub'
 import { Route as SecaoSlugRouteImport } from './routes/secao.$slug'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AssinanteFerramentasSlugRouteImport } from './routes/assinante.ferramentas.$slug'
@@ -98,6 +102,11 @@ const CalculadorasTrabalhistasRoute =
     path: '/calculadoras-trabalhistas',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CarreiraRoute = CarreiraRouteImport.update({
+  id: '/carreira',
+  path: '/carreira',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CentralComandoRoute = CentralComandoRouteImport.update({
   id: '/central-comando',
   path: '/central-comando',
@@ -218,6 +227,11 @@ const ViladocuidadoRoute = ViladocuidadoRouteImport.update({
   path: '/viladocuidado',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AcervoHubRoute = AcervoHubRouteImport.update({
+  id: '/acervo/$hub',
+  path: '/acervo/$hub',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BibliotecasIndexRoute = BibliotecasIndexRouteImport.update({
   id: '/bibliotecas/',
   path: '/bibliotecas/',
@@ -288,6 +302,16 @@ const ModelosIdRoute = ModelosIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ModelosRoute,
 } as any)
+const RecursosIndexRoute = RecursosIndexRouteImport.update({
+  id: '/recursos/',
+  path: '/recursos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecursosHubRoute = RecursosHubRouteImport.update({
+  id: '/recursos/$hub',
+  path: '/recursos/$hub',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SecaoSlugRoute = SecaoSlugRouteImport.update({
   id: '/secao/$slug',
   path: '/secao/$slug',
@@ -333,6 +357,7 @@ export interface FileRoutesByFullPath {
   '/assinante': typeof AssinanteRouteWithChildren
   '/bolsas': typeof BolsasRoute
   '/calculadoras-trabalhistas': typeof CalculadorasTrabalhistasRoute
+  '/carreira': typeof CarreiraRoute
   '/central-comando': typeof CentralComandoRoute
   '/concurso': typeof ConcursoRoute
   '/concursos': typeof ConcursosRoute
@@ -357,6 +382,7 @@ export interface FileRoutesByFullPath {
   '/sistema': typeof SistemaRoute
   '/vagas': typeof VagasRoute
   '/viladocuidado': typeof ViladocuidadoRoute
+  '/acervo/$hub': typeof AcervoHubRoute
   '/bibliotecas/$slug': typeof BibliotecasSlugRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/mary-eliza-mahoney': typeof BlogMaryElizaMahoneyRoute
@@ -366,12 +392,14 @@ export interface FileRoutesByFullPath {
   '/kids/colorir': typeof KidsColorirRoute
   '/kids/jogos': typeof KidsJogosRoute
   '/modelos/$id': typeof ModelosIdRoute
+  '/recursos/$hub': typeof RecursosHubRoute
   '/secao/$slug': typeof SecaoSlugRoute
   '/bibliotecas/': typeof BibliotecasIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/institucional/': typeof InstitucionalIndexRoute
   '/kids/': typeof KidsIndexRoute
   '/modelos/': typeof ModelosIndexRoute
+  '/recursos/': typeof RecursosIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/assinante/ferramentas/$slug': typeof AssinanteFerramentasSlugRoute
   '/bibliotecas/$slug/$object': typeof BibliotecasSlugObjectRoute
@@ -387,6 +415,7 @@ export interface FileRoutesByTo {
   '/assinante': typeof AssinanteRouteWithChildren
   '/bolsas': typeof BolsasRoute
   '/calculadoras-trabalhistas': typeof CalculadorasTrabalhistasRoute
+  '/carreira': typeof CarreiraRoute
   '/central-comando': typeof CentralComandoRoute
   '/concurso': typeof ConcursoRoute
   '/concursos': typeof ConcursosRoute
@@ -408,6 +437,7 @@ export interface FileRoutesByTo {
   '/sistema': typeof SistemaRoute
   '/vagas': typeof VagasRoute
   '/viladocuidado': typeof ViladocuidadoRoute
+  '/acervo/$hub': typeof AcervoHubRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/mary-eliza-mahoney': typeof BlogMaryElizaMahoneyRoute
   '/ferramentas/$slug': typeof FerramentasSlugRoute
@@ -415,12 +445,14 @@ export interface FileRoutesByTo {
   '/kids/colorir': typeof KidsColorirRoute
   '/kids/jogos': typeof KidsJogosRoute
   '/modelos/$id': typeof ModelosIdRoute
+  '/recursos/$hub': typeof RecursosHubRoute
   '/secao/$slug': typeof SecaoSlugRoute
   '/bibliotecas': typeof BibliotecasIndexRoute
   '/blog': typeof BlogIndexRoute
   '/institucional': typeof InstitucionalIndexRoute
   '/kids': typeof KidsIndexRoute
   '/modelos': typeof ModelosIndexRoute
+  '/recursos': typeof RecursosIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/assinante/ferramentas/$slug': typeof AssinanteFerramentasSlugRoute
   '/bibliotecas/$slug/$object': typeof BibliotecasSlugObjectRoute
@@ -437,6 +469,7 @@ export interface FileRoutesById {
   '/assinante': typeof AssinanteRouteWithChildren
   '/bolsas': typeof BolsasRoute
   '/calculadoras-trabalhistas': typeof CalculadorasTrabalhistasRoute
+  '/carreira': typeof CarreiraRoute
   '/central-comando': typeof CentralComandoRoute
   '/concurso': typeof ConcursoRoute
   '/concursos': typeof ConcursosRoute
@@ -461,6 +494,7 @@ export interface FileRoutesById {
   '/sistema': typeof SistemaRoute
   '/vagas': typeof VagasRoute
   '/viladocuidado': typeof ViladocuidadoRoute
+  '/acervo/$hub': typeof AcervoHubRoute
   '/bibliotecas/$slug': typeof BibliotecasSlugRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/mary-eliza-mahoney': typeof BlogMaryElizaMahoneyRoute
@@ -470,12 +504,14 @@ export interface FileRoutesById {
   '/kids/colorir': typeof KidsColorirRoute
   '/kids/jogos': typeof KidsJogosRoute
   '/modelos/$id': typeof ModelosIdRoute
+  '/recursos/$hub': typeof RecursosHubRoute
   '/secao/$slug': typeof SecaoSlugRoute
   '/bibliotecas/': typeof BibliotecasIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/institucional/': typeof InstitucionalIndexRoute
   '/kids/': typeof KidsIndexRoute
   '/modelos/': typeof ModelosIndexRoute
+  '/recursos/': typeof RecursosIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/assinante/ferramentas/$slug': typeof AssinanteFerramentasSlugRoute
   '/bibliotecas/$slug/$object': typeof BibliotecasSlugObjectRoute
@@ -493,6 +529,7 @@ export interface FileRouteTypes {
     | '/assinante'
     | '/bolsas'
     | '/calculadoras-trabalhistas'
+    | '/carreira'
     | '/central-comando'
     | '/concurso'
     | '/concursos'
@@ -517,6 +554,7 @@ export interface FileRouteTypes {
     | '/sistema'
     | '/vagas'
     | '/viladocuidado'
+    | '/acervo/$hub'
     | '/bibliotecas/$slug'
     | '/blog/$slug'
     | '/blog/mary-eliza-mahoney'
@@ -526,12 +564,14 @@ export interface FileRouteTypes {
     | '/kids/colorir'
     | '/kids/jogos'
     | '/modelos/$id'
+    | '/recursos/$hub'
     | '/secao/$slug'
     | '/bibliotecas/'
     | '/blog/'
     | '/institucional/'
     | '/kids/'
     | '/modelos/'
+    | '/recursos/'
     | '/api/auth/$'
     | '/assinante/ferramentas/$slug'
     | '/bibliotecas/$slug/$object'
@@ -547,6 +587,7 @@ export interface FileRouteTypes {
     | '/assinante'
     | '/bolsas'
     | '/calculadoras-trabalhistas'
+    | '/carreira'
     | '/central-comando'
     | '/concurso'
     | '/concursos'
@@ -568,6 +609,7 @@ export interface FileRouteTypes {
     | '/sistema'
     | '/vagas'
     | '/viladocuidado'
+    | '/acervo/$hub'
     | '/blog/$slug'
     | '/blog/mary-eliza-mahoney'
     | '/ferramentas/$slug'
@@ -575,12 +617,14 @@ export interface FileRouteTypes {
     | '/kids/colorir'
     | '/kids/jogos'
     | '/modelos/$id'
+    | '/recursos/$hub'
     | '/secao/$slug'
     | '/bibliotecas'
     | '/blog'
     | '/institucional'
     | '/kids'
     | '/modelos'
+    | '/recursos'
     | '/api/auth/$'
     | '/assinante/ferramentas/$slug'
     | '/bibliotecas/$slug/$object'
@@ -596,6 +640,7 @@ export interface FileRouteTypes {
     | '/assinante'
     | '/bolsas'
     | '/calculadoras-trabalhistas'
+    | '/carreira'
     | '/central-comando'
     | '/concurso'
     | '/concursos'
@@ -620,6 +665,7 @@ export interface FileRouteTypes {
     | '/sistema'
     | '/vagas'
     | '/viladocuidado'
+    | '/acervo/$hub'
     | '/bibliotecas/$slug'
     | '/blog/$slug'
     | '/blog/mary-eliza-mahoney'
@@ -629,12 +675,14 @@ export interface FileRouteTypes {
     | '/kids/colorir'
     | '/kids/jogos'
     | '/modelos/$id'
+    | '/recursos/$hub'
     | '/secao/$slug'
     | '/bibliotecas/'
     | '/blog/'
     | '/institucional/'
     | '/kids/'
     | '/modelos/'
+    | '/recursos/'
     | '/api/auth/$'
     | '/assinante/ferramentas/$slug'
     | '/bibliotecas/$slug/$object'
@@ -651,6 +699,7 @@ export interface RootRouteChildren {
   AssinanteRoute: typeof AssinanteRouteWithChildren
   BolsasRoute: typeof BolsasRoute
   CalculadorasTrabalhistasRoute: typeof CalculadorasTrabalhistasRoute
+  CarreiraRoute: typeof CarreiraRoute
   CentralComandoRoute: typeof CentralComandoRoute
   ConcursoRoute: typeof ConcursoRoute
   ConcursosRoute: typeof ConcursosRoute
@@ -675,13 +724,16 @@ export interface RootRouteChildren {
   SistemaRoute: typeof SistemaRoute
   VagasRoute: typeof VagasRoute
   ViladocuidadoRoute: typeof ViladocuidadoRoute
+  AcervoHubRoute: typeof AcervoHubRoute
   BibliotecasSlugRoute: typeof BibliotecasSlugRouteWithChildren
   BlogSlugRoute: typeof BlogSlugRoute
   BlogMaryElizaMahoneyRoute: typeof BlogMaryElizaMahoneyRoute
   FerramentasSlugRoute: typeof FerramentasSlugRoute
+  RecursosHubRoute: typeof RecursosHubRoute
   SecaoSlugRoute: typeof SecaoSlugRoute
   BibliotecasIndexRoute: typeof BibliotecasIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  RecursosIndexRoute: typeof RecursosIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -734,6 +786,13 @@ declare module '@tanstack/react-router' {
       path: '/calculadoras-trabalhistas'
       fullPath: '/calculadoras-trabalhistas'
       preLoaderRoute: typeof CalculadorasTrabalhistasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carreira': {
+      id: '/carreira'
+      path: '/carreira'
+      fullPath: '/carreira'
+      preLoaderRoute: typeof CarreiraRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/central-comando': {
@@ -904,6 +963,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ViladocuidadoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/acervo/$hub': {
+      id: '/acervo/$hub'
+      path: '/acervo/$hub'
+      fullPath: '/acervo/$hub'
+      preLoaderRoute: typeof AcervoHubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/bibliotecas/': {
       id: '/bibliotecas/'
       path: '/bibliotecas'
@@ -1001,6 +1067,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/modelos/$id'
       preLoaderRoute: typeof ModelosIdRouteImport
       parentRoute: typeof ModelosRoute
+    }
+    '/recursos/': {
+      id: '/recursos/'
+      path: '/recursos'
+      fullPath: '/recursos/'
+      preLoaderRoute: typeof RecursosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recursos/$hub': {
+      id: '/recursos/$hub'
+      path: '/recursos/$hub'
+      fullPath: '/recursos/$hub'
+      preLoaderRoute: typeof RecursosHubRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/secao/$slug': {
       id: '/secao/$slug'
@@ -1144,6 +1224,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssinanteRoute: AssinanteRouteWithChildren,
   BolsasRoute: BolsasRoute,
   CalculadorasTrabalhistasRoute: CalculadorasTrabalhistasRoute,
+  CarreiraRoute: CarreiraRoute,
   CentralComandoRoute: CentralComandoRoute,
   ConcursoRoute: ConcursoRoute,
   ConcursosRoute: ConcursosRoute,
@@ -1168,13 +1249,16 @@ const rootRouteChildren: RootRouteChildren = {
   SistemaRoute: SistemaRoute,
   VagasRoute: VagasRoute,
   ViladocuidadoRoute: ViladocuidadoRoute,
+  AcervoHubRoute: AcervoHubRoute,
   BibliotecasSlugRoute: BibliotecasSlugRouteWithChildren,
   BlogSlugRoute: BlogSlugRoute,
   BlogMaryElizaMahoneyRoute: BlogMaryElizaMahoneyRoute,
   FerramentasSlugRoute: FerramentasSlugRoute,
+  RecursosHubRoute: RecursosHubRoute,
   SecaoSlugRoute: SecaoSlugRoute,
   BibliotecasIndexRoute: BibliotecasIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
+  RecursosIndexRoute: RecursosIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

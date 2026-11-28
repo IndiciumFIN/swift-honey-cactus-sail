@@ -1,0 +1,372 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "NCOS_CE_NONACCOUNTING",
+  "provenance": {
+    "rights": {
+      "path": "registers/governance/ncos-rights-triage-20261114.v1.json",
+      "sha256": "0619a66e58f9791f054fd54afec225ab225c72c357fd4851e48845f611e3f0aa"
+    },
+    "recovery": {
+      "path": "registers/governance/ncos-drive-atomization-recovery-20261114.v1.json",
+      "sha256": "c6b0681b9e33776d1503b1bc30eeb0accdcc74a9a13ae15ba45eae34182bbef7"
+    },
+    "projections": {
+      "path": "registers/governance/ncos-master-provision-delta-20261114.v1.json",
+      "sha256": "e6000d86add51372779377bfb51e471a79954b0dfdb6b06e33e5281dcd9d0737"
+    },
+    "graph": {
+      "path": "registers/governance/ncos-regulatory-provision-lineage-20261114.v1.json",
+      "sha256": "b2d41ee5e8523788e0f13d9c1f0b88dce93ca8fa59d114b1c4df0580f4ca8899"
+    }
+  },
+  "counts": {
+    "originalPdfSources": 17,
+    "rightsRecords": 17,
+    "licenseEvidenceRecords": 6,
+    "rightsReviewsComplete": 0,
+    "masterProvisionProjectionsMissing": 16,
+    "projectionCandidateRecords": 16,
+    "failures": 0,
+    "holds": 33
+  },
+  "failures": [],
+  "holds": [
+    {
+      "code": "SOURCE_RIGHTS_AUDIT_UNFINISHED",
+      "record": "DBHA2020_ArqBrasCardiol_116-3_516-658.pdf",
+      "detail": "Rights case has no evidence for release"
+    },
+    {
+      "code": "SOURCE_RIGHTS_AUDIT_UNFINISHED",
+      "record": "dou_2024-01-23_s1_p74.pdf",
+      "detail": "Rights case has no evidence for release"
+    },
+    {
+      "code": "SOURCE_RIGHTS_AUDIT_UNFINISHED",
+      "record": "Guideline_for_Isolation_Precautions.pdf",
+      "detail": "Rights case has no evidence for release"
+    },
+    {
+      "code": "SOURCE_RIGHTS_AUDIT_UNFINISHED",
+      "record": "Guidelines_for_the_Prevention_of_Intravascular_Catheter_Related_Infections.pdf",
+      "detail": "Rights case has no evidence for release"
+    },
+    {
+      "code": "SOURCE_RIGHTS_AUDIT_UNFINISHED",
+      "record": "Instrucao_Normativa_do_Calendario_Nacional_de_Vacinacao_2026.pdf",
+      "detail": "Rights case has no evidence for release"
+    },
+    {
+      "code": "NONCOMMERCIAL_LICENSE_SITE_REVIEW",
+      "record": "Manual_de_Normas_e_Procedimentos_para_Vacinacao_2a_ed_rev.pdf",
+      "detail": "Verify commercial/noncommercial site use before reuse"
+    },
+    {
+      "code": "NEWS2_ATTRIBUTION_AND_CHART_INTEGRITY",
+      "record": "NEWS2_RCP2017_Chart1_scoring_system.pdf",
+      "detail": "Ensure attribution, colour and no changes when permitted"
+    },
+    {
+      "code": "NEWS2_ATTRIBUTION_AND_CHART_INTEGRITY",
+      "record": "NEWS2_RCP2017_Chart2_thresholds_triggers.pdf",
+      "detail": "Ensure attribution, colour and no changes when permitted"
+    },
+    {
+      "code": "NEWS2_ATTRIBUTION_AND_CHART_INTEGRITY",
+      "record": "NEWS2_RCP2017_Final_report.pdf",
+      "detail": "Ensure attribution, colour and no changes when permitted"
+    },
+    {
+      "code": "SOURCE_RIGHTS_AUDIT_UNFINISHED",
+      "record": "oficial_cofen_2_Resolucao-Cofen-no-736-2024-Dispoe.pdf",
+      "detail": "Rights case has no evidence for release"
+    },
+    {
+      "code": "SOURCE_RIGHTS_AUDIT_UNFINISHED",
+      "record": "Portaria_GM_MS_2_095_2013_com_anexos_Protocolo_de_Prevencao_de_Ulcera_por_Pressa.pdf",
+      "detail": "Rights case has no evidence for release"
+    },
+    {
+      "code": "SOURCE_RIGHTS_AUDIT_UNFINISHED",
+      "record": "Protocolo_de_Identificacao_do_Paciente_PNSP.pdf",
+      "detail": "Rights case has no evidence for release"
+    },
+    {
+      "code": "SOURCE_RIGHTS_AUDIT_UNFINISHED",
+      "record": "Protocolo_para_a_Pratica_de_Higiene_das_Maos_em_Servicos_de_Saude_PNSP.pdf",
+      "detail": "Rights case has no evidence for release"
+    },
+    {
+      "code": "SOURCE_RIGHTS_AUDIT_UNFINISHED",
+      "record": "Protocolo_para_Cirurgia_Segura_PNSP.pdf",
+      "detail": "Rights case has no evidence for release"
+    },
+    {
+      "code": "NONCOMMERCIAL_LICENSE_SITE_REVIEW",
+      "record": "Protocolos_da_Atencao_Basica_Saude_das_Mulheres.pdf",
+      "detail": "Verify commercial/noncommercial site use before reuse"
+    },
+    {
+      "code": "SOURCE_RIGHTS_AUDIT_UNFINISHED",
+      "record": "Resolucao_Cofen_no_736_2024_Processo_de_Enfermagem.pdf",
+      "detail": "Rights case has no evidence for release"
+    },
+    {
+      "code": "REPRODUCTION_RIGHTS_RESTRICTED",
+      "record": "Sepsis3_Singer2016_JAMA_VoR_via_AmsterdamUMC.pdf",
+      "detail": "No verbatim distribution or publishing until permission"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-001",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-002",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-003",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-004",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-005",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-006",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-007",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-008",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-009",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-010",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-011",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-012",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-013",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-014",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-015",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    },
+    {
+      "code": "PROVISION_LEGAL_STATUS_PENDING",
+      "record": "REG-BR-FED-LEI-2604-1955-ART-016",
+      "detail": "RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION"
+    }
+  ],
+  "edges": [
+    {
+      "from": "DBHA2020_ArqBrasCardiol_116-3_516-658.pdf",
+      "to": "b62921e259f1c41e384fff56f3bcb0b8ed4686fad670607a2e2f09ead153ee0d",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "dou_2024-01-23_s1_p74.pdf",
+      "to": "f302110a6564257b782c6286908b5bdcb1897436c3c15998f138cabd8d8fd3a4",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "Guideline_for_Isolation_Precautions.pdf",
+      "to": "b613754256f54883345213c85c379bb7178c1f4d26d774915deaa91aa59c0508",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "Guidelines_for_the_Prevention_of_Intravascular_Catheter_Related_Infections.pdf",
+      "to": "3d151c1d1c81f593ae2acd3e149029a01ee2a42b09e18eeff246e1a0dba36561",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "Instrucao_Normativa_do_Calendario_Nacional_de_Vacinacao_2026.pdf",
+      "to": "ff0a85fa4d81680b6b3c0c0ccb237c1475b2876214971228b7567e45d5d3d8c9",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "Manual_de_Normas_e_Procedimentos_para_Vacinacao_2a_ed_rev.pdf",
+      "to": "f1b7d1a86193982b99ad4d7a68d54d359b77f3ad3ee8eea931ff6a266bef21a6",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "NEWS2_RCP2017_Chart1_scoring_system.pdf",
+      "to": "62425a54bd29d5c64c175991fb532b776afb0f8fba4445328c94e9af67ddc53d",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "NEWS2_RCP2017_Chart2_thresholds_triggers.pdf",
+      "to": "069ab296933c5e8e3b65731df1f92bb11bc0482f8ed58ec0ddce06651922c523",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "NEWS2_RCP2017_Final_report.pdf",
+      "to": "c5dad854ccf0d210142d71434317b3407b8601416c9613b9c528f7cbec24de18",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "oficial_cofen_2_Resolucao-Cofen-no-736-2024-Dispoe.pdf",
+      "to": "8a8a9ecb5987a308f8e51fa2a291ea19c9284c9712300744f144c7ba48c3329e",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "Portaria_GM_MS_2_095_2013_com_anexos_Protocolo_de_Prevencao_de_Ulcera_por_Pressa.pdf",
+      "to": "8d0ff473b1fcbf5190a20b73d27bc97970a916503c73b0d323a7fbd00f47a4b2",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "Protocolo_de_Identificacao_do_Paciente_PNSP.pdf",
+      "to": "305e64d923d193f3f2fa4b24cc93b787975e4ae19e161ad00ec31b70a844c8d2",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "Protocolo_para_a_Pratica_de_Higiene_das_Maos_em_Servicos_de_Saude_PNSP.pdf",
+      "to": "0fef60b19a1732814a2bdd3ca5754c2fe33e0ec781ff0b2e6f8e5e3f223496ca",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "Protocolo_para_Cirurgia_Segura_PNSP.pdf",
+      "to": "fc882cd862a4ddef7ef4efad5a777c9cb6be5de5e44720b20c2478f422d10934",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "Protocolos_da_Atencao_Basica_Saude_das_Mulheres.pdf",
+      "to": "5d83345b49ee9fac862423e9534afe7c04f44c200f5f752738b782012c5a7680",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "Resolucao_Cofen_no_736_2024_Processo_de_Enfermagem.pdf",
+      "to": "3fb4e597f053aefeb1aadf9b50c1ace53c32ca687454c28184814741677d7a49",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "Sepsis3_Singer2016_JAMA_VoR_via_AmsterdamUMC.pdf",
+      "to": "597217c81b2e30e520ab1d209f183630ac4c6d939336e6119a33b29a38bdd833",
+      "relation": "INDEPENDENTLY_HASHED_SOURCE_BYTES_ONLY"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-001",
+      "to": "FRAG-PLANALTO-LEI2604-ART-001-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-002",
+      "to": "FRAG-PLANALTO-LEI2604-ART-002-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-003",
+      "to": "FRAG-PLANALTO-LEI2604-ART-003-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-004",
+      "to": "FRAG-PLANALTO-LEI2604-ART-004-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-005",
+      "to": "FRAG-PLANALTO-LEI2604-ART-005-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-006",
+      "to": "FRAG-PLANALTO-LEI2604-ART-006-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-007",
+      "to": "FRAG-PLANALTO-LEI2604-ART-007-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-008",
+      "to": "FRAG-PLANALTO-LEI2604-ART-008-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-009",
+      "to": "FRAG-PLANALTO-LEI2604-ART-009-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-010",
+      "to": "FRAG-PLANALTO-LEI2604-ART-010-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-011",
+      "to": "FRAG-PLANALTO-LEI2604-ART-011-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-012",
+      "to": "FRAG-PLANALTO-LEI2604-ART-012-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-013",
+      "to": "FRAG-PLANALTO-LEI2604-ART-013-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-014",
+      "to": "FRAG-PLANALTO-LEI2604-ART-014-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-015",
+      "to": "FRAG-PLANALTO-LEI2604-ART-015-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    },
+    {
+      "from": "REG-BR-FED-LEI-2604-1955-ART-016",
+      "to": "FRAG-PLANALTO-LEI2604-ART-016-RECOVERED",
+      "relation": "EXISTING_SOURCE_FRAGMENT_REFERENCE"
+    }
+  ],
+  "releaseGate": "HOLD_HUMAN_SOURCE_RIGHTS_AND_MASTER_PROJECTIONS",
+  "releaseEligible": false,
+  "normativeSemanticPromotion": false,
+  "dbWrites": 0,
+  "note": "A successfully checked inventory does not qualify source rights or clinical/legal authority"
+}

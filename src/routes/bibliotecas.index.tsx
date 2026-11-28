@@ -35,11 +35,11 @@ export const Route = createFileRoute("/bibliotecas/")({
   },
   head: ({ match }) => ({
     meta: [
-      { title: "Bibliotecas visuais · Calculadoras de Enfermagem" },
+      { title: "Hub de bibliotecas · Calculadoras de Enfermagem" },
       {
         name: "description",
         content:
-          "Acervo visual de enfermagem organizado por biblioteca: anatomia, seringas e agulhas, feridas e curativos, luvas e EPI, nutricao, processo de enfermagem, antissepsia, dispositivos medicos e educacao.",
+          "Categorias do acervo visual. Cada categoria abre uma biblioteca. Cada sistema ou órgão abre a própria página.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/bibliotecas/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Bibliotecas visuais",
+          name: "Hub de bibliotecas",
           inLanguage: "pt-BR",
           isPartOf: { "@type": "WebSite", name: "Calculadoras de Enfermagem", url: "https://calculadorasdeenfermagem.com.br" },
         }),

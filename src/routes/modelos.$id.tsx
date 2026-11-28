@@ -75,7 +75,10 @@ function Modelo() {
         related={
           <RelatedContent
             title="Outras peças"
-            items={templates.filter((item) => item.id !== data.template.id).slice(0, 6).map((item) => ({
+            items={templates
+              .filter((item) => item.id !== data.template.id && item.category === data.template.category)
+              .slice(0, 4)
+              .map((item) => ({
               to: "/modelos/$id" as const,
               params: { id: item.id },
               title: item.name,

@@ -14,9 +14,9 @@ export function InstitutionalTemplate() {
       related={
         <RelatedContent
           items={[
-            { to: "/secao/$slug", params: { slug: "missao-visao-valores" }, title: "Missão", text: "A página institucional publicada." },
-            { to: "/modelos/$id", params: { id: "formulario" }, title: "Formulário", text: "Documento preenchível do mesmo pacote." },
-            { to: "/modelos/$id", params: { id: "laudo" }, title: "Laudo", text: "Folha de resultado da escala." },
+            { to: "/secao/$slug", params: { slug: "missao-visao-valores" }, title: "Missão", text: "Página institucional publicada." },
+            { to: "/secao/$slug", params: { slug: "politicas" }, title: "Políticas", text: "Mesmo tipo de página." },
+            { to: "/secao/$slug", params: { slug: "termos" }, title: "Termos", text: "Mesmo tipo de página." },
           ]}
         />
       }

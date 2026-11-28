@@ -1,0 +1,36 @@
+{
+  "id": "evidencia-aldrete-20261128",
+  "lido_em": "2026-11-27",
+  "nao_usou": ["CFM", "CRM"],
+  "achados": [
+    {
+      "fonte": "PubMed",
+      "o_que_ha": "PMID 7772368, DOI 10.1016/0952-8180(94)00001-k, J Clin Anesth. 1995;7(1):89-91. PubMed não traz resumo. O texto integral está na Elsevier, sem cópia livre.",
+      "corte": "Sem resumo. Não há frase de corte para ler."
+    },
+    {
+      "fonte": "Coren-SP Parecer 017/2021",
+      "url": "https://portal.coren-sp.gov.br/wp-content/uploads/2021/09/Parecer_017_2021_Escala-de-Aldrete-e-Kroulik.pdf",
+      "o_que_ha": "A equipe de enfermagem capacitada pode preencher. A decisão de alta a partir da escala não é ato da enfermagem neste parecer. Os cinco itens são atividade, respiração, circulação, consciência e saturação, de 0 a 2.",
+      "corte": "Diz que a soma pode chegar a 10. Não li tabela com mínimo de 8 ou de 9."
+    },
+    {
+      "fonte": "SciELO Rev Bras Enferm. 2018",
+      "url": "https://www.scielo.br/pdf/reben/v71n6/pt_0034-7167-reben-71-06-3013.pdf",
+      "o_que_ha": "Descreve os cinco parâmetros e a revisão de 1995. Não foi usada como corte de alta.",
+      "nota": "Outro artigo no SciELO, da Revista Brasileira de Anestesiologia sobre o checklist Sampe, afirma alta com pelo menos 9. É artigo, não norma, e não virou faixa desta página."
+    },
+    {
+      "fonte": "Cofen",
+      "o_que_ha": "Não achei resolução do Cofen que fixe os itens ou o corte. A Resolução 803/2026 trata de reabilitação, não de SRPA."
+    },
+    {
+      "fonte": "Ministério da Saúde",
+      "o_que_ha": "Não achei guia do MS com a tabela da Aldrete."
+    },
+    {
+      "fonte": "Anvisa",
+      "o_que_ha": "A página de SRPA trata de higiene das mãos, não da escala."
+    }
+  ]
+}

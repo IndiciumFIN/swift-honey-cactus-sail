@@ -2,7 +2,7 @@ import { createFileRoute, notFound, retainSearchParams } from "@tanstack/react-r
 import { Shell } from "@/components/site/shell";
 import { LibraryObject } from "@/components/templates/library-canonical";
 import { languageLinks } from "@/lib/seo";
-import { assetById, getLibrary, titleOf } from "@/lib/bibliotecas";
+import { assetById, anatomySystem, getLibrary, titleOf } from "@/lib/bibliotecas";
 import { parseLocale } from "@/lib/translate";
 import type { Locale } from "@/lib/chrome";
 
@@ -19,14 +19,17 @@ export const Route = createFileRoute("/bibliotecas/$slug/$object")({
   loader: ({ params }) => {
     const lib = getLibrary(params.slug);
     if (!lib || lib.slug === "acervo-a-classificar") throw notFound();
-    const isCurated = lib.slug === "anatomia" && params.object === "coracao-humano";
-    const asset = isCurated ? undefined : assetById(lib.category, params.object);
-    if (!asset && !isCurated) throw notFound();
+    const isHeart = lib.slug === "anatomia" && params.object === "coracao-humano";
+    const system = lib.slug === "anatomia" ? anatomySystem(params.object) : undefined;
+    const asset = isHeart || system ? undefined : assetById(lib.category, params.object);
+    if (!asset && !isHeart && !system) throw notFound();
     const caption = asset ? titleOf(asset) : "";
     return {
       slug: lib.slug,
-      title: isCurated ? "Coração Humano" : caption,
-      lead: `Prancha visual do acervo ${lib.short}. Materiais ilustrativos para estudo, sem descrição clinica homologada.`,
+      title: isHeart ? "Coração humano" : system ? system.title : caption,
+      lead: system
+        ? `${system.title} na biblioteca de anatomia. Ilustração de estudo, sem descrição clínica homologada.`
+        : `Prancha visual do acervo ${lib.short}. Materiais ilustrativos para estudo, sem descrição clinica homologada.`,
     };
   },
   head: ({ loaderData, match }) => ({

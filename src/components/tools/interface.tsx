@@ -19,8 +19,8 @@ export function ScoreCard({ result }: { result: ToolSuccess }) {
       {result.outputs ? (
         result.outputs.map((output) => (
           <p key={output.id} className="score-line">
-            <b className="score-num">{formatNumber(output.value, output.digits)}</b>
-            <span>{output.label} · {output.unit}</span>
+            {output.text ? <b>{output.text}</b> : <b className="score-num">{formatNumber(output.value, output.digits)}</b>}
+            <span>{output.text ? output.label : `${output.label} · ${output.unit}`}</span>
           </p>
         ))
       ) : (

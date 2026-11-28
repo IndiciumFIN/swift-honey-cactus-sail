@@ -298,10 +298,12 @@
         "UTC-053/UTC-056: recuperar dimensões intrínsecas da imagem OG e perfil completo de direitos/hash",
         "UTC-072: E2E de browser",
         "UTC-080/081/082: verificador de ABNT/citação/pinpoint",
-        "UTC-097: decisão sobre aplicabilidade do aviso de emergência"
+        "UTC-097: decisão sobre aplicabilidade do aviso de emergência",
+        "O artigo de 1995, PMID 7772368, não tem resumo nem texto livre. A troca da cor pela saturação não foi conferida na página do periódico."
       ],
       "source_ids": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995",
+        "SRC-COREN-SP-017-2021"
       ],
       "authority_binding_refs": [
         "AB-ALDRETE-ATIVIDADE",
@@ -347,7 +349,7 @@
         "min": 0,
         "max": 10
       },
-      "referenciasOriginais": 1,
+      "referenciasOriginais": 4,
       "authority": "src/lib/tools/catalog.ts#aldrete"
     },
     {
@@ -2490,6 +2492,286 @@
       },
       "referenciasOriginais": 3,
       "authority": "src/lib/tools/catalog.ts#elpo"
+    },
+    {
+      "id": "CE-TOOL-balancohidrico",
+      "slug": "balancohidrico",
+      "tool_kind": "CALCULADORA",
+      "status": "CANDIDATE",
+      "publicacao": "candidata",
+      "holds": [
+        "Sem vetor numérico da página. Sem faixa."
+      ],
+      "source_ids": [],
+      "authority_binding_refs": [],
+      "field_definition_refs": [],
+      "formula_ref": "FORMULA-BALANCOHIDRICO",
+      "rule_refs": [],
+      "interpretation_ref": "INTERP-BALANCOHIDRICO",
+      "result_ref": "RESULT-BALANCOHIDRICO",
+      "component_refs": [],
+      "privacy_profile": "PRIVACY-TOOL-PROFILE",
+      "safety_profile": "SAFETY-BALANCOHIDRICO",
+      "release_gate": "HOLD_HUMAN",
+      "test_vector_refs": [],
+      "seo_profile_ref": "SEO-PROFILE-SITE",
+      "i18n_profile_ref": "I18N-PROFILE-SITE",
+      "analytics_profile_ref": "ANALYTICS-PROFILE-SITE",
+      "about_tool": null,
+      "visibility": null,
+      "evidence_refs": [],
+      "patient_safety": {
+        "certs": [],
+        "goals": []
+      },
+      "faixa": null,
+      "referenciasOriginais": 1,
+      "authority": "src/lib/tools/catalog.ts#balancohidrico"
+    },
+    {
+      "id": "CE-TOOL-dimensionamento-cofen",
+      "slug": "dimensionamento-cofen",
+      "tool_kind": "CALCULADORA",
+      "status": "CANDIDATE",
+      "publicacao": "candidata",
+      "holds": [
+        "Mesma conta da unidade de internação. Sem tabela própria de centro cirúrgico, CAPS ou hemodiálise."
+      ],
+      "source_ids": [],
+      "authority_binding_refs": [],
+      "field_definition_refs": [],
+      "formula_ref": "FORMULA-DIMENSIONAMENTO-COFEN",
+      "rule_refs": [],
+      "interpretation_ref": "INTERP-DIMENSIONAMENTO-COFEN",
+      "result_ref": "RESULT-DIMENSIONAMENTO-COFEN",
+      "component_refs": [],
+      "privacy_profile": "PRIVACY-TOOL-PROFILE",
+      "safety_profile": "SAFETY-DIMENSIONAMENTO-COFEN",
+      "release_gate": "HOLD_HUMAN",
+      "test_vector_refs": [],
+      "seo_profile_ref": "SEO-PROFILE-SITE",
+      "i18n_profile_ref": "I18N-PROFILE-SITE",
+      "analytics_profile_ref": "ANALYTICS-PROFILE-SITE",
+      "about_tool": null,
+      "visibility": null,
+      "evidence_refs": [],
+      "patient_safety": {
+        "certs": [],
+        "goals": []
+      },
+      "faixa": null,
+      "referenciasOriginais": 1,
+      "authority": "src/lib/tools/catalog.ts#dimensionamento-cofen"
+    },
+    {
+      "id": "CE-TOOL-medicamentos",
+      "slug": "medicamentos",
+      "tool_kind": "CALCULADORA",
+      "status": "CANDIDATE",
+      "publicacao": "candidata",
+      "holds": [
+        "A página medicamentos.html não está no corpus com caso numérico."
+      ],
+      "source_ids": [],
+      "authority_binding_refs": [],
+      "field_definition_refs": [],
+      "formula_ref": "FORMULA-MEDICAMENTOS",
+      "rule_refs": [],
+      "interpretation_ref": "INTERP-MEDICAMENTOS",
+      "result_ref": "RESULT-MEDICAMENTOS",
+      "component_refs": [],
+      "privacy_profile": "PRIVACY-TOOL-PROFILE",
+      "safety_profile": "SAFETY-MEDICAMENTOS",
+      "release_gate": "HOLD_HUMAN",
+      "test_vector_refs": [],
+      "seo_profile_ref": "SEO-PROFILE-SITE",
+      "i18n_profile_ref": "I18N-PROFILE-SITE",
+      "analytics_profile_ref": "ANALYTICS-PROFILE-SITE",
+      "about_tool": null,
+      "visibility": null,
+      "evidence_refs": [],
+      "patient_safety": {
+        "certs": [],
+        "goals": []
+      },
+      "faixa": null,
+      "referenciasOriginais": 1,
+      "authority": "src/lib/tools/catalog.ts#medicamentos"
+    },
+    {
+      "id": "CE-TOOL-pressao-arterial-media",
+      "slug": "pressao-arterial-media",
+      "tool_kind": "CALCULADORA",
+      "status": "CANDIDATE",
+      "publicacao": "candidata",
+      "holds": [
+        "Sem página homologada no corpus."
+      ],
+      "source_ids": [],
+      "authority_binding_refs": [],
+      "field_definition_refs": [],
+      "formula_ref": "FORMULA-PRESSAO-ARTERIAL-MEDIA",
+      "rule_refs": [],
+      "interpretation_ref": "INTERP-PRESSAO-ARTERIAL-MEDIA",
+      "result_ref": "RESULT-PRESSAO-ARTERIAL-MEDIA",
+      "component_refs": [],
+      "privacy_profile": "PRIVACY-TOOL-PROFILE",
+      "safety_profile": "SAFETY-PRESSAO-ARTERIAL-MEDIA",
+      "release_gate": "HOLD_HUMAN",
+      "test_vector_refs": [],
+      "seo_profile_ref": "SEO-PROFILE-SITE",
+      "i18n_profile_ref": "I18N-PROFILE-SITE",
+      "analytics_profile_ref": "ANALYTICS-PROFILE-SITE",
+      "about_tool": null,
+      "visibility": null,
+      "evidence_refs": [],
+      "patient_safety": {
+        "certs": [],
+        "goals": []
+      },
+      "faixa": null,
+      "referenciasOriginais": 1,
+      "authority": "src/lib/tools/catalog.ts#pressao-arterial-media"
+    },
+    {
+      "id": "CE-TOOL-superficie-corporal",
+      "slug": "superficie-corporal",
+      "tool_kind": "CALCULADORA",
+      "status": "CANDIDATE",
+      "publicacao": "candidata",
+      "holds": [
+        "Sem página homologada no corpus. A fórmula escolhida é Mosteller, não Du Bois."
+      ],
+      "source_ids": [],
+      "authority_binding_refs": [],
+      "field_definition_refs": [],
+      "formula_ref": "FORMULA-SUPERFICIE-CORPORAL",
+      "rule_refs": [],
+      "interpretation_ref": "INTERP-SUPERFICIE-CORPORAL",
+      "result_ref": "RESULT-SUPERFICIE-CORPORAL",
+      "component_refs": [],
+      "privacy_profile": "PRIVACY-TOOL-PROFILE",
+      "safety_profile": "SAFETY-SUPERFICIE-CORPORAL",
+      "release_gate": "HOLD_HUMAN",
+      "test_vector_refs": [],
+      "seo_profile_ref": "SEO-PROFILE-SITE",
+      "i18n_profile_ref": "I18N-PROFILE-SITE",
+      "analytics_profile_ref": "ANALYTICS-PROFILE-SITE",
+      "about_tool": null,
+      "visibility": null,
+      "evidence_refs": [],
+      "patient_safety": {
+        "certs": [],
+        "goals": []
+      },
+      "faixa": null,
+      "referenciasOriginais": 1,
+      "authority": "src/lib/tools/catalog.ts#superficie-corporal"
+    },
+    {
+      "id": "CE-TOOL-parkland",
+      "slug": "parkland",
+      "tool_kind": "CALCULADORA",
+      "status": "CANDIDATE",
+      "publicacao": "candidata",
+      "holds": [
+        "Sem página parkland.html no corpus. Sem faixa."
+      ],
+      "source_ids": [],
+      "authority_binding_refs": [],
+      "field_definition_refs": [],
+      "formula_ref": "FORMULA-PARKLAND",
+      "rule_refs": [],
+      "interpretation_ref": "INTERP-PARKLAND",
+      "result_ref": "RESULT-PARKLAND",
+      "component_refs": [],
+      "privacy_profile": "PRIVACY-TOOL-PROFILE",
+      "safety_profile": "SAFETY-PARKLAND",
+      "release_gate": "HOLD_HUMAN",
+      "test_vector_refs": [],
+      "seo_profile_ref": "SEO-PROFILE-SITE",
+      "i18n_profile_ref": "I18N-PROFILE-SITE",
+      "analytics_profile_ref": "ANALYTICS-PROFILE-SITE",
+      "about_tool": null,
+      "visibility": null,
+      "evidence_refs": [],
+      "patient_safety": {
+        "certs": [],
+        "goals": []
+      },
+      "faixa": null,
+      "referenciasOriginais": 1,
+      "authority": "src/lib/tools/catalog.ts#parkland"
+    },
+    {
+      "id": "CE-TOOL-debito-cardiaco",
+      "slug": "debito-cardiaco",
+      "tool_kind": "CALCULADORA",
+      "status": "CANDIDATE",
+      "publicacao": "candidata",
+      "holds": [
+        "Sem página debito-cardiaco.html no corpus. Sem faixa."
+      ],
+      "source_ids": [],
+      "authority_binding_refs": [],
+      "field_definition_refs": [],
+      "formula_ref": "FORMULA-DEBITO-CARDIACO",
+      "rule_refs": [],
+      "interpretation_ref": "INTERP-DEBITO-CARDIACO",
+      "result_ref": "RESULT-DEBITO-CARDIACO",
+      "component_refs": [],
+      "privacy_profile": "PRIVACY-TOOL-PROFILE",
+      "safety_profile": "SAFETY-DEBITO-CARDIACO",
+      "release_gate": "HOLD_HUMAN",
+      "test_vector_refs": [],
+      "seo_profile_ref": "SEO-PROFILE-SITE",
+      "i18n_profile_ref": "I18N-PROFILE-SITE",
+      "analytics_profile_ref": "ANALYTICS-PROFILE-SITE",
+      "about_tool": null,
+      "visibility": null,
+      "evidence_refs": [],
+      "patient_safety": {
+        "certs": [],
+        "goals": []
+      },
+      "faixa": null,
+      "referenciasOriginais": 1,
+      "authority": "src/lib/tools/catalog.ts#debito-cardiaco"
+    },
+    {
+      "id": "CE-TOOL-calculadoravacina",
+      "slug": "calculadoravacina",
+      "tool_kind": "CALCULADORA",
+      "status": "CANDIDATE",
+      "publicacao": "candidata",
+      "holds": [
+        "Não reproduz o PDF da SBIm. Sem dose, via nem intervalo."
+      ],
+      "source_ids": [],
+      "authority_binding_refs": [],
+      "field_definition_refs": [],
+      "formula_ref": "FORMULA-CALCULADORAVACINA",
+      "rule_refs": [],
+      "interpretation_ref": "INTERP-CALCULADORAVACINA",
+      "result_ref": "RESULT-CALCULADORAVACINA",
+      "component_refs": [],
+      "privacy_profile": "PRIVACY-TOOL-PROFILE",
+      "safety_profile": "SAFETY-CALCULADORAVACINA",
+      "release_gate": "HOLD_HUMAN",
+      "test_vector_refs": [],
+      "seo_profile_ref": "SEO-PROFILE-SITE",
+      "i18n_profile_ref": "I18N-PROFILE-SITE",
+      "analytics_profile_ref": "ANALYTICS-PROFILE-SITE",
+      "about_tool": null,
+      "visibility": null,
+      "evidence_refs": [],
+      "patient_safety": {
+        "certs": [],
+        "goals": []
+      },
+      "faixa": null,
+      "referenciasOriginais": 2,
+      "authority": "src/lib/tools/catalog.ts#calculadoravacina"
     }
   ]
 }

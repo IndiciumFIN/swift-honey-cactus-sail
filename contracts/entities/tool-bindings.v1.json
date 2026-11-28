@@ -14,12 +14,12 @@
       "status": "EVIDENCE_BOUND",
       "updated_at": "2026-10-22",
       "provenance_refs": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "field_path": "tool.aldrete.criteria.atividade",
       "requirement_id": "UTC-018",
       "source_ids": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "authority_class": "CLINICAL",
       "validity": {
@@ -36,12 +36,12 @@
       "status": "EVIDENCE_BOUND",
       "updated_at": "2026-10-22",
       "provenance_refs": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "field_path": "tool.aldrete.criteria.respiracao",
       "requirement_id": "UTC-018",
       "source_ids": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "authority_class": "CLINICAL",
       "validity": {
@@ -58,12 +58,12 @@
       "status": "EVIDENCE_BOUND",
       "updated_at": "2026-10-22",
       "provenance_refs": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "field_path": "tool.aldrete.criteria.circulacao",
       "requirement_id": "UTC-018",
       "source_ids": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "authority_class": "CLINICAL",
       "validity": {
@@ -80,12 +80,12 @@
       "status": "EVIDENCE_BOUND",
       "updated_at": "2026-10-22",
       "provenance_refs": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "field_path": "tool.aldrete.criteria.consciencia",
       "requirement_id": "UTC-018",
       "source_ids": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "authority_class": "CLINICAL",
       "validity": {
@@ -102,12 +102,12 @@
       "status": "EVIDENCE_BOUND",
       "updated_at": "2026-10-22",
       "provenance_refs": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "field_path": "tool.aldrete.criteria.saturacao",
       "requirement_id": "UTC-018",
       "source_ids": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "authority_class": "CLINICAL",
       "validity": {
@@ -124,12 +124,12 @@
       "status": "EVIDENCE_BOUND",
       "updated_at": "2026-10-22",
       "provenance_refs": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "field_path": "tool.aldrete.bands.ok",
       "requirement_id": "UTC-024",
       "source_ids": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "authority_class": "CLINICAL",
       "validity": {
@@ -146,12 +146,12 @@
       "status": "EVIDENCE_BOUND",
       "updated_at": "2026-10-22",
       "provenance_refs": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "field_path": "tool.aldrete.bands.warn",
       "requirement_id": "UTC-024",
       "source_ids": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "authority_class": "CLINICAL",
       "validity": {
@@ -168,12 +168,12 @@
       "status": "EVIDENCE_BOUND",
       "updated_at": "2026-10-22",
       "provenance_refs": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "field_path": "tool.aldrete.bands.danger",
       "requirement_id": "UTC-024",
       "source_ids": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "authority_class": "CLINICAL",
       "validity": {
@@ -6772,7 +6772,7 @@
       "status": "EVIDENCE_BOUND",
       "updated_at": "2026-10-22",
       "provenance_refs": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "field_path": "tool.aldrete.criteria.atividade",
       "semantic_concept_ref": "MD-ATIVIDADE",
@@ -6789,7 +6789,7 @@
       "status": "EVIDENCE_BOUND",
       "updated_at": "2026-10-22",
       "provenance_refs": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "field_path": "tool.aldrete.criteria.respiracao",
       "semantic_concept_ref": "MD-RESPIRACAO",
@@ -6806,7 +6806,7 @@
       "status": "EVIDENCE_BOUND",
       "updated_at": "2026-10-22",
       "provenance_refs": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "field_path": "tool.aldrete.criteria.circulacao",
       "semantic_concept_ref": "MD-CIRCULACAO",
@@ -6823,7 +6823,7 @@
       "status": "EVIDENCE_BOUND",
       "updated_at": "2026-10-22",
       "provenance_refs": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "field_path": "tool.aldrete.criteria.consciencia",
       "semantic_concept_ref": "MD-CONSCIENCIA",
@@ -6840,7 +6840,7 @@
       "status": "EVIDENCE_BOUND",
       "updated_at": "2026-10-22",
       "provenance_refs": [
-        "SRC-CFM-PARECER-28-2020"
+        "SRC-ALDRETE-MOD-1995"
       ],
       "field_path": "tool.aldrete.criteria.saturacao",
       "semantic_concept_ref": "MD-SATURACAO",

@@ -1,0 +1,806 @@
+{
+  "schema": "CE-GRADE-NAO-ADMITIDA",
+  "count": 114,
+  "admitted": 0,
+  "publication_allowed": false,
+  "programs": [
+    {
+      "program_id": "PG-EIN-UE-SP",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-UE-EAD",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-ICU-SP",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-ICU-EAD",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-PEDNEO-ICU",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-NEONATAL",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-PEDNEO",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-CARDIO",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-NEFRO",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-CC-CME",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-ROBOT",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-ESTOMA",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-APS",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-APS-RES",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-MENTAL-APS",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-DIAG",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-AUDIT",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-EIN-GESTAO",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SIRIO-UE",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SIRIO-CARDIO",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SIRIO-CC-CME",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SIRIO-ONCO",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SIRIO-CLIN-SURG",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SIRIO-CRITICAL",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SIRIO-CHILD",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SIRIO-MGMT",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SIRIO-WORKER",
+      "detail_status": "PARTIAL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-UE",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-CC",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-ICU",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-COLLECTIVE",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-MGMT",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-FORENSIC",
+      "detail_status": "OBJECTIVES_AND_PROGRAM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-ESTOMA",
+      "detail_status": "FULL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-TEACH",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-CARDIO",
+      "detail_status": "FULL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-NEFRO",
+      "detail_status": "FULL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-OPHTH",
+      "detail_status": "FULL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-ONCO",
+      "detail_status": "FULL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-OBST-CRIT",
+      "detail_status": "OBJECTIVES_AND_PROGRAM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-PED-CRIT",
+      "detail_status": "OBJECTIVES_AND_PROGRAM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-SANTA-GERONTO",
+      "detail_status": "FULL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-WORK",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-PERIOP",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-CARDIO",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-ICU",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-ONCO",
+      "detail_status": "FULL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-ESTOMA",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-GERONTO",
+      "detail_status": "FULL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-MGMT",
+      "detail_status": "PARTIAL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-QUALITY",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-ONCO-MULTI",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-PEDNEO",
+      "detail_status": "FULL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-PALL",
+      "detail_status": "PARTIAL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-INFUSION",
+      "detail_status": "FULL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-PEDIATRIA",
+      "detail_status": "FULL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCMG-WORK",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCMG-ICU-UE",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCMG-ICU-UE-HYBRID",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCMG-NEOPED",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCMG-ONCO-PAL",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-MOINHOS-ICU-UE",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-MOINHOS-CC",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-MOINHOS-MATERNAL",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-MOINHOS-ONCO",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-MOINHOS-RES-ONCO",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HAOC-ONCO",
+      "detail_status": "CATALOG_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HAOC-ICU",
+      "detail_status": "CURRENT_CONFIRMATION_PLUS_HISTORICAL_OBJECTIVES",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HAOC-UE",
+      "detail_status": "CATALOG_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HAOC-CLINSURG",
+      "detail_status": "CATALOG_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HAOC-PALL",
+      "detail_status": "CATALOG_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HAOC-GERONTO",
+      "detail_status": "CURRENT_CONFIRMATION_PLUS_HISTORICAL_OBJECTIVES",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HAOC-IRAS",
+      "detail_status": "CATALOG_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HAOC-TEACH",
+      "detail_status": "CATALOG_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HAOC-LEAD",
+      "detail_status": "FULL_CURRICULUM_HISTORICAL",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IDOR-ICU",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IDOR-ESTOMA",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IDOR-TCTH",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IDOR-ONCO-SP",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IDOR-ONCO-RJ",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IDOR-RESEARCH",
+      "detail_status": "PROGRAM_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-ADULT-CRIT",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-APS",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-CHILD",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-WOMAN-CHILD",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-ADULT-ELDER",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-MENTAL",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-RENAL",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-CARDIO",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-CLINSURG",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-IRAS",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-PALL-ONCO",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-ONCOHEM",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-REHAB-PSY",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-HCPA-OBST",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IFF-MILK",
+      "detail_status": "PROGRAM_INVENTORY_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IFF-IRAS",
+      "detail_status": "PROGRAM_INVENTORY_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IFF-NEO",
+      "detail_status": "PROGRAM_INVENTORY_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IFF-OBST",
+      "detail_status": "PROGRAM_INVENTORY_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IFF-PED",
+      "detail_status": "PROGRAM_INVENTORY_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-FIOBSB-AB",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-FIOBSB-VIG",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-FIOBSB-CAMPO",
+      "detail_status": "OBJECTIVES_SCENARIOS_AND_CURRENT_MODULES",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IPQ-PSYCH",
+      "detail_status": "OBJECTIVES_AND_ACTIVITIES_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-INCOR-NURSING",
+      "detail_status": "PROGRAM_FAMILY_CONFIRMATION_CURRENT",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IDPC-CARDIO-NURSING",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-IDPC-CARDIO-MULTI",
+      "detail_status": "OBJECTIVES_AND_SCENARIOS_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-ACC-ONCO-NAV",
+      "detail_status": "PARTIAL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-ACC-CARDIOONCO",
+      "detail_status": "OUT_OF_NURSING_SCOPE",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-ACC-HEMOTHERAPY",
+      "detail_status": "OUT_OF_NURSING_SCOPE",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-ACC-INF-ONCOHEM",
+      "detail_status": "OUT_OF_NURSING_SCOPE",
+      "has_source_item_atoms": false,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-ACC-COMPLEX-MGMT",
+      "detail_status": "OBJECTIVES_AND_COMPETENCIES_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-CC-RPA-CME-LON",
+      "detail_status": "PARTIAL_CURRICULUM_CURRENT",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    },
+    {
+      "program_id": "PG-PUCPR-GESTAO-PERIOP-CME",
+      "detail_status": "PARTIAL_CURRICULUM_HISTORICAL",
+      "has_source_item_atoms": true,
+      "curriculum_admitted": false,
+      "publication_allowed": false
+    }
+  ]
+}

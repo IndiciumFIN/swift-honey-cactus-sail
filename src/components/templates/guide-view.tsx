@@ -1,7 +1,6 @@
 import { ArticlePage } from "@/components/article/article-page";
 import { ReferenceList } from "@/components/article/pieces";
 import { Callout } from "@/components/site/callout";
-import { RelatedContent } from "@/components/site/related-content";
 import { lorem } from "@/lib/lorem";
 
 export function GuideView() {
@@ -13,11 +12,6 @@ export function GuideView() {
       title="Guia"
       lead={lorem("Página longa com hero, figura, cartões, fluxo e referências. O texto publicado fica na seção.")}
       toc={[{ id: "s0", label: "Abertura" }, { id: "s1", label: "1. Blocos" }, { id: "s2", label: "2. Grades" }, { id: "s3", label: "3. Fluxo" }, { id: "referencias", label: "Referências" }]}
-      related={
-        <RelatedContent
-          items={[{ to: "/secao/$slug", params: { slug: "conteudos" }, title: "Conteúdos", text: "A seção dos guias publicados." }]}
-        />
-      }
     >
       <section className="inst-sec" id="s0" aria-labelledby="s0-h">
         <h2 id="s0-h">Abertura</h2>

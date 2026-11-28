@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_date": "2026-11-15",
+  "reviewed_revision": "local-20261127",
+  "counts": {
+    "cofen_main": 65,
+    "cofen_subareas": 80,
+    "prior_programs": 114,
+    "additional_title_occurrences": 174,
+    "employer_ads_sample": 34,
+    "role_groups": 15,
+    "cofen_specialties_with_ads": 14,
+    "cofen_specialties_with_no_ads_in_sample": 51,
+    "microtopic_drafts_w7": 38,
+    "articles_w7": 7,
+    "questions_w7": 59
+  },
+  "source_catalog_rights_counts": {
+    "license_quarantined": 22,
+    "reference_only": 19,
+    "conditional_explicit_enable": 22,
+    "default_active": 21,
+    "rights_audit_required": 34
+  },
+  "rights_review_pending": 34,
+  "rates": {
+    "job_ads_specialties": {
+      "numerator": 14,
+      "denominator": 65
+    },
+    "topic_authorial_drafts_partial_scope": {
+      "numerator": 38,
+      "denominator": 1055,
+      "warning": "Work+Urgency only; NOT all COFEN specialties or clinical approvals"
+    }
+  },
+  "baseline_drifts_not_silent_promotions": {},
+  "work_order_status": {
+    "WO-CKO-CURR-20261115-01": "HOLD_SOURCE_VERSION",
+    "WO-CKO-CURR-20261115-02": "HOLD_RIGHTS",
+    "WO-CKO-CURR-20261115-03": "HOLD_SECURITY",
+    "WO-CKO-CURR-20261115-04": "IN_PROGRESS_CANDIDATE",
+    "WO-CKO-CURR-20261115-05": "IN_PROGRESS_CANDIDATE",
+    "WO-CKO-CURR-20261115-06": "HOLD_SEMANTICS",
+    "WO-CKO-CURR-20261115-07": "HOLD_EVIDENCE_AND_LICENSE",
+    "WO-CKO-CURR-20261115-08": "IN_PROGRESS_CANDIDATE",
+    "WO-CKO-CURR-20261115-09": "HOLD_CLINICAL_REVIEW",
+    "WO-CKO-CURR-20261115-10": "HOLD_PR70_CI",
+    "WO-CKO-CURR-20261115-11": "DESIGNED_NOT_ACTIVE_ON_DEFAULT"
+  },
+  "blockers": [
+    {
+      "id": "P0-RIGHTS",
+      "status": "HOLD_RIGHTS",
+      "detail": "No wholesale rights/license approval for 118 Drive vs 157 Supabase sources"
+    },
+    {
+      "id": "P0-SOURCE-HASH",
+      "status": "HOLD_SOURCE_VERSION",
+      "detail": "Different microtopic registry SHA snapshots require byte-level reconciliation"
+    },
+    {
+      "id": "P0-SECURITY",
+      "status": "HOLD_SECURITY",
+      "detail": "Confirm RLS, grants and exposure for seven cko_evidence tables (historical audit)"
+    },
+    {
+      "id": "P0-CLINICAL",
+      "status": "HOLD_CLINICAL",
+      "detail": "No automated human clinical or editorial approval"
+    },
+    {
+      "id": "P0-PR70",
+      "status": "HOLD_CI",
+      "detail": "PR #70 must pass repository protections and required Gate Agregador"
+    }
+  ],
+  "no_global_percent": true,
+  "no_clinical_or_legal_approval": true,
+  "no_database_change_or_publication": true,
+  "input_files_sha256": {
+    "academicComponents": "c5fbd4985de4bbc93ba1a31ee6117dc621f912596db261fd3bfa74d7c7dc69e6",
+    "cofen": "4857f1c6ec926f38f189ce2b07106784916e90ead8361ca7e7e519a99a30ccf3",
+    "contentIndex": "de81f43c322d37ea647828058a0bf2b82884cccba972b585642ca48d8d4b158c",
+    "manifest": "b3a8da63cb2cbe10243adcd1cf63b4906f1219edcf478954fa14fd9e1f1810bc",
+    "marketAds": "960d236629f3ac7714507a39970cae99b8ea44f87bf6ad69bf1bf0b6b4f2bccd",
+    "marketCrosswalk": "79709aaf21c83db93e55b08fb7487e04854e9014961d34b56f156f74ab907bfc",
+    "marketTaxonomy": "e02115a0866665dd3549d94ad864fe7f465be2b0d5ada579057297fe829428e1",
+    "programs": "66133058721d03b4c237c1f0ecb1fffeebf83343e7169cc15874f97391bd698f",
+    "rightsCoverage": "9e69b98755dac8c8bab7fb1a1112f96657d4ce7070498b5c148b2002fd03447d",
+    "ufcspaComponents": "2e636288d30d5f82e4580736c29dcc43b40acd214190f612d38b5b06dc91dd5e",
+    "workorders": "32ce384f923ed7222809efef4dbccc929826e6b237bc6f337553344f3680a9b3"
+  },
+  "crosswalk_unmodified_original": true
+}

@@ -19,6 +19,13 @@ export const Route = createFileRoute("/secao/$slug")({
     };
   },
   loader: async ({ params }) => {
+    if (params.slug === "biblioteca") throw redirect({ to: "/bibliotecas" });
+    if (params.slug === "emprego" || params.slug === "concurso") {
+      throw redirect({ to: "/carreira", hash: "oportunidades" });
+    }
+    if (params.slug === "coracao-humano") {
+      throw redirect({ to: "/bibliotecas/$slug/$object", params: { slug: "anatomia", object: "coracao-humano" } });
+    }
     if (params.slug === "sobre") {
       throw redirect({ to: "/secao/$slug", params: { slug: "missao-visao-valores" } });
     }

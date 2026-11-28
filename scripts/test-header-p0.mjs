@@ -10,7 +10,7 @@ const checks = {
   escape_accessibility_focus: /if \(a11yOpen\)[\s\S]{0,170}setA11yOpen\(false\);[\s\S]{0,100}a11yBtn\.current\?\.focus\(\)/.test(shell),
   escape_mobile_menu_focus: /if \(menu\)[\s\S]{0,170}setMenu\(false\);[\s\S]{0,100}menuBtn\.current\?\.focus\(\)/.test(shell),
   outside_click_cleanup: shell.includes('document.addEventListener("pointerdown", onOutside)') && shell.includes('document.removeEventListener("pointerdown", onOutside)'),
-  language_trigger_ref: /ref=\{langBtn\}\s+className="lang-trigger"/.test(shell),
+  language_trigger_ref: /ref=\{langBtn\}\s+className="lang-trigger(?: [^"]*)?"/.test(shell),
   language_focus_selection: shell.includes("langWrap.current?.querySelector<HTMLElement>") && shell.includes("button[aria-current='true']"),
   mobile_touch_target: css.includes(".header-utility a {\n  min-height: 44px;") && css.includes(".header-utility .focus-dot { width: 44px;"),
   rtl_language_menu: css.includes('[dir="rtl"] .header-utility .lang-menu'),

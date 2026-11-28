@@ -67,6 +67,7 @@ export function AreaFrame({
         </span>
         <nav className="area-links">
           {role === "admin" ? <Link to="/assinante">Ver como assinante</Link> : <Link to="/assinante" hash="comunidade">Comunidade</Link>}
+          {!authEnabled ? <Link to="/login">Trocar área</Link> : null}
           <Link to="/">Site público</Link>
         </nav>
         {authEnabled && !gateSession ? (

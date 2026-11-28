@@ -34,6 +34,34 @@ function Destino({
       </Link>
     );
   }
+  if (section === "biblioteca" && hash === "formularios") {
+    return (
+      <Link to="/recursos/$hub" params={{ hub: "formularios" }} className={className} aria-label={ariaLabel}>
+        {children}
+      </Link>
+    );
+  }
+  if (section === "biblioteca" && (hash === "blog")) {
+    return (
+      <Link to="/blog" className={className} aria-label={ariaLabel}>
+        {children}
+      </Link>
+    );
+  }
+  if (section === "emprego") {
+    return (
+      <Link to="/carreira" hash="oportunidades" className={className} aria-label={ariaLabel}>
+        {children}
+      </Link>
+    );
+  }
+  if (section === "biblioteca" && (hash === "acervo" || hash === "bibliotecas")) {
+    return (
+      <Link to="/bibliotecas" className={className} aria-label={ariaLabel}>
+        {children}
+      </Link>
+    );
+  }
   return (
     <Link
       to="/secao/$slug"
@@ -57,7 +85,10 @@ function TileLink({ item, section, title, text }: { item: { title: string; slug:
       ariaLabel={title}
     >
       <img src={icons[item.icon ?? "calc"]} alt="" width={56} height={56} />
-      <h3>{title}</h3>
+      <h3>
+        {title}
+        {item.slug ? <span className="live-pill">No ar</span> : null}
+      </h3>
       <p>{text}</p>
     </Destino>
   );
@@ -202,10 +233,10 @@ export function HomePage({ copyLocale }: { copyLocale?: string }) {
 
       <nav className="nav-grid" aria-label="Conteúdos e recursos">
         {resourceCards.map((card, index) => (
-          <Link key={card.title} to="/secao/$slug" params={{ slug: card.section ?? "conteudos" }} hash={card.hash ?? undefined} className="nav-card">
+          <Destino key={card.title} section={card.section ?? "conteudos"} hash={card.hash ?? undefined} className="nav-card">
             <h3>{copy.resourcesCards?.[index]?.title || card.title}</h3>
             <p>{copy.resourcesCards?.[index]?.text || card.text}</p>
-          </Link>
+          </Destino>
         ))}
       </nav>
 
@@ -250,7 +281,7 @@ export function HomePage({ copyLocale }: { copyLocale?: string }) {
             </div>
           </div>
           <article className="form-card">
-            <Link to="/secao/$slug" params={{ slug: "biblioteca" }} hash="formularios" className="form-link" aria-label={ui.formLabel || copy.formTitle}>
+            <Link to="/recursos/$hub" params={{ hub: "formularios" }} className="form-link" aria-label={ui.formLabel || copy.formTitle}>
               <div className="form-head">
                 <h3>{copy.formTitle || "Escalas Assistenciais para preencher (salvar/imprimir)"}</h3>
               </div>

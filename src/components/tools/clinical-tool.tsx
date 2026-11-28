@@ -14,7 +14,7 @@ import { formatNumber, reductionNote, type ToolFailure, type ToolSuccess } from 
 import { renderAdmittedResult } from "@/lib/tools/engine-guard";
 import { clinicalSchema } from "@/lib/tools/input-schema";
 import { runClinical } from "@/lib/tools/clinical-run";
-import { getTool, tools } from "@/lib/tools/catalog";
+import { toolPeers } from "@/lib/page-relations";
 import { disclaimer, type ClinicalTool } from "@/lib/tools/types";
 import { downloadDocx } from "@/lib/docx";
 import { useChrome } from "@/lib/chrome";
@@ -71,10 +71,7 @@ export function ClinicalToolPage({ tool, area = "public" }: { tool: ClinicalTool
   const raw = form.watch("raw");
 
   const filled = (tool.criteria ?? []).filter((criterion) => answers[criterion.id] !== undefined).length;
-  const related = useMemo(
-    () => tool.related.map((slug) => getTool(slug)).filter((item): item is ClinicalTool => Boolean(item)),
-    [tool],
-  );
+  const related = useMemo(() => toolPeers(tool), [tool]);
 
   function calculate() {
     void form.handleSubmit(() => {
@@ -152,6 +149,7 @@ export function ClinicalToolPage({ tool, area = "public" }: { tool: ClinicalTool
       </section>
       ) : null}
       <RelatedContent
+        title="Mesmo tipo"
         items={related.map((item) => ({
           title: item.title,
           text: item.category,
@@ -159,7 +157,7 @@ export function ClinicalToolPage({ tool, area = "public" }: { tool: ClinicalTool
           params: { slug: item.slug },
         }))}
       />
-      <ToolEcosystem compact={false} />
+      <ToolEcosystem compact={false} kind={tool.kind} />
     </>
   );
 

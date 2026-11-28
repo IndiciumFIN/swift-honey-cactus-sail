@@ -27,8 +27,8 @@ export const FONTES: FonteNormativa[] = [
     schema_version: "0.1.0",
     canonical_id: "SRC-CFM-PARECER-28-2020",
     version: "1.0.0",
-    status: "REVIEW_REQUIRED",
-    updated_at: HOJE,
+    status: "RETIRED",
+    updated_at: "2026-11-27",
     provenance_refs: ["SRC-CKO-POL-UT-001", "CKO-POL-UT-001@1.2.0"],
     source_type: "REGULATOR",
     title: "Critérios para alta da sala de recuperação pós-anestésica",
@@ -45,7 +45,55 @@ export const FONTES: FonteNormativa[] = [
     license_ref: "LEI-9.610-1998",
     language: "pt-BR",
     citacao:
-      "CONSELHO FEDERAL DE MEDICINA. Parecer nº 28/2020. Assunto: Critérios para alta da sala de recuperação pós-anestésica. Brasília: CFM, 2020.",
+      "Fora de uso. Parecer de conselho de medicina não entra nesta cadeia.",
+  },
+  {
+    schema_version: "0.1.0",
+    canonical_id: "SRC-ALDRETE-MOD-1995",
+    version: "1.0.0",
+    status: "HOLD_HUMAN",
+    updated_at: "2026-11-27",
+    provenance_refs: ["SRC-CKO-POL-UT-001"],
+    source_type: "PRIMARY_STUDY",
+    title: "Escala de recuperação pós-anestésica, versão modificada",
+    authority: "Aldrete JA",
+    locator: {
+      uri: "https://pubmed.ncbi.nlm.nih.gov/7772368/",
+      pinpoint: "PMID 7772368. DOI 10.1016/0952-8180(94)00001-k. Sem resumo e sem texto livre. A tabela não foi relida.",
+    },
+    rights: "LICENSED",
+    jurisdiction: "BR",
+    retrieved_at: "2026-11-27",
+    integrity: { sha256: HASH_ZERO, snapshot_ref: "PENDING_SNAPSHOT" },
+    effective_from: "1995-02-01",
+    license_ref: "LEI-9.610-1998",
+    language: "en",
+    citacao:
+      "Aldrete JA. The post-anesthesia recovery score revisited. J Clin Anesth. 1995;7(1):89-91.",
+  },
+  {
+    schema_version: "0.1.0",
+    canonical_id: "SRC-COREN-SP-017-2021",
+    version: "1.0.0",
+    status: "HOLD_HUMAN",
+    updated_at: "2026-11-27",
+    provenance_refs: ["SRC-CKO-POL-UT-001"],
+    source_type: "REGULATOR",
+    title: "Aplicação da Escala ou Índice de Aldrete e Kroulik pela equipe de enfermagem",
+    authority: "Conselho Regional de Enfermagem de São Paulo",
+    locator: {
+      uri: "https://portal.coren-sp.gov.br/wp-content/uploads/2021/09/Parecer_017_2021_Escala-de-Aldrete-e-Kroulik.pdf",
+      pinpoint: "Parecer COREN-SP 017/2021, conclusão. Não fixa corte de 8 nem de 9.",
+    },
+    rights: "PUBLIC_DOMAIN",
+    jurisdiction: "BR",
+    retrieved_at: "2026-11-27",
+    integrity: { sha256: HASH_ZERO, snapshot_ref: "PENDING_SNAPSHOT" },
+    effective_from: "2021-08-25",
+    license_ref: "LEI-9.610-1998",
+    language: "pt-BR",
+    citacao:
+      "CONSELHO REGIONAL DE ENFERMAGEM DE SÃO PAULO. Parecer nº 017/2021. Aplicação da Escala ou Índice de Aldrete e Kroulik pela equipe de enfermagem. São Paulo: Coren-SP, 2021.",
   },
   {
     schema_version: "0.1.0",
@@ -225,15 +273,15 @@ function faixaClinica(tool: string, faixaId: string, fonteId: string, fonteRef: 
   });
 }
 
-/* ── Aldrete: 5 criterios + 3 faixas, todas ao CFM ─────────────────────── */
-criterioClinico("aldrete", "atividade", "Atividade (motricidade)", "SRC-CFM-PARECER-28-2020", "SRC-CFM-PARECER-28-2020");
-criterioClinico("aldrete", "respiracao", "Respiração", "SRC-CFM-PARECER-28-2020", "SRC-CFM-PARECER-28-2020");
-criterioClinico("aldrete", "circulacao", "Circulação (PA)", "SRC-CFM-PARECER-28-2020", "SRC-CFM-PARECER-28-2020");
-criterioClinico("aldrete", "consciencia", "Nível de consciência", "SRC-CFM-PARECER-28-2020", "SRC-CFM-PARECER-28-2020");
-criterioClinico("aldrete", "saturacao", "Saturação de O² (SpO₂)", "SRC-CFM-PARECER-28-2020", "SRC-CFM-PARECER-28-2020");
-faixaClinica("aldrete", "ok", "SRC-CFM-PARECER-28-2020", "SRC-CFM-PARECER-28-2020");
-faixaClinica("aldrete", "warn", "SRC-CFM-PARECER-28-2020", "SRC-CFM-PARECER-28-2020");
-faixaClinica("aldrete", "danger", "SRC-CFM-PARECER-28-2020", "SRC-CFM-PARECER-28-2020");
+/* ── Aldrete: soma da escala. Sem parecer de conselho de medicina. ──────── */
+criterioClinico("aldrete", "atividade", "Atividade (motricidade)", "SRC-ALDRETE-MOD-1995", "SRC-ALDRETE-MOD-1995");
+criterioClinico("aldrete", "respiracao", "Respiração", "SRC-ALDRETE-MOD-1995", "SRC-ALDRETE-MOD-1995");
+criterioClinico("aldrete", "circulacao", "Circulação (PA)", "SRC-ALDRETE-MOD-1995", "SRC-ALDRETE-MOD-1995");
+criterioClinico("aldrete", "consciencia", "Nível de consciência", "SRC-ALDRETE-MOD-1995", "SRC-ALDRETE-MOD-1995");
+criterioClinico("aldrete", "saturacao", "Saturação de O² (SpO₂)", "SRC-ALDRETE-MOD-1995", "SRC-ALDRETE-MOD-1995");
+faixaClinica("aldrete", "ok", "SRC-ALDRETE-MOD-1995", "SRC-ALDRETE-MOD-1995");
+faixaClinica("aldrete", "warn", "SRC-ALDRETE-MOD-1995", "SRC-ALDRETE-MOD-1995");
+faixaClinica("aldrete", "danger", "SRC-ALDRETE-MOD-1995", "SRC-ALDRETE-MOD-1995");
 
 /* ── Braden ─────────────────────────────────────────────────────────────── */
 for (const c of ["sensorial", "umidade", "atividade", "mobilidade", "nutricao", "friccao"]) {

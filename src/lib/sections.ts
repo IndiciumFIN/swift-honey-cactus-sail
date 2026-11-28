@@ -1,5 +1,4 @@
 import { extraSections } from "@/lib/institutional-sections";
-import { curiosityCatalog, curiosityCategoryLabels } from "@/lib/content/curiosidades/catalog";
 
 export type Dest =
   | { kind: "home" }
@@ -16,6 +15,7 @@ export type Dest =
         | "/estudo"
         | "/ferramentas-pesquisa"
         | "/concurso"
+        | "/carreira"
         | "/sbar"
         | "/album"
         | "/forum"
@@ -24,9 +24,14 @@ export type Dest =
         | "/doencas-compulsorias"
         | "/calculadoras-trabalhistas"
         | "/viladocuidado"
-        | "/bibliotecas";
+        | "/bibliotecas"
+        | "/blog"
+        | "/recursos";
+      hash?: string;
     }
+  | { kind: "acervo"; hub: "formularios" | "formatos" | "provas" | "pdfs" | "slides" | "infograficos" }
   | { kind: "article"; slug: string }
+  | { kind: "library"; slug: string }
   | { kind: "model"; id: "biblioteca" | "slides" | "guia" | "laudo"; hash?: string };
 
 export type CatalogItem = {
@@ -61,7 +66,7 @@ const coreSections: Section[] = [
   ["conteudos", "Conteúdos", "Conteúdos de enfermagem", "Os grupos do menu Conteúdos.", "pages"],
   ["emprego", "Sites de emprego", "Sites de vagas de trabalho", "Instituições de saúde e quadros de vagas.", "pages"],
   ["simulados", "Simulados", "Simulados de enfermagem", "Cinco questões e cartões dos instrumentos no ar.", "pages"],
-  ["biblioteca", "Biblioteca", "Biblioteca de enfermagem", "Formulários, acervo clínico, imagens, PDF, slides e infográfico.", "pages"],
+  ["biblioteca", "Bibliotecas", "Bibliotecas", "O hub visual fica em /bibliotecas. Formulários, formatos e provas ficam em Recursos. O blog tem hub próprio.", "pages"],
   ["contato", "Fale conosco", "Contate-nos", "O menu Fale Conosco abre esta página.", "contact"],
   ["entrar", "Conta", "Entrar", "A entrada é uma tela própria.", "enter"],
   ["assinatura", "Assinatura", "Assine já", "Pedido sem cobrança.", "subscribe"],
@@ -81,33 +86,13 @@ const coreSections: Section[] = [
   blocks: [],
 }));
 
-function blogDeEnfermagem(section: Section): Section {
-  return {
-    ...section,
-    blocks: [
-      {
-        id: "blog",
-        title: "Blog de Enfermagem",
-        text: "Notas originais. Não copiam obra de terceiro e não são orientação clínica.",
-        items: curiosityCatalog.map((item) => ({
-          id: item.slug,
-          title: item.title,
-          text: curiosityCategoryLabels[item.category] ?? item.category,
-          dest: { kind: "article", slug: item.slug },
-          live: true,
-        })),
-      },
-    ],
-  };
-}
-
 export function listSections(): Section[] {
   const seen = new Set<string>();
   const out: Section[] = [];
   for (const section of [...coreSections, ...extraSections()]) {
     if (seen.has(section.slug)) continue;
     seen.add(section.slug);
-    out.push(section.slug === "biblioteca" ? blogDeEnfermagem(section) : section);
+    out.push(section);
   }
   return out;
 }

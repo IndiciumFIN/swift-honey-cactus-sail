@@ -7,8 +7,6 @@ import { StudyDesk } from "@/components/site/study";
 import { SubscriptionPanel } from "@/components/site/subscription";
 import { Translated } from "@/components/site/translated";
 import { imageAlt, useStored } from "@/lib/stored";
-import { LibraryShelves } from "@/components/templates/library-shelves";
-import { HeartSheet } from "@/components/templates/heart-sheet";
 import { useChrome } from "@/lib/chrome";
 import { navLabel } from "@/lib/translate";
 import type { CatalogItem, Section } from "@/lib/sections";
@@ -134,7 +132,6 @@ export function SectionPage({
       {section.kind === "subscribe" ? <SubscriptionPanel /> : null}
       {q ? <p className="tool-help">Busca: “{q}”.</p> : null}
       {section.slug === "simulados" && !q ? <StudyDesk /> : null}
-      {section.slug === "biblioteca" && !q ? <LibraryShelves /> : null}
     </>
   );
   const catalog = longs.map((block, index) => {
@@ -186,8 +183,6 @@ export function SectionPage({
     </Callout>
   ));
 
-  if (section.slug === "coracao-humano") return <HeartSheet />;
-
   if (!framed) {
     return (
       <ArticlePage
@@ -224,6 +219,7 @@ export function SectionPage({
       ]}
       related={
         <RelatedContent
+          title={section.kicker}
           items={related.map((tab) => ({ title: tab.label, text: tab.text, to: "/secao/$slug" as const, params: { slug: tab.slug } }))}
         />
       }

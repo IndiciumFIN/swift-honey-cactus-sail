@@ -2,6 +2,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Search } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { AppLink } from "@/components/site/app-link";
+import { authEnabled } from "@/lib/auth/client";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { useChrome } from "@/lib/chrome";
 import { ensureRole, type SourceRole } from "@/lib/source.functions";
@@ -15,7 +16,9 @@ function current(pathname: string, dest?: Dest) {
   if (!dest) return false;
   if (dest.kind === "home") return pathname === "/";
   if (dest.kind === "tool") return pathname === `/ferramentas/${dest.slug}`;
-  if (dest.kind === "page") return pathname === dest.to;
+  if (dest.kind === "page") return pathname === dest.to || pathname === `${dest.to}/`;
+  if (dest.kind === "acervo") return pathname === `/recursos/${dest.hub}` || pathname === `/acervo/${dest.hub}`;
+  if (dest.kind === "library") return pathname === `/bibliotecas/${dest.slug}`;
   if (dest.kind === "model") return pathname === `/modelos/${dest.id}`;
   if (dest.kind === "article") return pathname === `/blog/${dest.slug}`;
   return pathname === `/secao/${dest.slug}`;
@@ -37,9 +40,11 @@ export function AccountSlot({ className, onClick }: { className?: string; onClic
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const { user, isPending } = useCurrentUserState();
   const [role, setRole] = useState<SourceRole | null>(null);
+  const [roleFailed, setRoleFailed] = useState(false);
   useEffect(() => {
-    if (isPending || !user) {
+    if (!authEnabled || isPending || !user) {
       setRole(null);
+      setRoleFailed(false);
       return;
     }
     let live = true;
@@ -48,12 +53,20 @@ export function AccountSlot({ className, onClick }: { className?: string; onClic
         if (live) setRole(result.role);
       })
       .catch(() => {
-        if (live) setRole(null);
+        if (live) setRoleFailed(true);
       });
     return () => {
       live = false;
     };
   }, [isPending, user?.id]);
+  const classNames = `${className ?? ""} ${pathname === "/assinante" || pathname === "/admin" || pathname === "/login" ? "is-current" : ""}`.trim();
+  if (!authEnabled || roleFailed) {
+    return (
+      <Link to="/login" className={classNames} onClick={onClick}>
+        {navLabel("entrar", "Entrar", locale)}
+      </Link>
+    );
+  }
   if (isPending || (user && !role)) return <span className="auth-skeleton" aria-hidden="true" />;
   const signedIn = Boolean(user && role);
   const to = role === "admin" ? "/admin" : role === "subscriber" ? "/assinante" : "/login";
@@ -73,7 +86,9 @@ export function AccountSlot({ className, onClick }: { className?: string; onClic
 function go(navigate: ReturnType<typeof useNavigate>, dest: Dest, query: string) {
   if (dest.kind === "home") void navigate({ to: "/" });
   else if (dest.kind === "tool") void navigate({ to: "/ferramentas/$slug", params: { slug: dest.slug } });
-  else if (dest.kind === "page") void navigate({ to: dest.to });
+  else if (dest.kind === "page") void navigate({ to: dest.to, hash: dest.hash });
+  else if (dest.kind === "acervo") void navigate({ to: "/recursos/$hub", params: { hub: dest.hub } });
+  else if (dest.kind === "library") void navigate({ to: "/bibliotecas/$slug", params: { slug: dest.slug } });
   else if (dest.kind === "model") void navigate({ to: "/modelos/$id", params: { id: dest.id }, hash: dest.hash });
   else if (dest.kind === "article") void navigate({ to: "/blog/$slug", params: { slug: dest.slug } });
   else void navigate({ to: "/secao/$slug", params: { slug: dest.slug }, hash: dest.hash, search: query ? { q: query } : {} });
@@ -116,8 +131,15 @@ export function SiteNav({ onNavigate }: { onNavigate?: () => void }) {
       setSearchOpen(true);
       setOpen(null);
     }
+    function closeSearch() {
+      setSearchOpen(false);
+    }
     window.addEventListener("cde-open-search", openSearch);
-    return () => window.removeEventListener("cde-open-search", openSearch);
+    window.addEventListener("cde-close-search", closeSearch);
+    return () => {
+      window.removeEventListener("cde-open-search", openSearch);
+      window.removeEventListener("cde-close-search", closeSearch);
+    };
   }, []);
 
   useEffect(() => {

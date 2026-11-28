@@ -52,7 +52,7 @@ Pronto quando: cada uma tem número e ano verificados, ou fica recusada. Sem nú
 
 ### 5. Átomo transversal íntegro
 
-A mesa em [src/lib/normative-desk.ts](src/lib/normative-desk.ts) marca o átomo como bloqueado. O piloto tem 3 átomos e 2 normas. Isso não é a cadeia das 674 resoluções. A Resolução 545 está cortada. A 564 ainda tem cabeçalho do Diário Oficial. Os 749 PDFs oficiais não foram baixados. ISO e ABNT permanecem identificador, sem cláusula.
+A mesa em [src/lib/normative-desk.ts](src/lib/normative-desk.ts) mantém o átomo bloqueado para admissão. A página oficial da 545 e da 564 foi lida em 27/11/2026: a frase cortada não está na 545, e a 564 não abre com cabeçalho do Diário Oficial. O átomo local não foi substituído. Os 749 PDFs oficiais não foram baixados. ISO e ABNT permanecem identificador, sem cláusula.
 
 Pronto quando: o átomo usado numa conta tem o texto íntegro da fonte, o hash da etapa 3 e nenhum trecho cortado. A fórmula ainda não nasce desse átomo até essa prova existir.
 

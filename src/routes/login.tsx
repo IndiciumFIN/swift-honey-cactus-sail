@@ -21,7 +21,7 @@ function LoginPage() {
         <p className="eyebrow">Entrada</p>
         <h1>Entrar</h1>
         <p>
-          Esta tela não é o site público. Depois da entrada, o assinante abre só o que foi publicado e o administrador altera a fonte única.
+          Esta tela não é o site público. Ela só separa as áreas. Não confere senha e não cria sessão.
         </p>
         {authEnabled ? (
           <SignInGate fallback={<SignInPanel />}>
@@ -43,11 +43,21 @@ function AuthOffPanel() {
   return (
     <div className="login-panel">
       <p role="status" aria-live="polite">A autenticação está desligada neste ambiente. O site público abre sem entrar.</p>
-      <button className="btn-navy" type="button" onClick={() => void navigate({ to: "/" })}>
+      <p>Escolha uma área. As duas não se misturam nesta tela.</p>
+      <div className="login-doors">
+        <button className="login-door" type="button" onClick={() => void navigate({ to: "/assinante" })}>
+          <small>01 · Consumo</small>
+          <b>Área do assinante</b>
+          <span>Abre o que foi publicado, a ferramenta da área e a comunidade. Não altera fórmula, fonte nem papel.</span>
+        </button>
+        <button className="login-door login-door-admin" type="button" onClick={() => void navigate({ to: "/admin" })}>
+          <small>02 · Fonte</small>
+          <b>Área do administrador</b>
+          <span>Abre a mesa M01–M22. Grava capa, papel e registro. Não homologa clínica e não faz deploy.</span>
+        </button>
+      </div>
+      <button className="linkish" type="button" onClick={() => void navigate({ to: "/" })}>
         Continuar sem entrar
-      </button>
-      <button className="linkish" type="button" onClick={() => void navigate({ to: "/assinante" })}>
-        Abrir a área do assinante
       </button>
     </div>
   );

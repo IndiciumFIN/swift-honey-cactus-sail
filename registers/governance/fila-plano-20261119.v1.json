@@ -42,34 +42,40 @@
     {
       "ordem": 6,
       "frente": "Grade curricular e mercado",
-      "estado": "NA_FILA"
+      "estado": "EXECUTADO_HOLD",
+      "entrega": "65 especialidades COFEN no catálogo. 114 programas, 83 com átomos de fonte, 0 admitidos, publicação false. Amostra de vagas: 34 anúncios em 14 especialidades; 51 sem anúncio na amostra, o que não é ausência de demanda. Teste do auditor 8/8. Sem percentual global."
     },
     {
       "ordem": 7,
       "frente": "Conteúdo educacional",
-      "estado": "NA_FILA"
+      "estado": "INVENTARIADO_SEM_PUBLICAR",
+      "entrega": "Índice W7: 38 microaulas, 7 artigos, 38 flashcards, 59 questões, 10 casos, 8 checklists. Gates de publicação clínica, revisão independente, direitos e deploy estão false. Conteúdo não foi inventado para fechar a conta."
     },
     {
       "ordem": 8,
       "frente": "Produto e integrações",
-      "estado": "NA_FILA"
+      "estado": "MEDIDO",
+      "entrega": "Build não chama db:migrate. 19 idiomas candidatos: 4 selecionáveis e 15 bloqueados para entrega completa. SEO clínico não aprovado. PWA 50/50. i18n canônico 4/4. Sem deploy."
     },
     {
       "ordem": 9,
       "frente": "Homologação e lançamento",
-      "estado": "NA_FILA"
+      "estado": "NO-GO",
+      "entrega": "Nenhum merge. Gates do manifesto curricular continuam false. Homologação clínica não concedida."
     },
     {
       "ordem": 10,
       "frente": "PMO / automação",
-      "estado": "NA_FILA"
+      "estado": "EXECUTADO",
+      "entrega": "Fila atualizada com a evidência desta rodada. Plano de desbloqueio gravado para começar só depois desta fila."
     }
   ],
   "fim_da_fila": [
     "Rotacionar no broker a credencial OAuth que já esteve no histórico. Este ambiente não tem o segredo nem a API do broker.",
     "Homologar migrations do CE #73 em staging. Nenhuma migration remota foi aplicada.",
     "O validador baixado de LOINC, MeSH, NCM, CATMAT, CVX, CID-11, schema e revisão humana usava a suíte do CID-10 e aceitava qualquer item. A suíte foi trocada pela regra do próprio catálogo.",
-    "Reconciliar byte a byte o registro curricular: hash atual e hash histórico do W7 não conferem. Não inferir licença nem cobertura de 100%."
+    "Reconciliar byte a byte o registro curricular: hash atual e hash histórico do W7 não conferem. Não inferir licença nem cobertura de 100%.",
+    "A amostra de vagas desta árvore tem 14 especialidades com anúncio, não as 21 citadas no programa de 19/11. Não substituir um número pelo outro sem o arquivo da amostra de 21."
   ],
   "itens": [
     {

@@ -1,18 +1,22 @@
 /** Regra interna dos identificadores STD-IEEE-754 e STD-ABNT-NBR5891. Não lê o texto dessas normas. */
 
+function expandScientific(raw: string) {
+  const match = /^(\d+)(?:\.(\d+))?e([+-]?\d+)$/i.exec(raw);
+  if (!match) return raw;
+  const digits = `${match[1]}${match[2] ?? ""}`;
+  const point = match[1].length + Number(match[3]);
+  if (point <= 0) return `0.${"0".repeat(-point)}${digits}`;
+  if (point >= digits.length) return `${digits}${"0".repeat(point - digits.length)}`;
+  return `${digits.slice(0, point)}.${digits.slice(point)}`;
+}
+
+/** Menor texto decimal que volta ao mesmo número. Não é o formato da IEEE 754. */
 export function ieeeDecimal(value: number): string {
   if (!Number.isFinite(value)) throw new Error("ieee754:nao-finito");
-  if (value === 0) return Object.is(value, -0) ? "-0" : "0";
+  if (Object.is(value, -0)) return "-0";
+  if (value === 0) return "0";
   const negative = value < 0;
-  const match = Math.abs(value).toExponential(15).match(/^(\d)\.(\d+)e([+-]\d+)$/);
-  if (!match) throw new Error("ieee754:formato");
-  const digits = match[1] + match[2];
-  const point = 1 + Number(match[3]);
-  const body = point <= 0
-    ? `0.${"0".repeat(-point)}${digits}`
-    : point >= digits.length
-      ? digits + "0".repeat(point - digits.length)
-      : `${digits.slice(0, point)}.${digits.slice(point)}`;
+  const body = expandScientific(Math.abs(value).toString());
   return `${negative ? "-" : ""}${body}`;
 }
 

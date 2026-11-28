@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ArticlePage } from "@/components/article/article-page";
 import { Callout } from "@/components/site/callout";
 import { RelatedContent } from "@/components/site/related-content";
+import { resourcePeers } from "@/lib/page-relations";
 import { lorem } from "@/lib/lorem";
 
 const checks = [lorem("Item um"), lorem("Item dois"), lorem("Item três"), lorem("Item quatro"), lorem("Item cinco")];
@@ -23,10 +24,7 @@ export function FormView() {
       lead={lorem("Checklist preenchível. O que for digitado fica só nesta tela. O impresso da instituição fica na seção.")}
       related={
         <RelatedContent
-          items={[
-            { to: "/modelos/$id", params: { id: "laudo" }, title: "Laudo", text: "Folha de resultado da escala, separada do formulário." },
-            { to: "/ferramentas/$slug", params: { slug: "braden" }, title: "Escala de Braden", text: "A ferramenta de verdade, com o mesmo laudo na impressão." },
-          ]}
+          items={resourcePeers("formularios")}
         />
       }
     >

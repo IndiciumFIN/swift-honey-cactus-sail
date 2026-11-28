@@ -62,28 +62,17 @@ for (const d of desvios) {
   });
 }
 
-// ── 3. os UTC que a politica ainda exige e o gate nao cobre ────────────────
-const UTCS_AINDA = [
-  ["UTC-003", "verdade clinica governada em runtime", "primeiro na ordem: esta na lista de HOLDs da Aldrete"],
-  ["UTC-023", "os 7 estados de uma ferramenta", "a pagina tem 2 (Aguardando / Calculado)"],
-  ["UTC-024", "formula declarativa + test vectors", "formulas.ts e engine.test.ts existem. O contrato formula.schema.json ainda não recebe test_vector_refs."],
-  ["UTC-028", "contrato de resultado", "o motor devolve outputs. clinical_result.schema.json não é lido em runtime."],
-  ["UTC-053", "regras de pontuacao", "as escalas somam no motor. clinical_rule.schema.json não é lido."],
-  ["UTC-056", "faixas de referencia por faixa etaria", "exames-laboratoriais tem faixa. Não há faixa etária governada."],
-  ["UTC-071", "reconhecimento do consumidor", "parcial: route-registry e contract-index existem."],
-  ["UTC-072", "E2E", "audit-run tem sondas Playwright. O diretório scripts/e2e/ não existe."],
-  ["UTC-080", "ABNT NBR 6023", "src/lib/research/abnt.ts formata referência. Não há teste no gate."],
-  ["UTC-081", "ABNT NBR 10520", "formatInText existe no mesmo arquivo. Não há teste no gate."],
-  ["UTC-082", "ABNT NBR 5891", "numeric-rule.ts executa roundTiesToEven. O texto da norma não foi depositado."],
-  ["UTC-097", "disclaimer de emergencia", "DECISAO DO DONO"],
-];
-for (const [utc, oQue, obs] of UTCS_AINDA) {
+// ── 3. UTC medidos pelo gate, não por lista fixa ───────────────────────────
+const utc = roda("node scripts/gate-utc.mjs");
+for (const linha of linhasGate(utc.saida)) {
+  if (linha.estado === "PASS") continue;
+  const [id, ...resto] = linha.texto.split(" ");
   itens.push({
     area: "Politica CKO",
-    titulo: `${utc} — ${oQue}`,
-    estado: utc === "UTC-097" ? "DECISAO DO DONO" : "NAO COBERTO PELO GATE",
-    detalhe: obs,
-    evidencia: "docs/CKO-POL-UT-001.md",
+    titulo: id,
+    estado: "FAIL",
+    detalhe: resto.join(" "),
+    evidencia: "scripts/gate-utc.mjs",
   });
 }
 
@@ -231,7 +220,7 @@ const contagem = {
   "GATE VERMELHO": gatesFalha.length,
   "DESVIO DE TEMPLATE": desvios.length,
   "TEMPLATE SEM PAGINA": semPagina.length,
-  "UTC EM ABERTO": UTCS_AINDA.length,
+  "UTC EM ABERTO": itens.filter((item) => item.evidencia === "scripts/gate-utc.mjs").length,
   "SCHEMA CKO IMPLEMENTADO": paridade?.totais.IMPLEMENTADO ?? 0,
   "SCHEMA CKO AUSENTE": paridade?.totais.AUSENTE ?? 0,
 };
@@ -266,7 +255,7 @@ if (mesa.includes('id: "atomo", title: "Átomo", state: "Bloqueado"')) {
     area: "Conclusao",
     titulo: "Normativo transversal atômico",
     estado: "BLOQUEADO",
-    detalhe: "Piloto de 3 átomos e 2 normas. A Resolução 545 está cortada. A 564 traz cabeçalho do Diário Oficial. ISO e ABNT ficam no identificador. A fórmula não nasce do átomo.",
+    detalhe: "Fonte oficial da 545 e da 564 lida em 27/11/2026. A frase cortada da 545 não está na página do Cofen. A 564 não abre com cabeçalho do Diário Oficial. O átomo local não foi admitido. ISO e ABNT seguem sem cláusula. A fórmula não nasce do átomo.",
     evidencia: "src/lib/normative-desk.ts#lineageSteps",
   });
 }
@@ -316,9 +305,8 @@ md += `Isto não admite a plataforma. O gerador anterior dizia que não existia.
 md += `- 56 arquivos em contracts/cko-schemas. A paridade 0/41 mede leitura em runtime, não ausência do arquivo.\n`;
 md += `- 27 bibliotecas com binding de conteúdo. Nenhuma está review_status diferente de not_reviewed.\n`;
 md += `- Vancomicina está em contracts/cko-bibliotecas/bindings/content/vancomicina.content.json. A ficha medicamentos continua scope_only.\n`;
-md += `- src/lib/tools/formulas.ts e src/lib/tools/engine.test.ts. O vetor não está no schema da fórmula.\n`;
-md += `- src/lib/research/abnt.ts cobre NBR 6023 e citação no texto. src/lib/tools/numeric-rule.ts cobre o arredondamento usado no motor.\n`;
-md += `- audit-run tem sondas Playwright. Não há suíte scripts/e2e/.\n`;
+md += `- src/lib/tools/formulas.ts. O schema da fórmula exige test_vector_refs e o motor carrega esse contrato.\n`;
+md += `- src/lib/research/abnt.ts e scripts/e2e/tool-state.mjs. Referência, citação e pinpoint entram no gate.\n`;
 md += `- packages/cli/parsers tem os 20 caminhos do gate estrutural, inclusive fhir.py, mesh.py e medlineplus.py. Presença de arquivo não é validação semântica nem terminologia homologada.\n`;
 md += `- src/lib/tools/dimensionamento.ts calcula pelo fator 1,15 e permanece candidata.\n`;
 

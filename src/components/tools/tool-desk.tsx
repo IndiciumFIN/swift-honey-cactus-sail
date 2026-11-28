@@ -86,14 +86,14 @@ export function ToolFeedback() {
   );
 }
 
-export function ToolEcosystem({ compact }: { compact: boolean }) {
+export function ToolEcosystem({ compact, kind }: { compact: boolean; kind: "escala" | "calculadora" }) {
   if (compact) return null;
+  const section = kind === "escala" ? "escalas" : "calculadoras";
   return (
     <RelatedContent
-      title="No ecossistema"
+      title="Na estrutura"
       items={[
-        { title: "Biblioteca", text: "Acervo e textos.", to: "/secao/$slug", params: { slug: "biblioteca" } },
-        { title: "Formulários", text: "Folhas em branco.", to: "/secao/$slug", params: { slug: "biblioteca" }, hash: "formularios" },
+        { title: kind === "escala" ? "Escalas" : "Calculadoras", text: "Índice deste tipo de página.", to: "/secao/$slug", params: { slug: section } },
       ]}
     />
   );

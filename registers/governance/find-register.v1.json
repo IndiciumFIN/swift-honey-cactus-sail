@@ -18,7 +18,7 @@
       ],
       "finding_type": "UNSUPPORTED_AUTHORITY",
       "severity": "HIGH",
-      "fact": "A Escala de Aldrete foi implementada com a fonte normativa do CFM (Parecer no 28/2020) e o corte de 8 pontos que essa fonte sustenta — o corte de 9 pontos que o site estatico publica contradiz a propria fonte que ele declara. O relatorio de validacao da propria remediacao carrega 7 HOLDs, e a politica determina que exemplares servem de testes, nao de autoridade, e que a camada Clinical Calculators/Scales so reabre apos o gate de MD.",
+      "fact": "Em 27/11/2026 a fonte CFM Parecer 28/2020 foi retirada da cadeia da Aldrete. A página não afirma corte de alta de 8 nem de 9 pontos e não usa conselho de medicina. A soma dos itens permanece. Os 7 HOLDs de validação e o gate de MD continuam. A camada clínica não reabre por esta troca.",
       "evidence_refs": [
         "SCL-001-ALDRETE-universal-validation-v0.3.0#remaining_holds",
         "audit-evidence/consolidado/resultado.json",

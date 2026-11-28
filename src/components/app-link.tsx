@@ -31,7 +31,21 @@ export function AppLink({
   }
   if (dest.kind === "page") {
     return (
-      <Link to={dest.to} className={className} onClick={onClick} aria-label={ariaLabel}>
+      <Link to={dest.to} hash={dest.hash} className={className} onClick={onClick} aria-label={ariaLabel}>
+        {children}
+      </Link>
+    );
+  }
+  if (dest.kind === "acervo") {
+    return (
+      <Link to="/recursos/$hub" params={{ hub: dest.hub }} className={className} onClick={onClick} aria-label={ariaLabel}>
+        {children}
+      </Link>
+    );
+  }
+  if (dest.kind === "library") {
+    return (
+      <Link to="/bibliotecas/$slug" params={{ slug: dest.slug }} className={className} onClick={onClick} aria-label={ariaLabel}>
         {children}
       </Link>
     );
