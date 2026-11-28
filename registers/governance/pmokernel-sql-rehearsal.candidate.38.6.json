@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "source": {
+    "commit": "40bfb54749aaeda7e032fe8b0fd31d1340dd6b96",
+    "squawkRun": 46149242188,
+    "squawkJob": 140991948400,
+    "groups": 7,
+    "occurrences": 8,
+    "newGroups": 0,
+    "priorRegister": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+    "relationCI": "IN_PROGRESS_AT_CHECK"
+  },
+  "rehearsal": {
+    "engine": "PostgreSQL 16 CI disposable service",
+    "source": "migrations/candidates/20261128_kernel_manifest_bigint_rehearsal.sql",
+    "fixture": "synthetic manifest versions and bundle binding; validator evidence population not established",
+    "checks": [
+      "historical blob pins",
+      "remote deny boundary",
+      "row snapshots",
+      "constraint definitions",
+      "RLS flags and ACLs",
+      "non-internal triggers",
+      "negative lineage",
+      "positive successor",
+      "transaction rollback"
+    ],
+    "result": "PENDING_CI"
+  },
+  "remaining": [
+    "production-equivalent populated staging clone",
+    "lock duration/concurrency and rewrite measurement",
+    "rollback under operational conditions",
+    "runtime exact decimal string compatibility",
+    "remote ledger reconciliation",
+    "separate release admission"
+  ],
+  "remoteVerified": false,
+  "admission": false,
+  "publication": false,
+  "execution": false
+}

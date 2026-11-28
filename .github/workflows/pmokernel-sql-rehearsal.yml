@@ -1,0 +1,54 @@
+name: SQL forward rehearsal PostgreSQL 16 (no deploy)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'migrations/*.sql'
+      - 'migrations/candidates/20261128_kernel_manifest_bigint_rehearsal.sql'
+      - 'scripts/pmokernel-postgres16-rehearsal.sql'
+      - 'scripts/pmokernel-history-pins.test.mjs'
+      - '.github/workflows/pmokernel-sql-rehearsal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: rehearsal_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d rehearsal_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Verify historical bytes and remote hold
+        run: node --test scripts/pmokernel-history-pins.test.mjs
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql-client
+      - name: Rebuild disposable catalog and rehearse forward change
+        env:
+          PGPASSWORD: ci-only
+        run: |
+          set -euo pipefail
+          dsn='postgres://postgres@127.0.0.1:5432/rehearsal_ci?sslmode=disable'
+          for file in migrations/*.sql; do
+            psql "$dsn" -X -v ON_ERROR_STOP=1 --single-transaction -f "$file"
+          done
+          psql "$dsn" -X -v ON_ERROR_STOP=1 -f scripts/pmokernel-postgres16-rehearsal.sql
