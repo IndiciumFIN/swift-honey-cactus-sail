@@ -8,7 +8,7 @@ import reconciliation from "../../../registers/governance/pmokernel-source-recon
 import evidence from "../../../registers/governance/find-task-wo-reconciliation.v1.json";
 
 type Diagnostic = Awaited<ReturnType<typeof readKernelCandidateDiagnostic>>;
-const taskIds = new Set(plan.tasks.map(t => t.id));
+const tasksById = new Map(plan.tasks.map(t => [t.id, t] as const));
 const workIds = new Set(queue.items.map(w => w.id));
 
 /** M03 / PMO: separate versioned planning snapshot from live Kernel diagnostics. */
@@ -42,8 +42,8 @@ export function KernelCandidateDesk() {
         {visibleFinds.map(f=><details key={f.canonical_id}>
           <summary>{f.canonical_id} · {f.severity} · {f.status}</summary>
           <p>{f.fact}</p>
-          <p>Tarefas: {f.remediation_task_refs.length?f.remediation_task_refs.map(id=>id+(taskIds.has(id)?" (localizada)":" (não localizada)")).join("; "):"Sem vínculo declarado"}</p>
-          <p>WO: {f.work_order} {workIds.has(f.work_order)?"(localizada no snapshot)":"(sem correspondência na fila)"}</p>
+          <p>Tarefas: {f.remediation_task_refs.length?f.remediation_task_refs.map(id=>{const task=tasksById.get(id);return task? id+" → "+task.wo+(workIds.has(task.wo)?" (WO localizada; autoridade não verificada)":" (WO não localizada)"):id+" (tarefa não localizada)";}).join("; "):"Sem vínculo declarado"}</p>
+          <p>Estado de admissão declarado no FIND: {f.work_order??"não informado"}</p>
           <ul>{f.evidence_refs.map(ref=><li key={ref}><code className="break-all">{ref}</code> — {evidence.evidence.find(e=>e.reference===ref)?.state??"SEM CLASSIFICAÇÃO NO SNAPSHOT"}</li>)}</ul>
         </details>)}
       </details>
