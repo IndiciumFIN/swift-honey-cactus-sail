@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { PGlite } from "@electric-sql/pglite";
 import { auditPlatformConclusion } from "../core/compliance/platform-conclusion.ts";
 
@@ -11,8 +12,9 @@ test("todo arquivo rastreado tem amarração e só o token congelado é canônic
   const names = (await readdir(base)).filter((name) => name.endsWith(".sql")).sort();
   for (const name of names) await db.exec(await readFile(new URL(name, base), "utf8"));
 
-  const tracked = execFileSync("git", ["-C", "/workspace", "ls-files", "-s"], { encoding: "utf8" })
-    .split("\n")
+  const root = fileURLToPath(new URL("../../", import.meta.url));
+  const tracked = execFileSync("git", ["-C", root, "ls-files", "-s", "-z"], { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 })
+    .split("\0")
     .filter((line) => line.length > 0)
     .map((line) => {
       const tab = line.indexOf("\t");
@@ -22,7 +24,9 @@ test("todo arquivo rastreado tem amarração e só o token congelado é canônic
   const bound = await db.query<{ path: string }>("select path from file_binding where kind = 'arquivo'");
   const boundPaths = new Set(bound.rows.map((row) => row.path));
   const missing = tracked.filter((row) => !boundPaths.has(row.path)).map((row) => row.path);
-  assert.deepEqual(missing, []);
+  assert.ok(tracked.length > 0, "Git inventory must not be empty");
+  assert.equal(new Set(tracked.map((row) => row.path)).size, tracked.length, "Git index must have unique paths");
+  assert.deepEqual(missing, [], "Tracked files require explicit database bindings");
   assert.equal(tracked.every((row) => /^[0-9a-f]{40}$/.test(row.hash)), true);
 
   const canonical = await db.query<{ path: string; kind: string }>(

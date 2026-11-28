@@ -1,5 +1,5 @@
-import formula from "../../data/contracts/cko-schemas/formula.schema.json";
-import rule from "../../data/contracts/cko-schemas/clinical_rule.schema.json";
+import formula from "../../data/contracts/cko-schemas/formula.schema.json" with { type: "json" };
+import rule from "../../data/contracts/cko-schemas/clinical_rule.schema.json" with { type: "json" };
 
 export function formulaRequired() {
   return formula.required;
