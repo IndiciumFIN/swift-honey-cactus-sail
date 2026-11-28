@@ -1,3 +1,4 @@
+import {isPositiveVersionDecimal} from "./version-decimal.ts";
 /** Server-only, read-only diagnostic resolver. Not a ScopedPolicyContext factory.
  * A single SQL statement observes a consistent MVCC snapshot, not a durable
  * authorization. Do not pass this projection to challenge issue/consume.
@@ -60,7 +61,7 @@ const authorityGaps=[
 ] as const;
 const hash=(x:unknown):x is string=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
 const name=(x:unknown):x is string=>typeof x==="string"&&x.length>=1&&x.length<=256&&x.trim()===x&&!/[\u0000-\u001f\u007f]/.test(x);
-const version=(x:unknown):x is string=>typeof x==="string"&&/^[1-9][0-9]{0,18}$/.test(x)&&BigInt(x)<=9223372036854775807n;
+const version=isPositiveVersionDecimal;
 const baseResult=()=>({status:"HOLD" as const,scope:"SERVER_READ_ONLY_CANDIDATE_DIAGNOSTIC" as const,
  authority:"NOT_VERIFIED" as const,admission:false as const,execution:false as const,publication:false as const,
  scopedContextIssued:false as const,authorityGaps:[...authorityGaps]});

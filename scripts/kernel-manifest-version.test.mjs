@@ -14,3 +14,14 @@ test("manifest projection refuses tamper, cross-order substitution, invalid vers
  for(const version of [0,1.5,2147483648])assert.throws(()=>inspectManifestVersion({...row,version},row.orderId),/INVALID_MANIFEST_VERSION/);
  assert.throws(()=>inspectManifestVersion({...row,payload:Buffer.alloc(0)},row.orderId),/INVALID_MANIFEST_VERSION/);
 });
+
+test("manifest BIGINT exact decimal transport accepts all positive int64 boundaries without rounding",()=>{
+ for(const version of ["1","2147483647","2147483648","9007199254740992","9007199254740993","9223372036854775807"]){
+  const projected=inspectManifestVersion({...row,version},row.orderId);
+  assert.equal(projected.manifestVersion,version);
+  assert.deepEqual([projected.status,projected.authority,projected.admission,projected.execution,projected.publication],["HOLD","NOT_VERIFIED",false,false,false]);
+ }
+ for(const version of ["0","01","+1","-1","1.0","1e3","1\n","1\r"," 1","1 ","9223372036854775808","10000000000000000000",9007199254740992,9007199254740993,Infinity,NaN,1n,null,{},undefined]){
+  assert.throws(()=>inspectManifestVersion({...row,version},row.orderId),/INVALID_MANIFEST_VERSION/);
+ }
+});

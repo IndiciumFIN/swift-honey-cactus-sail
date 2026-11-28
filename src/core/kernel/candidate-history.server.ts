@@ -1,3 +1,4 @@
+import {isPositiveVersionDecimal} from "./version-decimal.ts";
 /** Candidate history from the same restricted role as the diagnostic.
  * One statement, exact order + admin reference, no raw evidence or signatures.
  * Pagination is by manifest version (bigint decimal string); not event time.
@@ -6,7 +7,7 @@ import {withRestrictedDiagnosticRead,type Transaction} from "./diagnostic-reader
 const LIMIT=25, RUN_LIMIT=25;
 export type HistoryInput={orderId:string;beforeVersion:string|null};
 const name=(v:unknown):v is string=>typeof v==="string"&&v.length>0&&v.length<=200&&v.trim()===v&&!/[\u0000-\u001f\u007f]/.test(v);
-const version=(v:unknown):v is string=>typeof v==="string"&&/^[1-9][0-9]{0,18}$/.test(v)&&BigInt(v)<=9223372036854775807n;
+const version=isPositiveVersionDecimal;
 const hash=(v:unknown):v is string=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);
 export function validateHistoryInput(input:HistoryInput):HistoryInput{
  if(!input||typeof input!=="object"||Object.keys(input).sort().join(",")!=="beforeVersion,orderId"||!name(input.orderId)||

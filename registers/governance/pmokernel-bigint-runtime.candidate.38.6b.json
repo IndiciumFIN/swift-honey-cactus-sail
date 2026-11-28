@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "source": {
+    "commit": "14a626fa55d2c725c13d7aaf6263759a9c9f7eda",
+    "mainRun": 46149573608,
+    "mainJob": 140993045091,
+    "nodePass": 711,
+    "nodeFail": 0,
+    "nodeSkip": 8,
+    "rehearsalRun": 46149573580,
+    "pgTapRun": 46149573572,
+    "catalogRun": 46149573562,
+    "squawkRun": 46149573656
+  },
+  "relationManifest": {
+    "sha256": "4323a542ab30ad872e3521158e6c3d0a62977c89b6e77391ba6acfa6e25d113c",
+    "bytes": 192723,
+    "chunks": 86,
+    "physical": 187,
+    "documentary": 192,
+    "composite": 33,
+    "covered": 187,
+    "missing": [],
+    "unresolved": [],
+    "notValidated": [
+      "kernel_policy_challenge.kernel_challenge_trusted_key_fkey"
+    ],
+    "cardinalityReview": [],
+    "aliases": [
+      {
+        "fk": "content_atom.content_atom_reference_tool_reference_position_fkey",
+        "relations": [
+          "tool_reference.atomo",
+          "tool_reference.fk-content_atom_reference_tool_reference_position_fkey"
+        ]
+      },
+      {
+        "fk": "content_atom.content_atom_template_id_line_position_fkey",
+        "relations": [
+          "editorial_line.atomo",
+          "editorial_line.fk-content_atom_template_id_line_position_fkey"
+        ]
+      },
+      {
+        "fk": "metadata_element.metadata_element_entity_name_fkey",
+        "relations": [
+          "schema_column.elemento",
+          "schema_column.fk-metadata_element_entity_name_fkey"
+        ]
+      },
+      {
+        "fk": "repo_branch_commit.repo_branch_commit_repo_branch_fkey",
+        "relations": [
+          "repo_branch.commits",
+          "repo_branch.fk-repo_branch_commit_repo_branch_fkey"
+        ]
+      },
+      {
+        "fk": "repo_file.repo_file_branch_fkey",
+        "relations": [
+          "repo_branch.arquivos",
+          "repo_branch.fk-repo_file_branch_fkey"
+        ]
+      }
+    ],
+    "status": "CANDIDATE_HOLD"
+  },
+  "priorEvidence": "registers/governance/pmokernel-relation-evidence.candidate.38.5.json",
+  "rawFullPopulation": "NOT_INDEPENDENTLY_VERIFIED",
+  "runtime": {
+    "transport": "canonical positive int64 decimal string; legacy int32 number only",
+    "sharedValidator": "src/core/kernel/version-decimal.ts",
+    "cryptographicCanonicalization": "unchanged",
+    "dbWidening": "candidate-only, outside root",
+    "authority": "NOT_VERIFIED"
+  },
+  "rehearsal": {
+    "populatedSyntheticValidatorAndAttestation": "PENDING_CI",
+    "source": "pgtap/validator_attestation_candidate.sql",
+    "productionClone": false
+  },
+  "remaining": [
+    "raw relation evidence recovery",
+    "NOT VALID FK remote integrity review",
+    "operational lock/concurrency measurements",
+    "remote ledger reconciliation",
+    "separate release admission",
+    "historical Squawk remains FAIL"
+  ],
+  "admission": false,
+  "execution": false,
+  "publication": false,
+  "remoteVerified": false
+}
