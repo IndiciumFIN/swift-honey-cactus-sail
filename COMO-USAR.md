@@ -1,79 +1,58 @@
 # Como usar este repositório
 
-Três passos. É isso.
+Repositório vigente: `IndiciumFIN/swift-honey-cactus-sail`.
+Não publicar em `IndiciumFIN/dev-chatgpt-workspace`. O script
+`tools/publicar-workspace.ps1` ainda aponta para aquele remoto antigo e não é
+o procedimento desta `main`.
 
 ```bash
 npm ci
-npm run dev          # http://localhost:8080
+npm run dev
+npm run typecheck
+npm test
+npm run build
 ```
 
-Para publicar (build estático, 52 rotas materializadas):
-
-```bash
-npm run build:spa
-```
+`npm test` executa a lista Node de `package.json`. Não descobre `tests/test_*.py`.
+`npm run typecheck` cobre `src/` e `server/`, não o acervo.
 
 ## O que tem dentro
 
 | Pasta | O que é |
 |---|---|
-| `src/` | o site. `src/routes/` tem as rotas, `src/components/` os componentes, `src/lib/` a lógica |
-| `public/` | acervo de imagens (AVIF), marca, PWA |
-| `scripts/` | os gates e auditores. É aqui que a regra mora |
-| `contracts/` | invariantes de runtime + os pacotes CKO vendorizados |
-| `registers/` | evidência histórica e decisões (não é código) |
-| `audit/` `audit-run/` `audit-evidence/` | o registro das execuções |
-| `docs/` | `PENDENCIAS.md` (54 itens) e `PARIDADE-CKO.md` |
+| `src/` | aplicação. Rotas em `src/routes/`, componentes em `src/components/`, lógica em `src/lib/` |
+| `public/` | imagens, marca e PWA |
+| `scripts/` | gates e auditores |
+| `contracts/` | contratos e pacotes CKO |
+| `registers/` | registros e decisões. Não são, sozinhos, admissão do Kernel |
+| `audit/` `audit-run/` `audit-evidence/` | evidência de execução |
+| `docs/PENDENCIAS.md` | pendências medidas |
 
-## Workspace GitHub autorizado
+## Auth e banco
 
-O destino exclusivo de escrita é `IndiciumFIN/dev-chatgpt-workspace` (privado). O remoto está inicialmente vazio, e a `main` **desse novo repositório** é a única branch remota destinada à importação. Não criar branches remotas adicionais nem alterar repositórios anteriores. A branch `dev/bibliotecas` neste ZIP é histórica e local. Veja `docs/WORKSPACE-HANDOFF-2026-10-23.md`.
+O login fica desligado enquanto `VITE_AUTH_ENABLED` não for exatamente `true`.
+Sem `DATABASE_URL`, `getSql()` abre o PostgreSQL embutido e aplica `migrations/`.
+Com `DATABASE_URL`, a conexão é o Postgres remoto. Não há `DB_ENABLED = false`
+em `src/lib/db.ts`.
 
-Para publicar a importação inicial sem sobrescrever refs, use o script de validação `tools/publicar-workspace.ps1` em PowerShell com Git autenticado. Não inicialize o repo com outro commit antes de importar o histórico.
+Conteúdo clínico sem fonte declarada não entra no índice. A Aldrete está em
+`candidateTools`, com `publicacao: "candidata"`. `md_gate` fechado não vira
+`RELEASED`. Isso não é homologação: os gates não foram executados por este texto.
 
-## Os gates
-
-Rodam todos com `npm test` (200 testes) e `node scripts/audit-execution-gates.mjs` (12 gates).
-
-Três merecem explicação, porque são os que impedem o tipo de erro que já aconteceu aqui:
+## Gates que importam
 
 ```bash
-node scripts/check-generated-fresh.mjs    # os artefatos gerados batem com o código?
-node scripts/check-cko-packages.mjs       # os pacotes CKO estão íntegros?
-node scripts/check-contract-coverage.mjs  # toda entidade tem contrato, e todo contrato tem entidade?
+node scripts/check-generated-fresh.mjs
+node scripts/check-cko-packages.mjs
+node scripts/check-contract-coverage.mjs
 ```
 
-**`check-generated-fresh`** regenera os contratos e compara com o que está no disco. Sem ele, o contrato fica desatualizado em silêncio — e o gate de cobertura passa verde porque lê o arquivo velho. Já aconteceu: a ferramenta de Exames Laboratoriais estava no catálogo e invisível no contrato.
-
-**`check-cko-packages`** confere cada arquivo dos pacotes CKO contra o SHA256 que o próprio pacote declara. Os pacotes sem checksum próprio têm um manifesto fixado em `registers/governance/cko-package-manifest.v1.json`.
-
-**`check-contract-coverage`** exige que toda entidade tenha contrato e que todo contrato cite entidade real. Ele não aceita o próprio artefato gerado como consumidor.
+`check-generated-fresh` compara o artefato gerado com o código.
+`check-cko-packages` confere os bytes dos pacotes CKO com o hash declarado.
+`check-contract-coverage` exige entidade para contrato e contrato para entidade.
+Nenhum dos três, sozinho, autoriza publicação.
 
 ## Ao commitar
 
-O git conta a **mudança**; os `registers/` contam a **decisão**. Os dois são necessários — então o commit aponta para o register:
-
-```
-feat(ferramentas): Exames Laboratoriais com 149 exames da base publicada
-
-Traz a base real (149 exames, 21 categorias) extraida da pagina do site,
-com faixa geral e faixa por sexo.
-
-Candidata: fica fora do indice ate a homologacao humana. 7 HOLDs declarados.
-
-Refs: UTC-024, UTC-028, UTC-053, UTC-056
-```
-
-## Regras que não se negociam
-
-- **Login e assinatura continuam desligados.** `VITE_AUTH_ENABLED=false`. Não religar sem autorização explícita.
-- **O banco local está ligado.** Sem `DATABASE_URL`, o runtime abre o PostgreSQL embutido e aplica `migrations/`. O remoto não abre sozinho. Documentos antigos que ainda dizem `DB_ENABLED = false` descrevem o backup público, não este runtime.
-- **Conteúdo clínico não se inventa.** Se não tem fonte declarada, fica como candidata fora do índice.
-- **A Aldrete é candidata.** Sete HOLDs, fora do sitemap, com `noindex`.
-- **`md_gate` está fechado.** Nada vai a `RELEASED` até ele abrir.
-
-## Estado da auditoria 2026-10-23
-
-Consulte `docs/AUDITORIA-RELEASE-2026-10-23.md` antes de publicar. Este ZIP possui branch local `dev/bibliotecas` e `origin` apontado exclusivamente ao novo workspace privado. O novo remoto deve continuar vazio no momento da importacao. O script bloqueia push se ja houver alguma branch no destino.
-
-`vercel.json` prepara `npm run build:spa`, mas o build completo e os testes E2E ainda precisam ser reproduzidos no ambiente de CI. Nao confunda arquivos HTML do mesmo shell com SEO prerenderizado por rota. Login e banco permanecem desabilitados por politica; conferir tambem as variaveis do runtime remoto.
+O commit registra a mudança. O register registra a decisão. Os dois não se
+substituem. Não inventar contagem de teste nem de migration no texto do commit.

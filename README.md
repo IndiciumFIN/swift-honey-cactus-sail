@@ -1,54 +1,42 @@
 # Calculadoras de Enfermagem
 
-Este repositório é um workspace de publicação e auditoria para a base pública de conteúdo clínico e materiais educacionais da família "Calculadoras de Enfermagem".
+Repositório: `IndiciumFIN/swift-honey-cactus-sail`.
 
-Ele reúne:
-- a aplicação web e roteamento principal em `src/`
-- os contratos e invariantes gerados em `contracts/`
-- os registros e evidências de decisões em `registers/`
-- as auditorias e artefatos de execução em `audit/`, `audit-run/` e `audit-evidence/`
-- os gates e validações em `scripts/`
+Workspace de publicação e auditoria da base pública de conteúdo clínico e
+material educacional. Não é o sandbox genérico de aplicativos, embora o preview
+local use `.grok/references/preview-contract.md`. A autoridade do produto está em
+`AGENTS.project.md`.
 
-## Visão geral
+## O que este repositório reúne
 
-O objetivo deste projeto é manter uma base pública, auditável e governada para publicação de conteúdo e ferramentas educacionais, sem promover material clínico sem evidência e sem acionar infra de produção por padrão.
+- aplicação e rotas em `src/`
+- contratos em `contracts/`
+- registros em `registers/`
+- evidência em `audit/`, `audit-run/` e `audit-evidence/`
+- gates em `scripts/`
 
-Este workspace opera com política explícita:
-- autenticação desligada por padrão (`VITE_AUTH_ENABLED=false`)
-- banco local embutido ligado. O remoto só abre se `DATABASE_URL` existir. Não há `DB_ENABLED = false` neste runtime
-- conteúdo clínico fora do índice até ter fonte e validação humanas
-- `md_gate` fechado para publicação/"release" formal
+## Política em vigor
 
-## Onde começar
+- Autenticação desligada, salvo `VITE_AUTH_ENABLED=true`.
+- Sem `DATABASE_URL`, o banco é o PostgreSQL embutido. Com a variável, é o remoto.
+- Conteúdo clínico sem fonte e sem validação humana fica fora do índice.
+- `md_gate` fechado. Verde de gate não é release nem homologação clínica.
 
-- `COMO-USAR.md` — guia operacional e fluxo de uso do repositório
-- `README.md` — visão geral e contexto do projeto
-- `docs/PENDENCIAS.md` — pendências e itens em aberto
+## Onde ler
 
-## Verificação e gates
+- `COMO-USAR.md` — procedimento atual
+- `AGENTS.project.md` — identidade e invariantes
+- `.grok/references/preview-contract.md` — contrato do preview
+- `docs/PENDENCIAS.md` — pendências medidas
 
-Os gates e auditorias locais devem ser executados antes de qualquer publicação ou promoção:
+## Antes de publicar
 
 ```bash
 npm ci
 npm run typecheck
 npm test
-npm run build:spa
+npm run build
 ```
 
-Os pontos relevantes incluem:
-- `check-generated-fresh` para garantir contratos gerados em sincronia com o código
-- `check-cko-packages` para verificar integridade de pacotes CKO
-- `check-contract-coverage` para garantir cobertura completa de contratos e entidades
-
-## Segurança e política
-
-- O backup público não deve telegravar autenticação, banco ou infra de produção em modo padrão.
-- Qualquer reativação de autenticação ou banco precisa ser uma decisão explícita de produto e governança.
-- Conteúdo sem fonte validada fica em estado de candidato e foi removido do índice até revisão humana.
-
-## Observações importantes
-
-Este é um workspace de auditoria e publicação controlada, não um app final de produção homogênea. A intenção aqui é manter a cadeia de evidência, os contratos e a integridade do material em evolução, com a política de backup pública preservada.
-
-Para detalhes de uso e execução, consulte `COMO-USAR.md`.
+Estes comandos não estão declarados como executados por este arquivo.
+O install de deploy usa `npm ci --omit=dev`, não `npm install`.

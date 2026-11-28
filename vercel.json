@@ -1,5 +1,5 @@
 {
   "framework": null,
   "buildCommand": "npm run build",
-  "installCommand": "npm install --omit=dev --no-audit --no-fund"
+  "installCommand": "npm ci --omit=dev --no-audit --no-fund"
 }

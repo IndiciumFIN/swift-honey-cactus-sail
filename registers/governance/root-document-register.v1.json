@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "root-document-register",
+  "version": "1.0.0",
+  "status": "DRAFT_FOR_GOVERNED_REVIEW",
+  "asOf": "2026-11-28",
+  "repository": "IndiciumFIN/swift-honey-cactus-sail",
+  "scope": "arquivos regulares na raiz; diretórios não entram",
+  "kernelAdmission": false,
+  "rule": "Arquivo novo na raiz, arquivo registrado ausente ou byte diferente do sha256 reprova o gate. Atualizar este registro e a versão é o único desbloqueio.",
+  "denied": [
+    "PENDENCIAS.md",
+    "ANALISE-PENDENCIAS.md",
+    "MANIFESTO-backup.md"
+  ],
+  "files": [
+    {
+      "path": ".env.example",
+      "role": "exemplo de ambiente, sem segredo",
+      "bytes": 887,
+      "sha256": "662b3e0c1b9a9152e68ae820ae7db14ad5991c08c59a4d535be327b6fe0fa017"
+    },
+    {
+      "path": ".gitattributes",
+      "role": "regra de diff do snapshot transversal",
+      "bytes": 193,
+      "sha256": "3f8b996d480eb087d8339904fda5419568c694ef931924cc02a226332f0c38b7"
+    },
+    {
+      "path": ".github_repo",
+      "role": "identidade do remoto",
+      "bytes": 36,
+      "sha256": "37137d09675ce4e41767603b259bae4cc70d107bd75a0e241ddf5756286b7eca"
+    },
+    {
+      "path": ".gitignore",
+      "role": "exclusão de versão",
+      "bytes": 268,
+      "sha256": "12c077bfd66ba9b49a7f3a3e3e252b5b906ac0bdb1fc6e1e897ea998ef10ada0"
+    },
+    {
+      "path": ".node_modules.lock",
+      "role": "marcador vazio, ainda não dispensado",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".nvmrc",
+      "role": "piso do Node para desenvolvimento",
+      "bytes": 8,
+      "sha256": "ccb4022e91abb8575a29d306d7aff041f578bb86eb1180d69475bb86a5c4512c"
+    },
+    {
+      "path": ".prettierrc",
+      "role": "formato",
+      "bytes": 90,
+      "sha256": "d5f90f76c5b68ce7be5ba077813f97e1983511b8c314764537345a538c1261f4"
+    },
+    {
+      "path": ".project_id",
+      "role": "identificador de projeto, não é segredo",
+      "bytes": 36,
+      "sha256": "d8cd68c85385473d8fe597d9c6922a5a0a909025f84ee4b7ab83f363aa04c9be"
+    },
+    {
+      "path": ".squawk.toml",
+      "role": "lint de migration",
+      "bytes": 281,
+      "sha256": "5446c41c11b816c56294d6436915b5051e4d1ceb432829dd0fa96f716560fdf9"
+    },
+    {
+      "path": ".tbls.yml",
+      "role": "visão de catálogo, não é o dicionário",
+      "bytes": 1870,
+      "sha256": "d32c119cc1fc246d9a34c8d78b29d216c4017b3d9de222cda0a85c5b41969034"
+    },
+    {
+      "path": ".vercelignore",
+      "role": "exclusão do upload",
+      "bytes": 1010,
+      "sha256": "c5662b6996b8982f6a3f345ac4d9202fd310c2313175b48fc4eda1642b666d15"
+    },
+    {
+      "path": "AGENTS.md",
+      "role": "ponteiro de autoridade",
+      "bytes": 368,
+      "sha256": "1f3656284373aa32049ac736d89950e335363a8b2dad4e8f23e4ca6199dc6259"
+    },
+    {
+      "path": "AGENTS.project.md",
+      "role": "autoridade do produto",
+      "bytes": 5365,
+      "sha256": "5177b14b309087e7c9521fa6077b6d2a510ccd888046728e2657d34e24a53592"
+    },
+    {
+      "path": "COMO-USAR.md",
+      "role": "procedimento",
+      "bytes": 2088,
+      "sha256": "60af58a3c7484bf33fdad08b73e4e1a74937b2ca82a26fd469a68cb0c47d7fbf"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "role": "lint do aplicativo",
+      "bytes": 1366,
+      "sha256": "8fe2020d02cfeaa04ff2858a06055208d99c80368b673e4482bf5eaf38ae4871"
+    },
+    {
+      "path": "package-lock.json",
+      "role": "integridade das dependências",
+      "bytes": 268529,
+      "sha256": "8f3808a58cba601529e5cc4214e6bc1f68521d2b231460e0688e31104350a228"
+    },
+    {
+      "path": "package.json",
+      "role": "identidade do pacote e scripts",
+      "bytes": 4508,
+      "sha256": "d889b1598f9617919c9fc64ca0a65ade58f0c8ebff9eb5257d85319d0a3858fe"
+    },
+    {
+      "path": "README.md",
+      "role": "visão",
+      "bytes": 1320,
+      "sha256": "f9850e5685f213479b0388170b70188d549cc0f43849b2c553617372c95472ca"
+    },
+    {
+      "path": "startup.sh",
+      "role": "retomada do preview",
+      "bytes": 244,
+      "sha256": "4d9da38a12fa8559318216ad7760c7cad0bcb16329d2fa2bd348a83f25c83781"
+    },
+    {
+      "path": "tsconfig.json",
+      "role": "recorte do typecheck",
+      "bytes": 830,
+      "sha256": "7cabea1b91e8809f234f192e9a665e14240d5482e4f789feef7183a29d909cc0"
+    },
+    {
+      "path": "vercel.json",
+      "role": "install e build do deploy",
+      "bytes": 121,
+      "sha256": "0327ac4bfc9fe364ad5c720129f84004e265b3550a440dada1883a0340cacb15"
+    },
+    {
+      "path": "vite.config.ts",
+      "role": "adaptador de preview e build",
+      "bytes": 7854,
+      "sha256": "15edde39989def3dec77a374a6be8607de6dda11320e71d07072eb4112f60a50"
+    },
+    {
+      "path": "WORKSPACE.md",
+      "role": "destino de escrita vigente",
+      "bytes": 668,
+      "sha256": "6273aae54459749442301a950b89244008af28377e9600ec630200ff0969c855"
+    }
+  ]
+}

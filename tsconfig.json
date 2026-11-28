@@ -12,8 +12,9 @@
     "strict": true,
     "isolatedModules": true,
     "skipLibCheck": true,
-    // `src/lib/db.ts` imports scripts/migration-plan.mjs; checkJs types the
-    // implementation itself instead of a hand-written declaration beside it.
+    // Inclui só src e server. scripts/, tools/, tests/ e o acervo ficam de fora,
+    // salvo o que src importa. db.ts importa scripts/migration-plan.mjs; checkJs
+    // tipa essa implementação em vez de um declaration ao lado.
     "allowJs": true,
     "checkJs": true,
     "resolveJsonModule": true,

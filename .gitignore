@@ -10,6 +10,8 @@ coverage
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 *.log
 *.zip
 .DS_Store

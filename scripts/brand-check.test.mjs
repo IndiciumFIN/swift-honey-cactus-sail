@@ -306,9 +306,10 @@ test("cli: a non-game with a compliant card passes", () => {
 const readDoc = (rel) => readFileSync(join(TEMPLATE_ROOT, rel), "utf8");
 const PORTABLE_OG_CONTRACT = "docs/governance/og-brand-handoff-contract.v1.md";
 const PLATFORM_OG_SKILL = ".grok/skills/og/SKILL.md";
+const PREVIEW_CONTRACT = ".grok/references/preview-contract.md";
 const portableAndPlatformDocs = (includeAgents = false) => [
   PORTABLE_OG_CONTRACT,
-  ...(includeAgents ? ["AGENTS.md"] : []),
+  ...(includeAgents ? [PREVIEW_CONTRACT] : []),
   ...(existsSync(join(TEMPLATE_ROOT, PLATFORM_OG_SKILL)) ? [PLATFORM_OG_SKILL] : []),
 ];
 
@@ -333,7 +334,7 @@ const PROHIBITION_SECTIONS = [
     until: /\n## /,
   },
   {
-    rel: "AGENTS.md",
+    rel: PREVIEW_CONTRACT,
     label: "execution loop step 6",
     from: "6. **Brand-asset pass",
     until: /\n7\. /,
