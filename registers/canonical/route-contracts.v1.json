@@ -226,25 +226,41 @@
       "path": "/bolsas",
       "role": "public",
       "surface": "page",
-      "templateKind": "area"
+      "templateKind": null,
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "oportunidades"
+      }
     },
     "calculadoras-trabalhistas.tsx": {
       "path": "/calculadoras-trabalhistas",
       "role": "public",
       "surface": "page",
-      "templateKind": "area"
+      "templateKind": null,
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "vida-profissional"
+      }
     },
     "concurso.tsx": {
       "path": "/concurso",
       "role": "public",
       "surface": "page",
-      "templateKind": "area"
+      "templateKind": null,
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "documentos"
+      }
     },
     "concursos.tsx": {
       "path": "/concursos",
       "role": "public",
       "surface": "page",
-      "templateKind": "area"
+      "templateKind": null,
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "oportunidades"
+      }
     },
     "curiosidades.tsx": {
       "path": "/curiosidades",
@@ -256,7 +272,11 @@
       "path": "/cursos-sus",
       "role": "public",
       "surface": "page",
-      "templateKind": "area"
+      "templateKind": null,
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "aprendizagem"
+      }
     },
     "doencas-compulsorias.tsx": {
       "path": "/doencas-compulsorias",
@@ -268,7 +288,11 @@
       "path": "/estudo",
       "role": "public",
       "surface": "page",
-      "templateKind": "area"
+      "templateKind": null,
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "estudo"
+      }
     },
     "exames-laboratoriais.tsx": {
       "path": "/exames-laboratoriais",
@@ -280,7 +304,11 @@
       "path": "/ferramentas-pesquisa",
       "role": "public",
       "surface": "page",
-      "templateKind": "area"
+      "templateKind": null,
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "pesquisa"
+      }
     },
     "forum.tsx": {
       "path": "/forum",
@@ -304,25 +332,69 @@
       "path": "/oportunidades",
       "role": "public",
       "surface": "page",
-      "templateKind": "area"
+      "templateKind": null,
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "oportunidades"
+      }
     },
     "residencias.tsx": {
       "path": "/residencias",
       "role": "public",
       "surface": "page",
-      "templateKind": "area"
+      "templateKind": null,
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "oportunidades"
+      }
     },
     "sbar.tsx": {
       "path": "/sbar",
       "role": "public",
       "surface": "page",
-      "templateKind": "area"
+      "templateKind": null,
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "sbar"
+      }
     },
     "vagas.tsx": {
       "path": "/vagas",
       "role": "public",
       "surface": "page",
+      "templateKind": null,
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "oportunidades"
+      }
+    },
+    "acervo.$hub.tsx": {
+      "path": "/acervo/$hub",
+      "role": "public",
+      "surface": "page",
+      "templateKind": null,
+      "redirectTargets": [
+        "/bibliotecas",
+        "/recursos/$hub"
+      ]
+    },
+    "carreira.tsx": {
+      "path": "/carreira",
+      "role": "public",
+      "surface": "page",
       "templateKind": "area"
+    },
+    "recursos.$hub.tsx": {
+      "path": "/recursos/$hub",
+      "role": "public",
+      "surface": "page",
+      "templateKind": "secao"
+    },
+    "recursos.index.tsx": {
+      "path": "/recursos/",
+      "role": "public",
+      "surface": "page",
+      "templateKind": "secao"
     }
   }
 }

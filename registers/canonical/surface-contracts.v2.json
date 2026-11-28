@@ -391,45 +391,56 @@
       "assertion": "static-import-presence"
     },
     "bolsas.tsx": {
-      "kind": "page",
+      "kind": "redirect",
       "role": "public",
-      "templateKind": "area",
+      "templateKind": null,
       "requiredImports": [
-        "@/components/article/article-page",
-        "@/components/site/shell"
+        "@tanstack/react-router"
       ],
-      "assertion": "static-import-presence"
+      "assertion": "static-import-presence",
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "oportunidades"
+      }
     },
     "calculadoras-trabalhistas.tsx": {
-      "kind": "page",
+      "kind": "redirect",
       "role": "public",
-      "templateKind": "area",
+      "templateKind": null,
       "requiredImports": [
-        "@/components/article/article-page",
-        "@/components/site/shell"
+        "@tanstack/react-router"
       ],
-      "assertion": "static-import-presence"
+      "assertion": "static-import-presence",
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "vida-profissional"
+      }
     },
     "concurso.tsx": {
-      "kind": "page",
+      "kind": "redirect",
       "role": "public",
-      "templateKind": "area",
+      "templateKind": null,
       "requiredImports": [
-        "@/components/article/article-page",
-        "@/components/site/shell",
-        "@/components/career/curriculum-editor"
+        "@tanstack/react-router"
       ],
-      "assertion": "static-import-presence"
+      "assertion": "static-import-presence",
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "documentos"
+      }
     },
     "concursos.tsx": {
-      "kind": "page",
+      "kind": "redirect",
       "role": "public",
-      "templateKind": "area",
+      "templateKind": null,
       "requiredImports": [
-        "@/components/article/article-page",
-        "@/components/site/shell"
+        "@tanstack/react-router"
       ],
-      "assertion": "static-import-presence"
+      "assertion": "static-import-presence",
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "oportunidades"
+      }
     },
     "curiosidades.tsx": {
       "kind": "page",
@@ -444,14 +455,17 @@
       "assertion": "static-import-presence"
     },
     "cursos-sus.tsx": {
-      "kind": "page",
+      "kind": "redirect",
       "role": "public",
-      "templateKind": "area",
+      "templateKind": null,
       "requiredImports": [
-        "@/components/article/article-page",
-        "@/components/site/shell"
+        "@tanstack/react-router"
       ],
-      "assertion": "static-import-presence"
+      "assertion": "static-import-presence",
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "aprendizagem"
+      }
     },
     "doencas-compulsorias.tsx": {
       "kind": "page",
@@ -465,18 +479,17 @@
       "assertion": "static-import-presence"
     },
     "estudo.tsx": {
-      "kind": "page",
+      "kind": "redirect",
       "role": "public",
-      "templateKind": "area",
+      "templateKind": null,
       "requiredImports": [
-        "@/components/article/article-page",
-        "@/components/site/shell",
-        "@/components/education/quizzes-panel",
-        "@/components/education/flashcards-panel",
-        "@/components/education/simulados-panel",
-        "@/lib/education/store"
+        "@tanstack/react-router"
       ],
-      "assertion": "static-import-presence"
+      "assertion": "static-import-presence",
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "estudo"
+      }
     },
     "exames-laboratoriais.tsx": {
       "kind": "page",
@@ -490,18 +503,17 @@
       "assertion": "static-import-presence"
     },
     "ferramentas-pesquisa.tsx": {
-      "kind": "page",
+      "kind": "redirect",
       "role": "public",
-      "templateKind": "area",
+      "templateKind": null,
       "requiredImports": [
-        "@/components/article/article-page",
-        "@/components/site/shell",
-        "@/components/research/sources-panel",
-        "@/components/research/references-panel",
-        "@/components/research/pico-panel",
-        "@/lib/research/store"
+        "@tanstack/react-router"
       ],
-      "assertion": "static-import-presence"
+      "assertion": "static-import-presence",
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "pesquisa"
+      }
     },
     "forum.tsx": {
       "kind": "page",
@@ -537,44 +549,130 @@
       "assertion": "static-import-presence"
     },
     "oportunidades.tsx": {
-      "kind": "page",
+      "kind": "redirect",
       "role": "public",
-      "templateKind": "area",
+      "templateKind": null,
       "requiredImports": [
-        "@/components/article/article-page",
-        "@/components/site/shell"
+        "@tanstack/react-router"
       ],
-      "assertion": "static-import-presence"
+      "assertion": "static-import-presence",
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "oportunidades"
+      }
     },
     "residencias.tsx": {
-      "kind": "page",
+      "kind": "redirect",
       "role": "public",
-      "templateKind": "area",
+      "templateKind": null,
       "requiredImports": [
-        "@/components/article/article-page",
-        "@/components/site/shell"
+        "@tanstack/react-router"
       ],
-      "assertion": "static-import-presence"
+      "assertion": "static-import-presence",
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "oportunidades"
+      }
     },
     "sbar.tsx": {
-      "kind": "page",
+      "kind": "redirect",
       "role": "public",
-      "templateKind": "area",
+      "templateKind": null,
       "requiredImports": [
-        "@/components/article/article-page",
-        "@/components/site/shell",
-        "@/components/sbar/sbar-editor"
+        "@tanstack/react-router"
       ],
-      "assertion": "static-import-presence"
+      "assertion": "static-import-presence",
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "sbar"
+      }
     },
     "vagas.tsx": {
-      "kind": "page",
+      "kind": "redirect",
       "role": "public",
+      "templateKind": null,
+      "requiredImports": [
+        "@tanstack/react-router"
+      ],
+      "assertion": "static-import-presence",
+      "redirectTarget": {
+        "to": "/carreira",
+        "hash": "oportunidades"
+      }
+    },
+    "acervo.$hub.tsx": {
+      "kind": "redirect",
+      "templateKind": null,
+      "requiredImports": [
+        "@tanstack/react-router",
+        "@/lib/acervo-hubs"
+      ],
+      "redirectTargets": [
+        "/bibliotecas",
+        "/recursos/$hub"
+      ],
+      "role": "public",
+      "assertion": "static-import-presence"
+    },
+    "carreira.tsx": {
+      "kind": "page",
       "templateKind": "area",
       "requiredImports": [
-        "@/components/article/article-page",
+        "@/components/career/career-hub",
         "@/components/site/shell"
       ],
+      "dependencyImports": {
+        "src/components/career/career-hub.tsx": [
+          "@/components/career/curriculum-editor",
+          "@/components/education/study-desk",
+          "@/components/research/research-desk",
+          "@/components/sbar/sbar-editor",
+          "@/lib/career.functions"
+        ],
+        "src/components/education/study-desk.tsx": [
+          "@/components/education/quizzes-panel",
+          "@/components/education/flashcards-panel",
+          "@/components/education/simulados-panel",
+          "@/lib/education/store"
+        ],
+        "src/components/research/research-desk.tsx": [
+          "@/components/research/sources-panel",
+          "@/components/research/references-panel",
+          "@/components/research/pico-panel",
+          "@/lib/research/store"
+        ]
+      },
+      "role": "public",
+      "assertion": "static-import-presence"
+    },
+    "recursos.$hub.tsx": {
+      "kind": "page",
+      "templateKind": "secao",
+      "requiredImports": [
+        "@/components/site/shell",
+        "@/components/site/acervo-hub",
+        "@/lib/acervo-hubs"
+      ],
+      "dependencyImports": {
+        "src/components/site/acervo-hub.tsx": [
+          "@/components/article/article-page",
+          "@/components/templates/library-shelves",
+          "@/components/site/related-content",
+          "@/lib/acervo-hubs"
+        ]
+      },
+      "role": "public",
+      "assertion": "static-import-presence"
+    },
+    "recursos.index.tsx": {
+      "kind": "page",
+      "templateKind": "secao",
+      "requiredImports": [
+        "@/components/site/shell",
+        "@/components/article/article-page",
+        "@/lib/acervo-hubs"
+      ],
+      "role": "public",
       "assertion": "static-import-presence"
     }
   }

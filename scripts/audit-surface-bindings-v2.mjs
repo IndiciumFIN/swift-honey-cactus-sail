@@ -10,12 +10,30 @@ function filesAt(dir, prefix='') {
 }
 const actual=filesAt(directory).sort(); const expected=Object.keys(reg.entries).sort();
 const findings=[]; const records=[];
+const importedModules = body => [...body.matchAll(/from\s+['"]([^'"]+)['"]|^\s*import\s+['"]([^'"]+)['"]/gm)].map(m=>m[1]??m[2]);
+for(const file of Object.keys(routeReg.routes)) if(!reg.entries[file]) findings.push({id:'ROUTE_CONTRACT_WITHOUT_SURFACE',route:file});
 for(const x of actual) if(!reg.entries[x]) findings.push({id:'UNKNOWN_ROUTE',route:x});
 for(const x of expected) if(!actual.includes(x)) findings.push({id:'MISSING_ROUTE',route:x});
 for(const file of expected.filter(x=>actual.includes(x))){
  const spec=reg.entries[file], body=readFileSync(resolve(directory,file),'utf8');
- const imports=[...body.matchAll(/from\s+['"]([^'"]+)['"]|^\s*import\s+['"]([^'"]+)['"]/gm)].map(m=>m[1]??m[2]);
+ const imports=importedModules(body);
  const missing=spec.requiredImports.filter(x=>!imports.includes(x));
+ if(spec.redirectTarget){
+   const {to,hash}=spec.redirectTarget;
+   const actualTargets=[...body.matchAll(/redirect\(\{\s*to:\s*["']([^"']+)["'],\s*hash:\s*["']([^"']+)["']\s*\}\)/g)].map(m=>({to:m[1],hash:m[2]}));
+   if(actualTargets.length!==1||actualTargets[0].to!==to||actualTargets[0].hash!==hash||JSON.stringify(spec.redirectTarget)!==JSON.stringify(routeReg.routes[file]?.redirectTarget)||!Object.values(routeReg.routes).some(r=>r.path===to)) findings.push({id:'REDIRECT_TARGET_MISMATCH',route:file});
+ }
+ if(spec.redirectTargets){
+   const targets=[...new Set([...body.matchAll(/redirect\(\{\s*to:\s*["']([^"']+)["']/g)].map(m=>m[1]))].sort();
+   const declared=[...spec.redirectTargets].sort();
+   if(JSON.stringify(targets)!==JSON.stringify(declared)||JSON.stringify(declared)!==JSON.stringify([...(routeReg.routes[file]?.redirectTargets??[])].sort())||declared.some(to=>!Object.values(routeReg.routes).some(r=>r.path===to||r.path===to+'/'))) findings.push({id:'REDIRECT_TARGET_MISMATCH',route:file});
+ }
+ for(const [dependency,required] of Object.entries(spec.dependencyImports??{})){
+   if(!/^src\/[A-Za-z0-9_./-]+\.(ts|tsx)$/.test(dependency)||dependency.split('/').includes('..')) {findings.push({id:'INVALID_DEPENDENCY_PATH',route:file});continue;}
+   let deps;
+   try {deps=importedModules(readFileSync(resolve(root,dependency),'utf8'));} catch {findings.push({id:'MISSING_DEPENDENCY',route:file,dependency});continue;}
+   for(const imp of required) if(!deps.includes(imp)) findings.push({id:'MISSING_DEPENDENCY_IMPORT',route:file,dependency,import:imp});
+ }
  for(const x of missing) findings.push({id:'MISSING_REQUIRED_IMPORT',route:file,import:x});
  if(spec.kind==='endpoint'&&spec.templateKind!==null)findings.push({id:'ENDPOINT_VISUAL_TEMPLATE',route:file});
  if(spec.role!==routeReg.routes[file]?.role || spec.templateKind!==routeReg.routes[file]?.templateKind)findings.push({id:'CONTRACT_DISAGREEMENT',route:file});

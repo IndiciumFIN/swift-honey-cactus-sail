@@ -10,6 +10,7 @@ const cases = [
   ['publication-structure', ['scripts/check-local-publication.mjs']],
   ['publication-behavior', ['--experimental-strip-types','scripts/test-local-publication.mjs']],
   ['surface-bindings', ['scripts/audit-surface-bindings-v2.mjs']],
+  ['surface-bindings-negative', ['scripts/test-surface-bindings-v2.mjs']],
   ['header-p0', ['scripts/test-header-p0.mjs']],
   ['mobile-focus', ['scripts/test-mobile-focus.mjs']],
   ['header-contracts', ['scripts/test-header-contracts.mjs']],

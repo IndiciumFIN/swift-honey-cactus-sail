@@ -26,6 +26,12 @@ try {
     throw Error('FAIL-OPEN: unknown route was accepted');
   }
   console.log('PASS: unregistered route blocked');
+  const redirect=JSON.parse(old);
+  redirect.entries['sbar.tsx'].redirectTarget.hash='wrong';
+  writeFileSync(contract, JSON.stringify(redirect));
+  const negativeTarget=spawnSync(process.execPath,['scripts/audit-surface-bindings-v2.mjs'],{cwd:root,encoding:'utf8'});
+  if(negativeTarget.status===0||!negativeTarget.stderr.includes('REDIRECT_TARGET_MISMATCH')) throw Error('FAIL-OPEN: incorrect redirect accepted');
+  console.log('PASS: wrong redirect target blocked');
 } finally {
   writeFileSync(contract, old);
   const replay = spawnSync(process.execPath, ['scripts/audit-surface-bindings-v2.mjs'], {
