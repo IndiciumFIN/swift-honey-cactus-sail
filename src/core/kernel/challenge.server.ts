@@ -39,8 +39,16 @@ export async function issuePolicyChallenge(sql: Query, input: Omit<ScopedPolicyC
   return {context,issuedAt,expiresAt};
 }
 
+type OpaCorrelation = {opaDecisionId:string;contextSha256:string};
+
 export async function consumePolicyChallenge(sql: Query, signed: DetachedEvidenceSignature,
   expected: ScopedPolicyContext): Promise<ChallengeResult> {
+  return recordChallenge(sql,signed,expected,null);
+}
+
+/** Only the candidate orchestrator may attach OPA correlation. */
+async function recordChallenge(sql: Query, signed: DetachedEvidenceSignature,
+  expected: ScopedPolicyContext, correlation: OpaCorrelation | null): Promise<ChallengeResult> {
   // Snapshot both objects before async persistence so mutable caller objects
   // cannot change after verification. This is not an authentication boundary.
   let context: ScopedPolicyContext, evidence: DetachedEvidenceSignature;
@@ -51,6 +59,10 @@ export async function consumePolicyChallenge(sql: Query, signed: DetachedEvidenc
     if(!verifyScopedPolicyEvidence(evidence,context,key.pem))
       return {outcome:"hold",reason:"challenge-signature-invalid"};
     const digest=scopedPolicySha256(context);
+    const opa=correlation===null?null:structuredClone(correlation);
+    if(opa && (typeof opa.opaDecisionId!=="string" || !opa.opaDecisionId.trim() ||
+        opa.opaDecisionId!==opa.opaDecisionId.trim() || opa.opaDecisionId.length>256 ||
+        opa.contextSha256!==digest))return {outcome:"hold",reason:"opa-correlation-invalid"};
     const rows=await sql.query<{nonce:string}>(`
       with trusted_key as (
         select key_id from kernel_trusted_key
@@ -60,8 +72,8 @@ export async function consumePolicyChallenge(sql: Query, signed: DetachedEvidenc
           and valid_until>statement_timestamp()
         for share
       )
-      insert into kernel_policy_challenge_event (nonce,kind,actor_id,envelope_sha256,signature_base64,envelope)
-      select c.nonce,'consumed',$5,$6,$7,$8::jsonb
+      insert into kernel_policy_challenge_event (nonce,kind,actor_id,envelope_sha256,signature_base64,envelope,opa_decision_id,opa_context_sha256)
+      select c.nonce,'consumed',$5,$6,$7,$8::jsonb,$16::text,$17::text
       from kernel_policy_challenge c join kernel_order o on o.id=c.order_id join trusted_key k on k.key_id=c.key_id
       where c.nonce=$1 and c.order_id=$2 and c.decision_id=$3 and c.context_sha256=$4 and c.key_id=$9
         and o.owner_id=c.owner_id and o.approver_id=c.approver_id
@@ -72,7 +84,7 @@ export async function consumePolicyChallenge(sql: Query, signed: DetachedEvidenc
       on conflict (nonce) do nothing returning nonce`,
       [context.nonce,context.workOrderId,context.decisionId,digest,context.actorId,
        evidence.sha256,evidence.signatureBase64,JSON.stringify(evidence.envelope),context.keyId,
-       evidence.envelope.issuedAt,evidence.envelope.expiresAt,context.policyBundleId,context.policyBundleSha256,context.environment,key.fingerprint]);
+       evidence.envelope.issuedAt,evidence.envelope.expiresAt,context.policyBundleId,context.policyBundleSha256,context.environment,key.fingerprint,opa?.opaDecisionId??null,opa?.contextSha256??null]);
     return rows.length===1 ? {outcome:"recorded-candidate"} : {outcome:"hold",reason:"challenge-unavailable"};
   } catch {return {outcome:"hold",reason:"challenge-verification-or-storage-error"};}
 }
@@ -89,9 +101,8 @@ export async function revokePolicyChallenge(sql: Query, nonce: string, actorId: 
 
 
 /** Candidate orchestration only. A server-owned evaluator is required, not a
- * caller allow flag. The native OPA decision ID is returned for correlation;
- * durable binding of that ID to the event is a separate pending migration.
- * consumePolicyChallenge remains a low-level candidate primitive.
+ * caller allow flag. Native OPA ID and digest are written atomically with
+ * the event. consumePolicyChallenge remains a low-level uncorrelated primitive.
  */
 export async function evaluateAndRecordOpaCandidate(sql: Query, signed: DetachedEvidenceSignature,
   expected: ScopedPolicyContext, evaluate: OpaCandidateEvaluator): Promise<ChallengeResult & {opaDecisionId?:string}> {
@@ -101,7 +112,7 @@ export async function evaluateAndRecordOpaCandidate(sql: Query, signed: Detached
     const decision=await evaluate(structuredClone(context));
     if(decision.allowed!==true||decision.contextSha256!==digest||!decision.opaDecisionId?.trim())
       return {outcome:"hold",reason:"opa-candidate-denied-or-unverified"};
-    const result=await consumePolicyChallenge(sql,evidence,context);
+    const result=await recordChallenge(sql,evidence,context,{opaDecisionId:decision.opaDecisionId,contextSha256:decision.contextSha256});
     return result.outcome==="recorded-candidate"?{...result,opaDecisionId:decision.opaDecisionId}:result;
   }catch{return {outcome:"hold",reason:"opa-candidate-evaluation-error"};}
 }

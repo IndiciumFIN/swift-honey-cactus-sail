@@ -7,6 +7,8 @@ on:
       - "contracts/cko-governance/opa/**"
       - "src/core/kernel/opa-candidate.server*"
       - "bin/opa"
+      - "scripts/check-opa-test-results.py"
+      - "src/core/kernel/challenge.server*"
       - "registers/governance/opa-binary.v1.json"
       - ".github/workflows/opa-candidate-validation.yml"
   push:
@@ -15,6 +17,8 @@ on:
       - "contracts/cko-governance/opa/**"
       - "src/core/kernel/opa-candidate.server*"
       - "bin/opa"
+      - "scripts/check-opa-test-results.py"
+      - "src/core/kernel/challenge.server*"
       - "registers/governance/opa-binary.v1.json"
       - ".github/workflows/opa-candidate-validation.yml"
   workflow_dispatch:
@@ -38,4 +42,11 @@ jobs:
       - name: Compile and test fail-closed OPA policies
         run: |
           bin/opa check contracts/cko-governance/opa
-          bin/opa test --fail-on-empty -v contracts/cko-governance/opa
+          bin/opa test --format=json contracts/cko-governance/opa > "$RUNNER_TEMP/opa-tests.json"
+          python3 scripts/check-opa-test-results.py "$RUNNER_TEMP/opa-tests.json"
+      - name: Verify population gate rejects empty and partial results
+        run: |
+          printf '[]' > "$RUNNER_TEMP/opa-empty.json"
+          if python3 scripts/check-opa-test-results.py "$RUNNER_TEMP/opa-empty.json"; then exit 1; fi
+          printf '[{"package":"data.cko.kernel_candidate_v2","name":"test_only"}]' > "$RUNNER_TEMP/opa-partial.json"
+          if python3 scripts/check-opa-test-results.py "$RUNNER_TEMP/opa-partial.json"; then exit 1; fi

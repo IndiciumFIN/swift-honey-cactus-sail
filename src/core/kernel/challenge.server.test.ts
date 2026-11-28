@@ -11,7 +11,7 @@ test("candidate challenge ledger: one terminal event, immutable history and no W
   const db=new PGlite();
   try {
     const base=new URL("../../../migrations/",import.meta.url);
-    for(const name of ["0006_governance.sql","0008_canonical.sql","0025_dictionary.sql","0026_control_plane.sql","0027_kernel_admission.sql","0028_order_policy_rules.sql","0056_kernel_independente.sql","0115_kernel_challenge.sql","0117_kernel_trusted_key.sql","0119_kernel_candidate_rbac.sql"])
+    for(const name of ["0006_governance.sql","0008_canonical.sql","0025_dictionary.sql","0026_control_plane.sql","0027_kernel_admission.sql","0028_order_policy_rules.sql","0056_kernel_independente.sql","0115_kernel_challenge.sql","0117_kernel_trusted_key.sql","0119_kernel_candidate_rbac.sql","0122_kernel_opa_correlation.sql"])
       await db.exec(await readFile(new URL(name,base),"utf8"));
     const sql={query:async<T=Record<string,unknown>>(text:string,params:unknown[]=[]) => (await db.query<T>(text,params)).rows};
     await db.exec("insert into kernel_order(id,title,owner_id,approver_id) values ('wo-challenge','candidate','maker','reviewer')");
@@ -104,6 +104,14 @@ test("candidate challenge ledger: one terminal event, immutable history and no W
     assert.equal(await asRole("ce_kernel_verifier",s=>resolveTrustedKey(s,roleInput)),null);
     const auditRows=await asRole("ce_kernel_auditor",s=>s.query("select * from kernel_policy_challenge_event"));
     assert.equal(auditRows.length,4);
+    const correlated=await db.query<{opa_decision_id:string;opa_context_sha256:string}>(
+      "select opa_decision_id,opa_context_sha256 from kernel_policy_challenge_event where nonce=$1",[roleChallenge.context.nonce]);
+    assert.deepEqual(correlated.rows,[{opa_decision_id:"test-native-id",opa_context_sha256:scopedPolicySha256(roleChallenge.context)}]);
+    assert.equal((await db.query<{n:number}>("select count(*)::int as n from kernel_policy_challenge_event where opa_decision_id is null")).rows[0].n,3);
+    await assert.rejects(db.query(`insert into kernel_policy_challenge_event
+      (nonce,kind,actor_id,envelope_sha256,signature_base64,envelope,opa_decision_id,opa_context_sha256)
+      values ($1,'consumed','service',$2,$3,$4::jsonb,'wrong-digest',$5)`,
+      [fresh.context.nonce,signed.sha256,signed.signatureBase64,JSON.stringify(signed.envelope),"0".repeat(64)]),/KERNEL_OPA_CONTEXT_MISMATCH/);
     await assert.rejects(asRole("ce_kernel_auditor",s=>s.query("delete from kernel_policy_challenge_event")),/permission denied|row-level security/);
     await assert.rejects(asRole("ce_kernel_verifier",s=>s.query("update kernel_order set status='admitida' where id='wo-challenge'")),/permission denied|row-level security/);
     const roles=await db.query<{rolname:string;rolcanlogin:boolean;rolsuper:boolean;rolbypassrls:boolean}>("select rolname,rolcanlogin,rolsuper,rolbypassrls from pg_roles where rolname in ('ce_kernel_provisioner','ce_kernel_verifier','ce_kernel_revoker','ce_kernel_auditor')");
@@ -115,7 +123,7 @@ test("candidate challenge ledger: one terminal event, immutable history and no W
     assert.deepEqual((await db.query<{kind:string}>("select kind from kernel_policy_challenge_event order by kind")).rows.map(x=>x.kind),["consumed","consumed","revoked","revoked"]);
     assert.equal((await db.query<{status:string}>("select status from kernel_order where id='wo-challenge'")).rows[0].status,"aberta");
     assert.equal((await db.query("select * from kernel_manifest")).rows.length,0);
-    assert.equal((await db.query<{n:number}>("select count(*)::int as n from schema_column where entity in ('kernel_policy_challenge','kernel_policy_challenge_event')")).rows[0].n,16);
+    assert.equal((await db.query<{n:number}>("select count(*)::int as n from schema_column where entity in ('kernel_policy_challenge','kernel_policy_challenge_event')")).rows[0].n,18);
     assert.equal((await db.query<{n:number}>("select count(*)::int as n from schema_column where entity='kernel_trusted_key'")).rows[0].n,14);
   } finally {await db.close();}
 });
