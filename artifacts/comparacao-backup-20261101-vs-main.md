@@ -34,7 +34,7 @@ Restaurar a anterior por cima apagaria a main. Também devolveria o `.env`.
 | `migrations` | 69 SQL | A anterior não tinha `migrations/` na raiz. Tinha 11 SQL dentro de `_archive/migrations` |
 | `contracts` | 737 | Os 116 da anterior foram para cá. O restante é contrato que a anterior não carregava na raiz |
 | `public` | 286 a mais | Catálogo de biblioteca, anatomia e seringas. Nenhum arquivo de `public` da anterior sumiu |
-| `registers`, `docs`, `audit-evidence` | 259 + 119 + 120 | Não estavam na raiz da anterior |
+| `registers`, `docs`, `audit/evidence` | 259 + 119 + 120 | Não estavam na raiz da anterior |
 | `src` novo | 293 | `components/admin` (22), `components/site` (19), `components/templates` (15), conteúdo e kernel |
 
 A sequência viva vai de `0001_auth.sql` a `0059_exam_intake.sql`, 59 arquivos. A anterior parava, no arquivo, em `0004_revisao_conteudo.sql`. Esse nome não existe mais: o `0004` atual é `0004_metamodel.sql`. Os SQL de 26/10 e os de vila e simulados continuam, agora em `migrations/candidates` e `migrations/candidate`, não em `_archive`.

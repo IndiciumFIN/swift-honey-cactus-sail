@@ -25,3 +25,7 @@ __pycache__/
 *.pyo
 docs/db
 artifacts/calculadoras-smart-bruto.dump
+artifacts/*.dump
+artifacts/*.sql.gz
+artifacts/*.tar.gz
+artifacts/*.gz

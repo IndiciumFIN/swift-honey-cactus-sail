@@ -23,6 +23,12 @@ backups
 intake/mirrors
 intake/objetos
 
+# Dumps, arquivo histórico e o binário OPA não entram no deploy.
+# bin/opa permanece no Git só para o gate de hash do workflow.
+/artifacts
+/_archive
+/bin/opa
+
 # Credenciais nunca sobem, mesmo com dotenv.
 .env
 .env.*
