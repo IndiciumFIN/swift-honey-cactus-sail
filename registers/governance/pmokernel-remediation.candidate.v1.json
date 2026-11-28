@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "b0c0553f81eddbbdde3f6b5d6c556ff9a3e2c11d",
+  "status": "CANDIDATE_HOLD",
+  "admission": false,
+  "execution": false,
+  "publication": false,
+  "remoteMigrationAuthorized": false,
+  "priorCI": {
+    "main": {
+      "runId": 46141875201,
+      "passed": 689,
+      "skipped": 8,
+      "failed": 0,
+      "result": "PASS"
+    },
+    "pgtap": {
+      "runId": 46141875149,
+      "result": "PASS"
+    },
+    "catalog": {
+      "runId": 46141875163,
+      "result": "PASS"
+    },
+    "squawk": {
+      "runId": 46141875158,
+      "result": "FAIL",
+      "groups": 7
+    }
+  },
+  "changes": [
+    {
+      "id": "A28-02",
+      "state": "CORRECTION_COMMITTED_TEST_PENDING",
+      "scope": "remote migrator preflight; no positive release admission"
+    },
+    {
+      "id": "A27-12",
+      "state": "CORRECTION_COMMITTED_TEST_PENDING",
+      "scope": "strict per-file pgTAP accounting"
+    },
+    {
+      "id": "A28-01",
+      "state": "CORRECTION_COMMITTED_TEST_PENDING",
+      "scope": "transaction per catalog migration; timeout measurement pending"
+    }
+  ],
+  "open": "No promotion of previous findings; all candidate gates pending; historical migration bytes and Squawk baseline preserved."
+}

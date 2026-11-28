@@ -45,7 +45,7 @@ export function pendingMigrations(paths, applied) {
     .filter(({ name }) => !done.has(name));
 }
 
-/** Historical DDL with unresolved Squawk findings must never be newly applied remotely.
+/** Historical DDL and the candidate release boundary must never be newly applied remotely.
  * Already recorded filenames are not replayed; this does not certify their bytes or safety.
  * @param {Iterable<string>} paths
  * @param {Iterable<string>} applied
@@ -53,6 +53,12 @@ export function pendingMigrations(paths, applied) {
  */
 export function assertRemoteMigrationPlanSafe(paths, applied) {
   const hold = new Set(["0102_acervo_menu.sql", "0103_acervo_hubs.sql"]);
-  const blocked = pendingMigrations(paths, applied).filter(({ name }) => hold.has(name));
-  if (blocked.length) throw new Error("REMOTE_MIGRATION_HOLD: " + blocked.map(({ name }) => name).join(", ") + "; reconcile deployment history and locking plan before remote application");
+  // 0115 is the first candidate Kernel ledger migration; all subsequent root
+  // migrations are unadmitted until a separately reviewed release mechanism exists.
+  // No environment-variable override or implicit admission from Git branch/status.
+  const blocked = pendingMigrations(paths, applied).filter(({ name }) => {
+    const match = /^(\d{4})_[a-zA-Z0-9_-]+\.sql$/.exec(name);
+    return hold.has(name) || !match || Number(match[1]) >= 115;
+  });
+  if (blocked.length) throw new Error("REMOTE_MIGRATION_HOLD: " + blocked.map(({ name }) => name).join(", ") + "; reconcile history, locking plan and explicit release admission before remote application");
 }

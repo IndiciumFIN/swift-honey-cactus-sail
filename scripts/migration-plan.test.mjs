@@ -125,3 +125,12 @@ test("remote migration preflight runs before ledger creation and transaction wri
   const check = code.indexOf("assertRemoteMigrationPlanSafe(entries, applied)");
   assert.ok(check >= 0 && check < code.indexOf("CREATE TABLE IF NOT EXISTS _migrations") && check < code.indexOf('client.query("BEGIN")'));
 });
+
+test("unadmitted candidate and future migrations block remote plan even with historical files recorded", () => {
+  const paths = ["0102_acervo_menu.sql", "0103_acervo_hubs.sql", "0111_validate_screen_dest.sql",
+    "0115_kernel_challenge.sql", "0130_kernel_manifest_version.sql", "0137_amarracao_candidate_29.sql", "9999_future.sql"];
+  assert.throws(() => assertRemoteMigrationPlanSafe(paths, paths.slice(0,3)), /REMOTE_MIGRATION_HOLD.*0115.*0130.*0137.*9999/);
+  assert.throws(() => assertRemoteMigrationPlanSafe(["unclassified.sql"], []), /REMOTE_MIGRATION_HOLD.*unclassified/);
+  assert.doesNotThrow(() => assertRemoteMigrationPlanSafe(paths, paths));
+  assert.equal(pendingMigrations(paths, paths.slice(0,3)).length,4, "local preview remains unaffected");
+});

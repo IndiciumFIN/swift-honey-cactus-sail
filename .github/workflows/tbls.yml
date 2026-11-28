@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           for file in $(ls migrations/*.sql | sort); do
             echo "$file"
-            psql "$TBLS_DSN" -v ON_ERROR_STOP=1 -f "$file"
+            psql "$TBLS_DSN" -v ON_ERROR_STOP=1 --single-transaction -f "$file"
           done
       - name: Install tbls 1.96.1
         run: |

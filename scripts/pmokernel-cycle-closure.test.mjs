@@ -4,17 +4,20 @@ import { readFileSync, realpathSync } from "node:fs";
 import { resolve, relative, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 const root=realpathSync(fileURLToPath(new URL("../",import.meta.url)));
 const c=JSON.parse(readFileSync(resolve(root,"registers/governance/pmokernel-cycle-closure.candidate.v1.json"),"utf8"));
 const audit=JSON.parse(readFileSync(resolve(root,"registers/governance/pmokernel-transversal-audit.candidate.v1.json"),"utf8"));
-test("closure pins exact source bytes and path containment",()=>{
+test("closure pins exact historical Git source bytes and path containment",()=>{
+ assert.match(c.baselineCommit,/^[a-f0-9]{40}$/);
+ assert.equal(execFileSync("git",["-C",root,"rev-parse",c.baselineCommit+"^{tree}"],{encoding:"utf8"}).trim(),c.baselineTree);
  assert.equal(c.baselinePins.length,46);
  const seen=new Set();
  for(const p of c.baselinePins){
   assert.ok(!seen.has(p.path));seen.add(p.path);
   const full=realpathSync(resolve(root,p.path)),rel=relative(root,full);
   assert.ok(rel&&rel!==".."&&!rel.startsWith("../")&&!rel.startsWith("..\\")&&!isAbsolute(rel));
-  const b=readFileSync(full);
+  const b=execFileSync("git",["-C",root,"show",c.baselineCommit+":"+p.path],{maxBuffer:32*1024*1024});
   assert.equal(b.length,p.bytes,p.path);
   assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),p.gitBlobSha1,p.path);
  }

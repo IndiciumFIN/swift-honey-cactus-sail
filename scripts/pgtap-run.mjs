@@ -4,7 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pgtap } from "@electric-sql/pglite-pgtap";
 import { openMigrated } from "./lib/migrated-pglite.mjs";
-import { tapFailures } from "./lib/pgtap-result.mjs";
+import { tapFileFailures } from "./lib/pgtap-result.mjs";
 
 const tests = (await readdir("pgtap")).filter((name) => name.endsWith(".sql")).sort();
 if (tests.length === 0) throw new Error("NO_PGTAP");
@@ -18,6 +18,7 @@ const { db, cached } = await openMigrated({
 console.log(`[pgtap] banco ${cached ? "reusado" : "gravado"}`);
 
 const lines = [];
+const failed = [];
 for (const name of tests) {
   await db.exec(`
     do $$
@@ -30,17 +31,20 @@ for (const name of tests) {
     end $$;
   `);
   const results = await db.exec(await readFile(join("pgtap", name), "utf8"));
+  const fileLines = [];
   for (const result of results) {
     for (const row of result.rows ?? []) {
       const text = Object.values(row).filter((value) => typeof value === "string").join(" ");
-      if (text) lines.push(text);
+      if (text) fileLines.push(text);
     }
   }
+  lines.push(...fileLines);
+  failed.push(...tapFileFailures(fileLines).map(error => name + ": " + error));
 }
 for (const line of lines) console.log(line);
 await db.close();
-const failed = tapFailures(lines);
 if (failed.length) {
+  for (const error of failed) console.error(error);
   console.error(`[pgtap] ${failed.length} falha(s). Não é publicação.`);
   process.exit(1);
 }
