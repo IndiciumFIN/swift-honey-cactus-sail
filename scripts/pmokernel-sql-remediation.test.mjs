@@ -14,7 +14,7 @@ test("SQL rehearsal stays outside root and remote migration plan",async()=>{
  assert.throws(()=>assertRemoteMigrationPlanSafe(["0138_amarracao_candidate_30.sql"],[]),/REMOTE_MIGRATION_HOLD/);
  const sql=await readFile(candidate,"utf8");
  assert.match(sql,/lock table public\.kernel_manifest_version/i);
- assert.doesNotMatch(sql,/\b(?:drop\s+constraint|disable\s+trigger|truncate\s+table|grant\s+)\b/i);
+ assert.doesNotMatch(sql.replace(/^\s*--.*$/gm,""),/\b(?:drop\s+constraint|disable\s+trigger|truncate\s+table|grant\s+)\b/i);
 });
 
 test("isolated SQL rehearsal preserves manifest lineage, bindings, hashes and append-only controls",async()=>{
