@@ -68,6 +68,13 @@ for (const a of ALVOS) {
   const era = antes.get(a.arquivo);
   check(`gerado bate com o codigo: ${a.arquivo.split("/").pop()}`, era === agora,
     era === undefined ? "nao existia antes" : era === agora ? "identico" : "DIVERGENTE do que esta no disco");
+  if (era !== agora && backup.has(a.arquivo)) {
+    const previous = backup.get(a.arquivo);
+    const current = readFileSync(a.arquivo);
+    let offset = 0;
+    while (offset < Math.min(previous.length, current.length) && previous[offset] === current[offset]) offset++;
+    console.log(`  DIFF ${a.arquivo}: sha256 esperado=${era} gerado=${agora}; bytes=${previous.length}/${current.length}; primeiro byte divergente=${offset}`);
+  }
 }
 
 // restaura: o gate nao pode deixar o disco diferente do que estava

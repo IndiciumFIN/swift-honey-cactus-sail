@@ -22,16 +22,12 @@ export const contractRoutes = [
     "file": "src/routes/album.tsx"
   },
   {
-    "id": "CE-ROUTE-assinante",
-    "file": "src/routes/assinante.tsx"
-  },
-  {
     "id": "CE-ROUTE-assinante.ferramentas.$slug",
     "file": "src/routes/assinante.ferramentas.$slug.tsx"
   },
   {
-    "id": "CE-ROUTE-bibliotecas.$slug",
-    "file": "src/routes/bibliotecas.$slug.tsx"
+    "id": "CE-ROUTE-assinante",
+    "file": "src/routes/assinante.tsx"
   },
   {
     "id": "CE-ROUTE-bibliotecas.$slug.$object",
@@ -40,6 +36,10 @@ export const contractRoutes = [
   {
     "id": "CE-ROUTE-bibliotecas.$slug.index",
     "file": "src/routes/bibliotecas.$slug.index.tsx"
+  },
+  {
+    "id": "CE-ROUTE-bibliotecas.$slug",
+    "file": "src/routes/bibliotecas.$slug.tsx"
   },
   {
     "id": "CE-ROUTE-bibliotecas.index",
@@ -122,14 +122,6 @@ export const contractRoutes = [
     "file": "src/routes/index.tsx"
   },
   {
-    "id": "CE-ROUTE-institucional",
-    "file": "src/routes/institucional.tsx"
-  },
-  {
-    "id": "CE-ROUTE-institucional.$hub",
-    "file": "src/routes/institucional.$hub.tsx"
-  },
-  {
     "id": "CE-ROUTE-institucional.$hub.$page",
     "file": "src/routes/institucional.$hub.$page.tsx"
   },
@@ -138,12 +130,16 @@ export const contractRoutes = [
     "file": "src/routes/institucional.$hub.index.tsx"
   },
   {
+    "id": "CE-ROUTE-institucional.$hub",
+    "file": "src/routes/institucional.$hub.tsx"
+  },
+  {
     "id": "CE-ROUTE-institucional.index",
     "file": "src/routes/institucional.index.tsx"
   },
   {
-    "id": "CE-ROUTE-kids",
-    "file": "src/routes/kids.tsx"
+    "id": "CE-ROUTE-institucional",
+    "file": "src/routes/institucional.tsx"
   },
   {
     "id": "CE-ROUTE-kids.$section",
@@ -162,12 +158,12 @@ export const contractRoutes = [
     "file": "src/routes/kids.jogos.tsx"
   },
   {
-    "id": "CE-ROUTE-login",
-    "file": "src/routes/login.tsx"
+    "id": "CE-ROUTE-kids",
+    "file": "src/routes/kids.tsx"
   },
   {
-    "id": "CE-ROUTE-modelos",
-    "file": "src/routes/modelos.tsx"
+    "id": "CE-ROUTE-login",
+    "file": "src/routes/login.tsx"
   },
   {
     "id": "CE-ROUTE-modelos.$id",
@@ -176,6 +172,10 @@ export const contractRoutes = [
   {
     "id": "CE-ROUTE-modelos.index",
     "file": "src/routes/modelos.index.tsx"
+  },
+  {
+    "id": "CE-ROUTE-modelos",
+    "file": "src/routes/modelos.tsx"
   },
   {
     "id": "CE-ROUTE-oficina-local",

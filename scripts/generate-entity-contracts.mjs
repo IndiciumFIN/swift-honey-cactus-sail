@@ -21,8 +21,10 @@ mkdirSync(OUT, { recursive: true });
 const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : "");
 
 /* ------------------------------------------------------------------ rotas */
+// Ordenar nomes completos antes de remover a extensão: ordem estável entre SOs.
 const routes = readdirSync("src/routes")
   .filter((f) => f.endsWith(".tsx") && !f.startsWith("__"))
+  .sort()
   .map((f) => f.replace(/\.tsx$/, ""));
 
 /* ------------------------------------------------------- ferramentas CLI */
