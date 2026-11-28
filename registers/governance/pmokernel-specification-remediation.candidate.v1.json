@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "source": {
+    "commit": "a610b55fc13c390c3db5faa74200fcaac711c0b4",
+    "runId": 46147840556,
+    "jobId": 140987686944,
+    "scope": "ROOT_MIGRATIONS_LOCAL_PGLITE",
+    "nodePass": 707,
+    "nodeFail": 0,
+    "nodeSkip": 8
+  },
+  "prior": {
+    "physicalColumns": 1255,
+    "existingSpecifications": 303,
+    "missingSpecifications": 952,
+    "missingMetadata": 0,
+    "types": 0,
+    "required": 0,
+    "missingRelations": 1,
+    "orphanRelations": 6
+  },
+  "populationRef": "registers/governance/pmokernel-metamodel-gaps.candidate.38.1.json#populations/missingSpecifications",
+  "target": {
+    "coverageRecords": 1255,
+    "newDrafts": 952,
+    "semanticApproval": "NOT_VERIFIED"
+  },
+  "rules": {
+    "source": "schema_column exact definition, syntax, unit, required",
+    "sourcePrefixes": [
+      "candidate-dictionary:",
+      "candidate-dictionary-unresolved:"
+    ],
+    "unresolved": "empty definition/syntax or exact known generic placeholder; heuristic only",
+    "existingRows": "preserve",
+    "metadataLink": "null only, exact pair",
+    "approval": "no auto approval; explicit unresolved blocked",
+    "id": "existing convention if valid; full SHA-256 of exact JSON tuple otherwise"
+  },
+  "admission": false,
+  "execution": false,
+  "publication": false,
+  "remoteVerified": false
+}

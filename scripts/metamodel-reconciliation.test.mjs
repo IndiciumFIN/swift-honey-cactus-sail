@@ -73,6 +73,27 @@ test("physical census and strict candidate metamodel reconciliation",async()=>{
   assert.equal(nominal.populations.find(p=>p.kind==="missingMetadata").count,55);
   for(const item of nominal.populations.find(p=>p.kind==="missingMetadata").items)assert.ok(mc.has(item),item);
   console.log("METAMODEL_PHYSICAL_ALIAS_DETAILS "+JSON.stringify(phys.filter(c=>["smallint","date","numeric"].includes(c.data_type)&&dm.has(id(c.entity,c.name))&&c.data_type!==dm.get(id(c.entity,c.name)).data_type).map(c=>({entity:c.entity,column:c.name,physical:c.data_type,documented:dm.get(id(c.entity,c.name)).data_type}))));
+  assert.deepEqual(issues.missingSpecifications,[],"all known physical columns have a specification record");
+  const newSpecs=await q(db,`select s.id,s.entity,s.characteristic,s.definition,s.syntax,s.unit,s.required,s.owner_role,s.source,s.status,s.approved_by,s.approved_at,
+   c.definition as dictionary_definition,c.syntax as dictionary_syntax,c.unit as dictionary_unit,c.required as dictionary_required,m.specification_id
+   from data_specification s join schema_column c on c.entity=s.entity and c.name=s.characteristic
+   join metadata_element m on m.entity=s.entity and m.name=s.characteristic
+   where s.source like 'candidate-dictionary:%' or s.source like 'candidate-dictionary-unresolved:%' order by s.entity,s.characteristic`);
+  const expected=nominal.populations.find(p=>p.kind==="missingSpecifications").items;
+  assert.equal(newSpecs.length,952);
+  assert.deepEqual(newSpecs.map(s=>id(s.entity,s.characteristic)).sort(),expected);
+  const unresolved=[];
+  for(const s of newSpecs){
+   const identity=id(s.entity,s.characteristic);
+   assert.match(s.id,/^[a-z0-9-]{1,80}$/);
+   assert.deepEqual([s.definition,s.syntax,s.unit,s.required],[s.dictionary_definition,s.dictionary_syntax,s.dictionary_unit,s.dictionary_required],identity);
+   assert.deepEqual([s.status,s.approved_by,s.approved_at,s.owner_role],["rascunho",null,null,"administrador"],identity);
+   assert.equal(s.specification_id,s.id,identity);
+   const incomplete=!s.definition.trim()||s.definition==="Coluna física sem definição humana."||!s.syntax.trim();
+   assert.equal(s.source,(incomplete?"candidate-dictionary-unresolved:":"candidate-dictionary:")+identity);
+   if(incomplete)unresolved.push(identity);
+  }
+  console.log("SPECIFICATION_CENSUS "+JSON.stringify({physical:pc.size,existing:sc.size-newSpecs.length,newDrafts:newSpecs.length,dictionaryDerived:newSpecs.length-unresolved.length,explicitlyUnresolved:unresolved.length,semanticApproval:"NOT_VERIFIED",unresolved}));
   assert.equal(rows.length,sn.size,"no duplicate static identities");
   assert.equal(candidateColumns.length,143);
   assert.equal(colGrants.length,49);

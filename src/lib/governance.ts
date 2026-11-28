@@ -33,8 +33,9 @@ export async function approveItemTx(sql: Tx, id: string, userId: string) {
 }
 
 export async function approveSpecificationTx(sql: Tx, id: string, userId: string) {
-  const rows = await sql<{ status: string }>`select status from data_specification where id = ${id}`;
+  const rows = await sql<{ status: string; source: string }>`select status, source from data_specification where id = ${id}`;
   if (!rows[0]) throw new Error("Característica fora do dicionário.");
+  if (rows[0].source?.startsWith("candidate-dictionary-unresolved:")) throw new Error("Especificação sem definição ou sintaxe fundamentada; corrigir a origem antes de aprovar.");
   if (rows[0].status === "aprovado") return { status: "aprovado" as const };
   await sql`
     update data_specification
