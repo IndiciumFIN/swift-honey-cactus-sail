@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "ae7563c604c4ba59c6c2eab4871013987f76fbef",
+  "status": "CANDIDATE_HOLD",
+  "admission": false,
+  "execution": false,
+  "publication": false,
+  "pinned": [
+    {
+      "path": "registers/governance/find-register.v1.json",
+      "gitBlobSha1": "a961ca69b23e7431dac476cd78b433baade09083",
+      "bytes": 18312
+    },
+    {
+      "path": "docs/PLAN-TASKS-PMOKERNEL-v0.1.0.json",
+      "gitBlobSha1": "5ff75df50ca61a5fb0cf7f02a19aefe52ad8846d",
+      "bytes": 153701
+    },
+    {
+      "path": "registers/pmo/queue.v1.json",
+      "gitBlobSha1": "c713557a808857eab9952e511d1f2a10bfa6f828",
+      "bytes": 14417
+    },
+    {
+      "path": "registers/governance/r89-capability-reference-find.candidate.v1.json",
+      "gitBlobSha1": "99947dab5f4dfefd38c4c2255cc048a08ba5fbd5",
+      "bytes": 2151
+    }
+  ],
+  "evidence": [
+    {
+      "reference": "SCL-001-ALDRETE-universal-validation-v0.3.0#remaining_holds",
+      "path": null,
+      "gitBlobSha1": null,
+      "bytes": null,
+      "state": "NOT_LOCATED_AS_EXACT_PATH"
+    },
+    {
+      "reference": "agents/normativos-licenciados.md",
+      "path": "agents/normativos-licenciados.md",
+      "gitBlobSha1": "6f74296f9c5c74fd3a02c55d39253a209ac3b2c1",
+      "bytes": 8587,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "audit-evidence/consolidado/resultado.json",
+      "path": null,
+      "gitBlobSha1": null,
+      "bytes": null,
+      "state": "NOT_LOCATED_AS_EXACT_PATH"
+    },
+    {
+      "reference": "audit-evidence/transversal-acquisition/article-index/20261024/index-manifest.json",
+      "path": "audit-evidence/transversal-acquisition/article-index/20261024/index-manifest.json",
+      "gitBlobSha1": "6c6dd1bae415471d79279bec7c4686076ff1edcb",
+      "bytes": 9436,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json",
+      "path": "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json",
+      "gitBlobSha1": "e376e540053551a671735e3a18acea8c212c2599",
+      "bytes": 33906,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "contracts/cko-schemas/applicability.schema.json",
+      "path": "contracts/cko-schemas/applicability.schema.json",
+      "gitBlobSha1": "0386d4a6b02ea9cc5c27a63f084ead233ca3bd25",
+      "bytes": 2074,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "contracts/cko-schemas/audit_evidence.schema.json",
+      "path": "contracts/cko-schemas/audit_evidence.schema.json",
+      "gitBlobSha1": "a3494d2f6796d576af5b83e438c50f226c38bd55",
+      "bytes": 2125,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "contracts/cko-schemas/authority_binding.schema.json",
+      "path": "contracts/cko-schemas/authority_binding.schema.json",
+      "gitBlobSha1": "5e1dd3e6a84ae79be8a8775cc02197de40838ac2",
+      "bytes": 2840,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "contracts/cko-schemas/source.schema.json",
+      "path": "contracts/cko-schemas/source.schema.json",
+      "gitBlobSha1": "1347dffaa43f1bed209dd0a325f462b05c794291",
+      "bytes": 3107,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "contracts/entities/clinical-tools.v1.json",
+      "path": "contracts/entities/clinical-tools.v1.json",
+      "gitBlobSha1": "5dc6f042c2f10df8d71c407e40c10a27f33fa10f",
+      "bytes": 85702,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "contracts/entities/tool-bindings.v1.json",
+      "path": "contracts/entities/tool-bindings.v1.json",
+      "gitBlobSha1": "51c21ecdc0e7572c5bd2a1d0ca62c9fa985146fd",
+      "bytes": 226118,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "contracts/entities/tool-bindings.v1.json#AB-ALDRETE-BAND-OK",
+      "path": "contracts/entities/tool-bindings.v1.json",
+      "gitBlobSha1": "51c21ecdc0e7572c5bd2a1d0ca62c9fa985146fd",
+      "bytes": 226118,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "contracts/entities/tool-sources.v1.json#SRC-CFM-PARECER-28-2020",
+      "path": "contracts/entities/tool-sources.v1.json",
+      "gitBlobSha1": "252530e602c3ac9a5998d40dc23029a0c3688aa5",
+      "bytes": 9189,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "docs/CKO-POL-UT-001-EMENDA-v1.2.0.md",
+      "path": "docs/CKO-POL-UT-001-EMENDA-v1.2.0.md",
+      "gitBlobSha1": "894b25c7b83f80cfcd67630adaa802b567341b86",
+      "bytes": 8769,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "docs/governance/TRANSVERSAL-ACQUISITION-STATUS-20261024.md",
+      "path": "docs/governance/TRANSVERSAL-ACQUISITION-STATUS-20261024.md",
+      "gitBlobSha1": "7a8e94928784aecd638cd2b659d2488ed70aa592",
+      "bytes": 7160,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "https://github.com/IndiciumFIN/dev-chatgpt-workspace/blob/simulados-enfermagem-db-canonico/docs/simulados-enfermagem/W07_FIND_RPC_ANSWER_EXPOSURE_v0.1.0.md",
+      "path": null,
+      "gitBlobSha1": null,
+      "bytes": null,
+      "state": "EXTERNAL_NOT_VERIFIED"
+    },
+    {
+      "reference": "https://github.com/IndiciumFIN/dev-chatgpt-workspace/issues/2",
+      "path": null,
+      "gitBlobSha1": null,
+      "bytes": null,
+      "state": "EXTERNAL_NOT_VERIFIED"
+    },
+    {
+      "reference": "https://github.com/IndiciumFIN/dev-chatgpt-workspace/issues/25",
+      "path": null,
+      "gitBlobSha1": null,
+      "bytes": null,
+      "state": "EXTERNAL_NOT_VERIFIED"
+    },
+    {
+      "reference": "https://github.com/IndiciumFIN/dev-chatgpt-workspace/pull/1",
+      "path": null,
+      "gitBlobSha1": null,
+      "bytes": null,
+      "state": "EXTERNAL_NOT_VERIFIED"
+    },
+    {
+      "reference": "registers/canonical/route-contracts.v1.json",
+      "path": "registers/canonical/route-contracts.v1.json",
+      "gitBlobSha1": "f0fd2bdc58591dc07c8452b40133b8b943f105c9",
+      "bytes": 9473,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "registers/governance/r78-gap-wo-execution-20261031.v1.json",
+      "path": "registers/governance/r78-gap-wo-execution-20261031.v1.json",
+      "gitBlobSha1": "82dbc56cc4917cb51a0c4f57bad71c2e1ff93b10",
+      "bytes": 9376,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "registers/governance/r79-domain-wo-mapping-20261031.v1.json",
+      "path": "registers/governance/r79-domain-wo-mapping-20261031.v1.json",
+      "gitBlobSha1": "6617b358f5774ed1a0299a38204dee0129c46e0e",
+      "bytes": 20771,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "registers/governance/r80-pending-evidence-chain-20261031.v1.json",
+      "path": "registers/governance/r80-pending-evidence-chain-20261031.v1.json",
+      "gitBlobSha1": "39780bb39ec3b8f1abab2cb53ff9e64bd42984a3",
+      "bytes": 42735,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "registers/governance/r81-simulados-original-rpc-static-20261031.v1.json",
+      "path": "registers/governance/r81-simulados-original-rpc-static-20261031.v1.json",
+      "gitBlobSha1": "e3bdba083843c8214b490509ed990ea150a06188",
+      "bytes": 6142,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "registers/governance/transversal-source-instances/materialization-manifest.json",
+      "path": "registers/governance/transversal-source-instances/materialization-manifest.json",
+      "gitBlobSha1": "7a34d7233168a0f3bed7780704be98513bae9c0e",
+      "bytes": 10403,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "registers/governance/transversal-source-instances/public/public-materialization-manifest.json",
+      "path": "registers/governance/transversal-source-instances/public/public-materialization-manifest.json",
+      "gitBlobSha1": "df52fe604bffc907323b10204dc69669cba14a5c",
+      "bytes": 18121,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "registers/governance/transversal-standards-candidates.v1.json",
+      "path": "registers/governance/transversal-standards-candidates.v1.json",
+      "gitBlobSha1": "893972807b6f5f52e696e7bf3fafd1fb70b2ce9d",
+      "bytes": 40037,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "scripts/check-contract-coverage.mjs",
+      "path": "scripts/check-contract-coverage.mjs",
+      "gitBlobSha1": "c2b133013abeb75902bed045bea8c54229e80628",
+      "bytes": 21828,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "scripts/verify-transversal-iso-materialization.py",
+      "path": "scripts/verify-transversal-iso-materialization.py",
+      "gitBlobSha1": "6a0294f6474f978ba71aeee7918c21e4778dbc9a",
+      "bytes": 6272,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "scripts/verify-transversal-public-article-index.py",
+      "path": "scripts/verify-transversal-public-article-index.py",
+      "gitBlobSha1": "0bb182c658b817fa1a01613f9bfda3c7e78a781c",
+      "bytes": 3278,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "scripts/verify-transversal-public-materialization.py",
+      "path": "scripts/verify-transversal-public-materialization.py",
+      "gitBlobSha1": "8017c80ce2f8ca497cacf42d469b8445bd46ffed",
+      "bytes": 4730,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "src/components/tools/clinical-sheet.tsx",
+      "path": "src/components/tools/clinical-sheet.tsx",
+      "gitBlobSha1": "1f674e211f361c6f566bc2c6d9f8fcdac27129df",
+      "bytes": 5001,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "src/components/tools/clinical-tool.tsx#saveDoc",
+      "path": "src/components/tools/clinical-tool.tsx",
+      "gitBlobSha1": "4ef1586d823777eff6e688dfb7990a3673e77cab",
+      "bytes": 8854,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "src/lib/contract.ts#publicPaths",
+      "path": "src/lib/contract.ts",
+      "gitBlobSha1": "f059f3d8fd4135b5aa22b65879aba568ab25b9c2",
+      "bytes": 2807,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "src/lib/seo.ts#languageLinks",
+      "path": "src/lib/seo.ts",
+      "gitBlobSha1": "d879d5e454da71981ab12d7888ed62e15f57607d",
+      "bytes": 2860,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    },
+    {
+      "reference": "src/lib/tools/privacy.ts",
+      "path": "src/lib/tools/privacy.ts",
+      "gitBlobSha1": "7141a2b4e3f9dcc2679f95f397354399f3d4a3cc",
+      "bytes": 2602,
+      "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
+    }
+  ],
+  "scope": "Exact paths in selected commit; external links, fragments and semantics not verified; not global absence.",
+  "separateFind": "FIND-EXP-CAP-REF-001"
+}
