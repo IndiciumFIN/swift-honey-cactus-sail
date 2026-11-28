@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {readFile} from "node:fs/promises";
+import {readFile,mkdir,writeFile} from "node:fs/promises";
+import {join} from "node:path";
 import {openMigrated} from "./lib/migrated-pglite.mjs";
 import {alignedOrdinals,resolveDocumentaryRelation,uniquenessEvidence} from "./lib/metamodel-relations.mjs";
 const q=async(db,sql)=>(await db.query(sql)).rows;
@@ -37,7 +38,14 @@ test("ordered FK pairs, cardinality evidence and documentary aliases",async()=>{
   const aliases=physical.map(f=>({fk:f.entity+"."+f.name,relations:documentary.filter(r=>r.selected?.fk===f.entity+"."+f.name).map(r=>r.from_entity+"."+r.name)})).filter(f=>f.relations.length>1);
   const counts={physical:physical.length,documentary:documentary.length,composite:physical.filter(f=>f.columns.length>1).length,covered:covered.size,missing,unresolved,notValidated:physical.filter(f=>!f.validated).map(f=>f.entity+"."+f.name),cardinalityReview:review,aliases,status:"CANDIDATE_HOLD"};
   const payload=Buffer.from(JSON.stringify({physical,documentary,counts}),"utf8"),chunks=payload.toString("base64").match(/.{1,3000}/g);
-  for(let i=0;i<chunks.length;i++)console.log("METAMODEL_FK_CHUNK "+JSON.stringify({part:i+1,total:chunks.length,base64:chunks[i]}));
+  // CI persists exact bytes as a separately verifiable artifact instead of truncated logs.
+  const evidenceDir=process.env.METAMODEL_FK_EVIDENCE_DIR;
+  if(evidenceDir){
+   await mkdir(evidenceDir,{recursive:true});
+   await writeFile(join(evidenceDir,"relation-population.json"),payload);
+   await writeFile(join(evidenceDir,"relation-population.json.sha256"),createHash("sha256").update(payload).digest("hex")+"  relation-population.json\n");
+   assert.deepEqual(await readFile(join(evidenceDir,"relation-population.json")),payload);
+  }
   console.log("METAMODEL_FK_MANIFEST "+JSON.stringify({sha256:createHash("sha256").update(payload).digest("hex"),bytes:payload.length,chunks:chunks.length,...counts}));
   assert.deepEqual(missing,[],"all FK identities have documentary mapping");
   assert.deepEqual(unresolved,[],"all documentary aliases resolve without guessing");

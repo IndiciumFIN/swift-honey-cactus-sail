@@ -7,6 +7,7 @@ on:
       - 'migrations/candidates/20261128_kernel_manifest_bigint_rehearsal.sql'
       - 'scripts/pmokernel-postgres16-rehearsal.sql'
       - 'scripts/pmokernel-history-pins.test.mjs'
+      - 'scripts/pmokernel-fk-*.sql'
       - '.github/workflows/pmokernel-sql-rehearsal.yml'
   workflow_dispatch:
 permissions:
@@ -52,3 +53,21 @@ jobs:
             psql "$dsn" -X -v ON_ERROR_STOP=1 --single-transaction -f "$file"
           done
           psql "$dsn" -X -v ON_ERROR_STOP=1 -f scripts/pmokernel-postgres16-rehearsal.sql
+      - name: Rehearse NOT VALID boundary and rollback on clean and historical populations
+        env:
+          PGPASSWORD: ci-only
+        run: |
+          set -euo pipefail
+          dsn='postgres://postgres@127.0.0.1:5432/rehearsal_ci?sslmode=disable'
+          psql "$dsn" -X -v ON_ERROR_STOP=1 -f scripts/pmokernel-fk-clean-rehearsal.sql
+          psql "$dsn" -X -v ON_ERROR_STOP=1 -c 'create database legacy_fk_ci'
+          legacy='postgres://postgres@127.0.0.1:5432/legacy_fk_ci?sslmode=disable'
+          for file in migrations/*.sql; do
+            if [ "$file" = migrations/0117_kernel_trusted_key.sql ]; then
+              psql "$legacy" -X -v ON_ERROR_STOP=1 --single-transaction -f scripts/pmokernel-fk-legacy-seed.sql
+              psql "$legacy" -X -v ON_ERROR_STOP=1 --single-transaction -f "$file"
+              break
+            fi
+            psql "$legacy" -X -v ON_ERROR_STOP=1 --single-transaction -f "$file"
+          done
+          psql "$legacy" -X -v ON_ERROR_STOP=1 -f scripts/pmokernel-fk-legacy-rehearsal.sql

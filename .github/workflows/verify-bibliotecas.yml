@@ -67,6 +67,19 @@ jobs:
       - run: node scripts/check-cko-packages.mjs
       - run: node scripts/check-contract-coverage.mjs
       - run: npm test
+        env:
+          METAMODEL_FK_EVIDENCE_DIR: ${{ runner.temp }}/metamodel-fk-evidence
+      - name: Verify exact relational evidence bytes
+        run: |
+          cd "${{ runner.temp }}/metamodel-fk-evidence"
+          sha256sum -c relation-population.json.sha256
+      - name: Retain full relational census evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: metamodel-fk-evidence
+          path: ${{ runner.temp }}/metamodel-fk-evidence/
+          if-no-files-found: error
+          retention-days: 90
       - run: node scripts/audit-execution-gates.mjs
       - name: Simular exclusões do upload Vercel antes do build
         run: |

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "source": {
+    "commit": "63a7c5c12a4cbc5fa1b84f2990db9af527d61a78",
+    "mainRun": 46149863584,
+    "mainJob": 140993954906,
+    "passed": 712,
+    "skipped": 8,
+    "failed": 0,
+    "postgresRun": 46149863598,
+    "postgresJob": 140993954884,
+    "populatedRuns": 1,
+    "populatedAttestations": 1,
+    "squawkRun": 46149863667,
+    "historicalGroups": 7,
+    "historicalOccurrences": 8
+  },
+  "fk": {
+    "identity": "kernel_policy_challenge.kernel_challenge_trusted_key_fkey",
+    "origin": "migrations/0117_kernel_trusted_key.sql",
+    "currentState": "NOT_VALID",
+    "reason": "legacy key provenance unknown",
+    "cleanSyntheticRehearsal": "PENDING_CI",
+    "legacySyntheticRehearsal": "PENDING_CI",
+    "remoteProvenance": "NOT_VERIFIED"
+  },
+  "evidence": {
+    "previousSha256": "4323a542ab30ad872e3521158e6c3d0a62977c89b6e77391ba6acfa6e25d113c",
+    "previousBytes": 192723,
+    "previousRawIndependentHash": "NOT_VERIFIED",
+    "newArtifact": "metamodel-fk-evidence",
+    "retentionDays": 90,
+    "verification": "CI SHA-256 file check; independent retrieval pending"
+  },
+  "remaining": [
+    "production-like lock/concurrency measurement",
+    "remote ledger reconciliation",
+    "real historical key provenance",
+    "historical Squawk FAIL",
+    "independent artifact retrieval",
+    "separate release admission"
+  ],
+  "admission": false,
+  "execution": false,
+  "publication": false,
+  "remoteVerified": false
+}
