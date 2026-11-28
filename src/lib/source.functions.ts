@@ -301,6 +301,24 @@ export const readKernelCandidateDiagnostic = createServerFn({ method: "POST" })
     };
   });
 
+/** Bounded local history; no writes, no remote owner fallback. */
+export const readKernelCandidateHistory = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .inputValidator((data: {orderId:string;beforeVersion:string|null}) => {
+    if (!data || typeof data.orderId !== "string" || !data.orderId || data.orderId.length > 200 ||
+        data.orderId.trim() !== data.orderId || /[\u0000-\u001f\u007f]/.test(data.orderId) ||
+        !(data.beforeVersion === null || (typeof data.beforeVersion === "string" && /^[1-9][0-9]{0,18}$/.test(data.beforeVersion) && BigInt(data.beforeVersion) <= 9223372036854775807n)))
+      throw new Error("Consulta de histórico inválida.");
+    return {orderId:data.orderId,beforeVersion:data.beforeVersion};
+  })
+  .handler(async ({ data, context }) => {
+    if (!context.userId || context.userId === "dev-user") throw new Error("Sessão administrativa autenticada necessária.");
+    const { dbSource, withSqlTransaction } = await import("@/lib/db");
+    if (dbSource !== "pglite") throw new Error("Histórico Kernel remoto indisponível: papel dedicado não homologado.");
+    const { readRestrictedKernelHistory } = await import("@/core/kernel/candidate-history.server");
+    return readRestrictedKernelHistory(withSqlTransaction,data,context.userId);
+  });
+
 export const readGovernance = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async ({ context }) => {

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "source": {
+    "commit": "027bad3ae20f36bf9fd4174f2ce82c20636ccd26",
+    "mainRun": 46145987505,
+    "mainJob": 140982053942,
+    "pgtapRun": 46145987517,
+    "catalogRun": 46145987520,
+    "squawkRun": 46145987502
+  },
+  "scope": "ROOT_MIGRATIONS_LOCAL_PGLITE",
+  "tests": {
+    "nodePass": 704,
+    "nodeSkip": 8,
+    "nodeFail": 0,
+    "pgtapFiles": 14
+  },
+  "counts": {
+    "tables": 187,
+    "columns": 1255,
+    "dictionaryEntities": 187,
+    "dictionaryColumns": 1255,
+    "staticEntities": 75,
+    "foreignKeys": 187,
+    "relations": 188,
+    "constraints": 1825,
+    "indexes": 238,
+    "triggers": 216,
+    "rlsTables": 18,
+    "policies": 24,
+    "tableGrants": 1318,
+    "diagnosticColumnGrants": 49,
+    "candidateTables": 13,
+    "candidateColumns": 143,
+    "candidateForeignKeys": 29
+  },
+  "issues": {
+    "missingEntities": 0,
+    "orphanEntities": 0,
+    "missingStatic": 112,
+    "orphanStatic": 0,
+    "missingColumns": 0,
+    "orphanColumns": 0,
+    "missingSpecifications": 952,
+    "orphanSpecifications": 0,
+    "missingMetadata": 55,
+    "orphanMetadata": 0,
+    "types": 11,
+    "required": 1,
+    "keys": 0,
+    "missingRelations": 5,
+    "orphanRelations": 6
+  },
+  "candidateMissingExact": [],
+  "historicalSquawkGroups": 7,
+  "authority": "NOT_VERIFIED",
+  "publication": false
+}

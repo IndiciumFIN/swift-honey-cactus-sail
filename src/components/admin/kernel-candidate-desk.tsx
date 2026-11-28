@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { KernelCandidateHistory } from "./kernel-candidate-history";
 import { Status } from "@/components/admin/admin-layout";
 import { readKernelCandidateDiagnostic } from "@/lib/source.functions";
 import queue from "../../../registers/pmo/queue.v1.json";
@@ -71,8 +72,9 @@ export function KernelCandidateDesk() {
         <ul>{report.policyCoverage.membersDetail.map(p=><li className="break-all" key={p.packageId+"/"+p.ruleId}>{p.ruleId} · v{p.version} · {p.sha256}</li>)}</ul></details>}
       <details><summary>Validadores e evidências ({report.validators.length})</summary>
         {report.validators.map(v=><div key={v.id}><p>{v.id} · versão {v.latestVersion??"—"} · {v.state}</p>
-        <ul>{v.runs.map(r=><li className="break-all" key={r.id}>{r.id} · {r.outcome} declarado · {r.environment} · v{r.validatorVersion} · {r.evidenceSha256}</li>)}</ul></div>)}
+        <ul>{v.runs.map(r=><li className="break-all" key={r.id}>{r.id} · {r.outcome} declarado · {r.environment} · v{r.validatorVersion} · {r.evidenceSha256}{r.attestationId&&<> · atestação {r.attestationId} · {r.attestationOutcome} declarada · {r.attestationSha256}</>}</li>)}</ul></div>)}
       </details>
+      {report.order&&<KernelCandidateHistory key={report.order.id} orderId={report.order.id}/>}
       <h4>Bloqueios de integridade</h4><ul>{report.blockers.map(b=><li className="break-all" key={b}>{b}</li>)}</ul>
       {!report.blockers.length&&<p>Nenhuma divergência estrutural encontrada neste snapshot.</p>}
       <h4>Lacunas de autoridade</h4><ul>{report.authorityGaps.map(g=><li className="break-all" key={g}>{g}</li>)}</ul>
