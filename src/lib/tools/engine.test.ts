@@ -91,14 +91,16 @@ test("paciente inválido impede o conjunto mesmo com número válido", () => {
     answers: {},
   });
   assert.equal(stopped.ok, false);
-  if (!stopped.ok && "fieldErrors" in stopped) assert.equal(stopped.fieldErrors["patient.idade"], "Informe a idade em anos ou deixe em branco.");
+  assert.ok(!stopped.ok && stopped.fieldErrors);
+  assert.equal(stopped.fieldErrors["patient.idade"], "Informe a idade em anos ou deixe em branco.");
   const nestedType = parseClinicalSubmission(imc, {
     patient: { nome: "Ana", idade: "", setor: "", data: "", meta: { leito: 2 as unknown as string } },
     raw: { peso: "70,5", altura: "170" },
     answers: {},
   });
   assert.equal(nestedType.ok, false);
-  if (!nestedType.ok && "fieldErrors" in nestedType) assert.equal(nestedType.fieldErrors["patient.meta.leito"], "O campo precisa ser texto.");
+  assert.ok(!nestedType.ok && nestedType.fieldErrors);
+  assert.equal(nestedType.fieldErrors["patient.meta.leito"], "O campo precisa ser texto.");
   const admitted = parseClinicalSubmission(imc, {
     patient: { nome: "Ana", idade: "", setor: "Leito 2", data: "2026-11-13", meta: {} },
     raw: { peso: "70,5", altura: "170" },

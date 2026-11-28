@@ -80,12 +80,14 @@ export const Route = createFileRoute("/blog/$slug")({
         links: languageLinks(`/blog/${params.slug}`, lang),
       };
     }
+    return { meta: [{ name: "robots", content: "noindex" }] };
   },
   component: ArticleRouteView,
 });
 
 function ArticleRouteView() {
   const data = Route.useLoaderData();
+  if (!data) return <ArticleMissing />;
   if (data.kind === "note" && data.record) {
     return (
       <Shell>

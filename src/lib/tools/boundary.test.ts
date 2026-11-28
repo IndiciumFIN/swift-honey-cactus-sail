@@ -66,7 +66,8 @@ test("fronteira do envio: idade, data, texto e número", () => {
   assert.equal(imc({ peso: "1.1", altura: "50" }).ok, true);
   const foraDoPasso = imc({ peso: "1.05", altura: "50" });
   assert.equal(foraDoPasso.ok, false);
-  if (!foraDoPasso.ok && foraDoPasso.fieldErrors) assert.match(foraDoPasso.fieldErrors.peso ?? "", /0,1/);
+  assert.ok(!foraDoPasso.ok && foraDoPasso.fieldErrors);
+  assert.match(foraDoPasso.fieldErrors.peso ?? "", /0,1/);
   assert.equal(decimalComma(0.1), "0,1");
   const tool = getTool("imc");
   assert.ok(tool?.fields);

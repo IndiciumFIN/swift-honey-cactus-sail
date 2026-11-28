@@ -182,7 +182,11 @@ export function clinicalSchema(tool: ClinicalTool) {
 }
 
 /** Paciente, campos e critérios entram juntos. Dado inválido para o cálculo. */
-export function parseClinicalSubmission(tool: ClinicalTool, submission: ClinicalSubmission) {
+export type ClinicalSubmissionResult =
+  | { ok: true }
+  | { ok: false; message: string; fieldErrors?: Record<string, string>; missing?: string[] };
+
+export function parseClinicalSubmission(tool: ClinicalTool, submission: ClinicalSubmission): ClinicalSubmissionResult {
   if (!submission || typeof submission !== "object") {
     const result = { ok: false as const, message: "O envio não é um objeto." };
     const step = admitStep("schema", result, () => ({ outcome: "stop" as const, reason: "schema:conjunto" }));

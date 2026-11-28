@@ -40,21 +40,24 @@ test("envio clínico recusa dado inválido aninhado", () => {
     answers: {},
   });
   assert.equal(idade.ok, false);
-  if (!idade.ok && idade.fieldErrors) assert.match(idade.fieldErrors["patient.idade"], /idade/);
+  assert.ok(!idade.ok && idade.fieldErrors);
+  assert.match(idade.fieldErrors["patient.idade"], /idade/);
   const data = parseClinicalSubmission(imc, {
     patient: { ...patient, data: "13/11/2026" },
     raw: { peso: "70", altura: "170" },
     answers: {},
   });
   assert.equal(data.ok, false);
-  if (!data.ok && data.fieldErrors) assert.match(data.fieldErrors["patient.data"] ?? "", /data/);
+  assert.ok(!data.ok && data.fieldErrors);
+  assert.match(data.fieldErrors["patient.data"] ?? "", /data/);
   const meta = parseClinicalSubmission(imc, {
     patient: { ...patient, meta: { leito: 2 as unknown as string } },
     raw: { peso: "70", altura: "170" },
     answers: {},
   });
   assert.equal(meta.ok, false);
-  if (!meta.ok && meta.fieldErrors) assert.equal(meta.fieldErrors["patient.meta.leito"], "O campo precisa ser texto.");
+  assert.ok(!meta.ok && meta.fieldErrors);
+  assert.equal(meta.fieldErrors["patient.meta.leito"], "O campo precisa ser texto.");
   const muitos = parseClinicalSubmission(imc, {
     patient: { ...patient, meta: Object.fromEntries(Array.from({ length: 13 }, (_, index) => [`k${index}`, ""])) },
     raw: { peso: "70", altura: "170" },
@@ -75,7 +78,8 @@ test("envio clínico recusa dado inválido aninhado", () => {
     answers: {},
   });
   assert.equal(acima.ok, false);
-  if (!acima.ok && acima.fieldErrors) assert.match(acima.fieldErrors.peso ?? "", /entre/);
+  assert.ok(!acima.ok && acima.fieldErrors);
+  assert.match(acima.fieldErrors.peso ?? "", /entre/);
   const campoExtra = parseClinicalSubmission(imc, {
     patient,
     raw: { peso: "70", altura: "170", leito: "2" },

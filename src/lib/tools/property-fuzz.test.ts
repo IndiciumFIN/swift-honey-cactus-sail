@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getTool } from "./catalog.ts";
+import type { ClinicalTool } from "./types.ts";
 import { catalogListIssues } from "./catalog-list.ts";
 import { parseClinicalSubmission, type ClinicalSubmission } from "./input-schema.ts";
 import { minimize } from "./shrink.ts";
@@ -55,7 +56,7 @@ test("propriedades que o validador sustenta", () => {
     const nome = `${" ".repeat(integer(next, 0, 4))}${"a".repeat(120)}`;
     assert.equal(submit(imc, { peso: "70", altura: "170" }, { ...patient, nome }).ok, true);
     assert.equal(submit(imc, { peso: "70", altura: "170" }, { ...patient, nome: "a".repeat(121) }).ok, false);
-    const catalog = structuredClone(braden);
+    const catalog: ClinicalTool = structuredClone(braden);
     const help = "a".repeat(integer(next, 1, 500));
     catalog.criteria![0].help = `  ${help}  `;
     assert.deepEqual(catalogListIssues(catalog), [], `ajuda ${help.length}`);
@@ -64,7 +65,7 @@ test("propriedades que o validador sustenta", () => {
     const extra = structuredClone(braden) as typeof braden & Record<string, string>;
     extra[`solto${trial}`] = "x";
     assert.ok(catalogListIssues(extra).length > 0);
-    const answers = Object.fromEntries(braden.criteria!.map((criterion) => [criterion.id, criterion.choices[0].value]));
+    const answers: Record<string, number> = Object.fromEntries(braden.criteria!.map((criterion) => [criterion.id, criterion.choices[0].value]));
     assert.equal(submit(braden, {}, patient, answers).ok, true);
     assert.equal(submit(braden, {}, patient, { ...answers, fora: trial }).ok, false);
     assert.doesNotThrow(() => catalogListIssues({ kind: trial, aninhado: { a: [null, trial] } }));

@@ -17,7 +17,7 @@
     "preview:stop": "node scripts/preview.mjs stop",
     "typecheck": "tsc --noEmit",
     "check:auth": "node scripts/check-auth-invariant.mjs",
-    "test": "node --test 'scripts/**/*.test.mjs' && node --import ./scripts/register-test-alias.mjs --experimental-strip-types --test src/lib/app-data/app-data.test.ts src/lib/app-data/readiness-schedule.test.ts src/lib/auth/gate-identity.test.ts src/lib/auth/sign-in-gate.test.ts src/lib/preview-path-prefix.test.ts src/lib/desk-boundary.test.ts src/lib/ecosystem-audit.test.ts src/lib/policy-decision.test.ts src/lib/policy-catalog.test.ts src/lib/file-binding.test.ts",
+    "test": "node --test 'scripts/**/*.test.mjs' && node --import ./scripts/register-test-alias.mjs --experimental-strip-types --test src/lib/app-data/app-data.test.ts src/lib/app-data/readiness-schedule.test.ts src/lib/auth/gate-identity.test.ts src/lib/auth/sign-in-gate.test.ts src/lib/preview-path-prefix.test.ts src/lib/desk-boundary.test.ts src/lib/ecosystem-audit.test.ts src/lib/policy-decision.test.ts src/lib/policy-catalog.test.ts src/lib/file-binding.test.ts src/lib/tools/boundary.test.ts src/lib/tools/engine.test.ts src/lib/tools/invalid-data.test.ts src/lib/tools/property-fuzz.test.ts",
     "lint": "eslint .",
     "lint:sql": "node scripts/squawk-gate.mjs",
     "test:pgtap": "node scripts/pgtap-run.mjs",
