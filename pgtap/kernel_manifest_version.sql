@@ -18,7 +18,7 @@ select throws_ok($q$insert into kernel_manifest_version(order_id,version,payload
 select throws_ok($q$update kernel_manifest_version set payload=decode('00','hex') where order_id='tap-manifest-22'$q$,'55000','KERNEL_CHALLENGE_APPEND_ONLY','update rejected');
 select throws_ok($q$delete from kernel_manifest_version where order_id='tap-manifest-22'$q$,'55000','KERNEL_CHALLENGE_APPEND_ONLY','delete rejected');
 select throws_ok($q$truncate kernel_manifest_version$q$,'0A000',null,'truncate root alone blocked by FK');
-select throws_ok($q$truncate kernel_manifest_version, kernel_manifest_bundle_binding, kernel_validator_run_evidence$q$,'55000','KERNEL_CHALLENGE_APPEND_ONLY','truncate complete dependent set blocked by trigger');
+select throws_ok($q$truncate kernel_manifest_version, kernel_manifest_bundle_binding, kernel_validator_run_evidence, work_order_approval_candidate, work_order_approval_review$q$,'55000','KERNEL_CHALLENGE_APPEND_ONLY','truncate complete dependent set blocked by trigger');
 select ok(not has_table_privilege('ce_kernel_verifier','kernel_manifest_version','INSERT'),'verifier has no write grant');
 select is((select status from kernel_manifest where order_id='tap-manifest-22'),'rascunho'::text,'versions do not approve legacy manifest');
 select * from finish();

@@ -34,7 +34,7 @@ select throws_ok($q$insert into work_order_candidate_version(pmo_id,version,iden
  select v.pmo_id,3,v.identity_sha256,convert_to((p.p||'{"version":"3"}')::text,'UTF8'),2,repeat('0',64) from work_order_candidate_version v cross join wo31_payload p where v.pmo_id='tap31-pmo' and v.version=2$q$,'23503',null,'wrong predecessor digest');
 select throws_ok($q$update work_order_identity_candidate set source_revision=2 where pmo_id='tap31-pmo'$q$,'55000','KERNEL_CHALLENGE_APPEND_ONLY','identity append-only');
 select throws_ok($q$delete from work_order_candidate_version where pmo_id='tap31-pmo'$q$,'55000','KERNEL_CHALLENGE_APPEND_ONLY','version append-only');
-select throws_ok($q$truncate work_order_identity_candidate,work_order_candidate_version$q$,'55000','KERNEL_CHALLENGE_APPEND_ONLY','truncate refused');
+select throws_ok($q$truncate work_order_identity_candidate,work_order_candidate_version,work_order_approval_candidate,work_order_approval_review$q$,'55000','KERNEL_CHALLENGE_APPEND_ONLY','truncate refused');
 select is((select count(*) from schema_column where entity in ('work_order_identity_candidate','work_order_candidate_version')),19::bigint,'19 dictionary fields');
 select is((select count(*) from pg_class where oid in ('work_order_identity_candidate'::regclass,'work_order_candidate_version'::regclass) and relrowsecurity),2::bigint,'RLS on both');
 select ok(not has_table_privilege('ce_kernel_verifier','work_order_identity_candidate','SELECT,INSERT,UPDATE,DELETE,TRUNCATE') and not has_table_privilege('ce_kernel_verifier','work_order_candidate_version','SELECT,INSERT,UPDATE,DELETE,TRUNCATE'),'no verifier grant');
