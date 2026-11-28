@@ -1,5 +1,5 @@
 // VIS-12 probe: crawl the real route set, read document.title on every route.
-// Usage: node audit-run/check-titulos.mjs <label> [port]
+// Usage: node audit/run/check-titulos.mjs <label> [port]
 import { chromium } from "playwright";
 import { writeFileSync, mkdirSync } from "node:fs";
 

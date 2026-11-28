@@ -63,12 +63,12 @@ jobs:
       - name: Check PMO fork reconciliation rules
         run: node --test scripts/reconcile-pmo-forks.test.mjs
       - name: Index PMO events across five real branches
-        run: node scripts/audit-pmo-forks.mjs --output audit-evidence/pmo-forks/fork-reconciliation.v1.json
+        run: node scripts/audit-pmo-forks.mjs --output audit/evidence/pmo-forks/fork-reconciliation.v1.json
       - name: Confirm all PMO event branches and conflicts are retained
         run: |
           node --input-type=module - <<'NODE'
           import {readFileSync} from 'node:fs';
-          const p=JSON.parse(readFileSync('audit-evidence/pmo-forks/fork-reconciliation.v1.json','utf8'));
+          const p=JSON.parse(readFileSync('audit/evidence/pmo-forks/fork-reconciliation.v1.json','utf8'));
           const c=p.counts;
           if(c.sourceCount!==5||c.baselineWos!==10||c.candidateDistinctWos!==12)throw Error('PMO_WO_COUNT_CHANGED');
           if(c.baselineEvents!==20||c.candidateDistinctEvents!==28||c.replayOnlyEvents!==8)throw Error('PMO_EVENT_LOSS');
@@ -80,15 +80,15 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ce-pmo-fork-reconciliation
-          path: audit-evidence/pmo-forks/fork-reconciliation.v1.json
+          path: audit/evidence/pmo-forks/fork-reconciliation.v1.json
           retention-days: 30
       - name: Generate exhaustive Git blob/path collision candidate report
-        run: node scripts/audit-main-migration.mjs --output audit-evidence/main-migration/runtime-report.json
+        run: node scripts/audit-main-migration.mjs --output audit/evidence/main-migration/runtime-report.json
       - name: Assert all live branches audited and release still blocked
         run: |
           node --input-type=module - <<'NODE'
           import {readFileSync} from 'node:fs';
-          const r=JSON.parse(readFileSync('audit-evidence/main-migration/runtime-report.json','utf8'));
+          const r=JSON.parse(readFileSync('audit/evidence/main-migration/runtime-report.json','utf8'));
           const scope=JSON.parse(readFileSync('registers/governance/main-migration-scope.v1.json','utf8'));
           if(r.summary.branchesExpected!==scope.branches.length ||
              r.summary.branchesObserved!==scope.branches.length ||
@@ -105,14 +105,14 @@ jobs:
       - name: Inspect every cross-branch collision for approved German registry candidates
         run: |
           node scripts/audit-i18n-collisions.mjs \
-            --report audit-evidence/main-migration/runtime-report.json \
-            --output audit-evidence/main-migration/semantic-i18n-collisions.v1.json
+            --report audit/evidence/main-migration/runtime-report.json \
+            --output audit/evidence/main-migration/semantic-i18n-collisions.v1.json
       - name: Verify semantic audit leaves release authority untouched
         run: |
           node --input-type=module - <<'NODE'
           import {readFileSync} from 'node:fs';
-          const source=JSON.parse(readFileSync('audit-evidence/main-migration/runtime-report.json','utf8'));
-          const r=JSON.parse(readFileSync('audit-evidence/main-migration/semantic-i18n-collisions.v1.json','utf8'));
+          const source=JSON.parse(readFileSync('audit/evidence/main-migration/runtime-report.json','utf8'));
+          const r=JSON.parse(readFileSync('audit/evidence/main-migration/semantic-i18n-collisions.v1.json','utf8'));
           const expected=source.collisions?.length;
           if(!Number.isSafeInteger(expected)||expected<=0||expected!==source.summary.collisionPaths)throw Error('INVALID_SOURCE_COLLISION_COUNT');
           if(r.counts.sourceCollisions!==expected)throw Error('SEMANTIC_SOURCE_COUNT_MISMATCH');
@@ -128,16 +128,16 @@ jobs:
       - name: Generate candidate-only per-path reconciliation register
         run: |
           node scripts/audit-conflict-triage.mjs \
-            --source audit-evidence/main-migration/runtime-report.json \
-            --semantic audit-evidence/main-migration/semantic-i18n-collisions.v1.json \
-            --output audit-evidence/main-migration/canonical-conflict-triage.v1.json
+            --source audit/evidence/main-migration/runtime-report.json \
+            --semantic audit/evidence/main-migration/semantic-i18n-collisions.v1.json \
+            --output audit/evidence/main-migration/canonical-conflict-triage.v1.json
       - name: Assert every path has a status and no fake approval
         run: |
           node --input-type=module - <<'NODE'
           import {readFileSync} from 'node:fs';
-          const source=JSON.parse(readFileSync('audit-evidence/main-migration/runtime-report.json','utf8'));
-          const semantic=JSON.parse(readFileSync('audit-evidence/main-migration/semantic-i18n-collisions.v1.json','utf8'));
-          const r=JSON.parse(readFileSync('audit-evidence/main-migration/canonical-conflict-triage.v1.json','utf8'));
+          const source=JSON.parse(readFileSync('audit/evidence/main-migration/runtime-report.json','utf8'));
+          const semantic=JSON.parse(readFileSync('audit/evidence/main-migration/semantic-i18n-collisions.v1.json','utf8'));
+          const r=JSON.parse(readFileSync('audit/evidence/main-migration/canonical-conflict-triage.v1.json','utf8'));
           const expected=source.collisions?.length;
           if(!Number.isSafeInteger(expected)||expected<=0||expected!==source.summary.collisionPaths)throw Error('INVALID_SOURCE_COLLISION_COUNT');
           if(r.counts.total!==expected||r.items.length!==expected||r.counts.semanticEquivalent!==semantic.counts.semanticEquivalents||r.counts.needingReview!==expected-semantic.counts.semanticEquivalents)throw Error('INCOMPLETE_TRIAGE');
@@ -164,13 +164,13 @@ jobs:
             --source-root .tmp/ce-source-intake/artifacts/fonte/corpus/paginas \
             --expected 8250 \
             --source-commit "$source_sha" \
-            --output audit-evidence/corpus-intake/source-index.v1.jsonl \
-            --summary audit-evidence/corpus-intake/source-summary.v1.json
+            --output audit/evidence/corpus-intake/source-index.v1.jsonl \
+            --summary audit/evidence/corpus-intake/source-summary.v1.json
       - name: Assert full index coverage without authorizing publication
         run: |
           node --input-type=module - <<'NODE'
           import {readFileSync} from 'node:fs';
-          const r=JSON.parse(readFileSync('audit-evidence/corpus-intake/source-summary.v1.json','utf8'));
+          const r=JSON.parse(readFileSync('audit/evidence/corpus-intake/source-summary.v1.json','utf8'));
           if(r.validation.observedCount!==8250 || !r.validation.complete)throw Error('INCOMPLETE_CORPUS');
           if(r.publicationAllowed!==false || r.releaseGate!=='HOLD_HUMAN')throw Error('INVALID_RELEASE_CLAIM');
           console.log('PASS: all 8250 source JSON pages indexed as candidates; rights and clinical review remain blocked');
@@ -181,8 +181,8 @@ jobs:
         with:
           name: ce-source-corpus-candidate-index
           path: |
-            audit-evidence/corpus-intake/source-index.v1.jsonl
-            audit-evidence/corpus-intake/source-summary.v1.json
+            audit/evidence/corpus-intake/source-index.v1.jsonl
+            audit/evidence/corpus-intake/source-summary.v1.json
           retention-days: 30
       - name: Upload versioned-method candidate report (GitHub Actions artifact)
         if: always()
@@ -190,8 +190,8 @@ jobs:
         with:
           name: ce-main-migration-source-collision-report
           path: |
-            audit-evidence/main-migration/runtime-report.json
-            audit-evidence/main-migration/semantic-i18n-collisions.v1.json
-            audit-evidence/main-migration/canonical-conflict-triage.v1.json
+            audit/evidence/main-migration/runtime-report.json
+            audit/evidence/main-migration/semantic-i18n-collisions.v1.json
+            audit/evidence/main-migration/canonical-conflict-triage.v1.json
           retention-days: 30
 # No merge, no file contents exported, no DB writes or production release.

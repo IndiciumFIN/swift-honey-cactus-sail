@@ -5,7 +5,7 @@ on:
       - 'work/editorial-canonical-learning-20261026'
     paths:
       - 'scripts/cko-*'
-      - 'audit-evidence/cko/db-first/**'
+      - 'audit/evidence/cko/db-first/**'
       - 'registers/governance/candidates/**'
       - 'registers/pmo/queue.v1.json'
       - '.github/workflows/cko-canonical-pilot.yml'

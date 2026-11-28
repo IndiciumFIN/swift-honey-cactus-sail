@@ -114,7 +114,7 @@ test('colisão não escolhe vencedor e não entra na main',()=>{
 });
 
 test('banco e segurança em quarentena não entram na fila aplicada',()=>{
-  const report=JSON.parse(readFileSync('audit-evidence/main-migration/quarentena-banco-seguranca.v1.json','utf8'));
+  const report=JSON.parse(readFileSync('audit/evidence/main-migration/quarentena-banco-seguranca.v1.json','utf8'));
   assert.equal(report.applied,false);
   assert.equal(report.releaseGate,'HOLD_HUMAN');
   assert.equal(report.ledger.length,report.blobs);

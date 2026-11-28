@@ -93,7 +93,7 @@ Nada aqui vem de memoria: cada item carrega a evidencia que o produziu.
 ### Contratos CKO fora do vocabulário
 - **Estado:** 310 DIVERGENTES · 1 GRUPOS
 - **Detalhe:** Não reescrever o enum. Aberto: authority_class=CLINICAL (310).
-- **Evidencia:** `audit-evidence/ncos-canonical-source-lineage/schema-drift-delta.v1.json`
+- **Evidencia:** `audit/evidence/ncos-canonical-source-lineage/schema-drift-delta.v1.json`
 
 ### Normativo transversal atômico
 - **Estado:** BLOQUEADO

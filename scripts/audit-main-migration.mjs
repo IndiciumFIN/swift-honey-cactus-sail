@@ -8,7 +8,7 @@ import { validateMigrationManifest, parseTree, parseNameStatus, classifyCandidat
 const manifestPath='registers/governance/main-migration-scope.v1.json';
 const reportPath=process.argv.includes('--output')
   ? process.argv[process.argv.indexOf('--output')+1]
-  : 'audit-evidence/main-migration/runtime-report.json';
+  : 'audit/evidence/main-migration/runtime-report.json';
 const strict=process.argv.includes('--require-promotable');
 if(!reportPath || reportPath.startsWith('-'))throw Error('INVALID_REPORT_PATH');
 const manifest=JSON.parse(readFileSync(manifestPath,'utf8'));

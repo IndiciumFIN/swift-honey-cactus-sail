@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const base = process.env.RESEARCH_E2E_BASE_URL || "http://127.0.0.1:4173";
-const out = "audit-evidence/research-participation";
+const out = "audit/evidence/research-participation";
 mkdirSync(out, { recursive: true });
 
 const evidence = {

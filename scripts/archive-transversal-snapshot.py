@@ -10,8 +10,8 @@ import shutil
 import sys
 
 BASE=Path(__file__).resolve().parents[1]
-READBACK=BASE/"audit-evidence/transversal-acquisition/runs/readback-20261024.v1.json"
-DEST=BASE/"audit-evidence/transversal-acquisition/snapshots/20261024"
+READBACK=BASE/"audit/evidence/transversal-acquisition/runs/readback-20261024.v1.json"
+DEST=BASE/"audit/evidence/transversal-acquisition/snapshots/20261024"
 EXPECTED_SOURCE_RUN=40065059009
 def digest(b:bytes)->str:return hashlib.sha256(b).hexdigest()
 def verify_and_copy(inp:Path,dest:Path):
@@ -38,7 +38,7 @@ def verify_and_copy(inp:Path,dest:Path):
             raise SystemExit("HOLD: source record differs for "+key)
         for path_key,digest_key in [("originalPath","sourceSha256"),("extractedPath","textSha256")]:
             if path_key not in source:continue
-            relative=source[path_key].removeprefix("audit-evidence/transversal-acquisition/")
+            relative=source[path_key].removeprefix("audit/evidence/transversal-acquisition/")
             p=Path(relative)
             if p.is_absolute() or ".." in p.parts or not relative.startswith(("public-acts/","public-standards-w3c/")):
                 raise SystemExit("HOLD: unsafe source path")
@@ -47,7 +47,7 @@ def verify_and_copy(inp:Path,dest:Path):
                 raise SystemExit("HOLD: content mismatch "+str(p))
             allow.add(str(p))
         if "licenseNoticePath" in source:
-            relative=source["licenseNoticePath"].removeprefix("audit-evidence/transversal-acquisition/")
+            relative=source["licenseNoticePath"].removeprefix("audit/evidence/transversal-acquisition/")
             p=Path(relative)
             if p.is_absolute() or ".." in p.parts or not relative.startswith("public-standards-w3c/"):
                 raise SystemExit("HOLD: unsafe license path")

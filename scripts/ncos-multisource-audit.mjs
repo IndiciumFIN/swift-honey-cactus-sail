@@ -6,7 +6,7 @@ const root=new URL("../",import.meta.url);
 const read=(path)=>readFileSync(new URL(path,root));
 const json=(path)=>JSON.parse(read(path).toString("utf8"));
 const snapshotPath="registers/governance/ncos-source-universe-supabase-snapshot-20261114.v1.json";
-const indexPath="audit-evidence/transversal-acquisition/article-index/20261024/index-manifest.json";
+const indexPath="audit/evidence/transversal-acquisition/article-index/20261024/index-manifest.json";
 const snapshot=json(snapshotPath);
 const index=json(indexPath);
 const clinicalSources=json("contracts/entities/tool-sources.v1.json").items;
@@ -45,7 +45,7 @@ const envelope={
    report.holds.length?"HOLD_HUMAN_SOURCE_REVIEW":"EVIDENCE_ONLY_NOT_RELEASE",
  releaseEligible:false
 };
-const folder=new URL("../audit-evidence/ncos-multisource-universe/",import.meta.url);
+const folder=new URL("../audit/evidence/ncos-multisource-universe/",import.meta.url);
 mkdirSync(folder,{recursive:true});
 writeFileSync(new URL("universe-report.v1.json",folder),JSON.stringify(envelope,null,2)+"\n");
 console.log("NCOS_MULTISOURCE_COUNTS "+JSON.stringify(report.counts));

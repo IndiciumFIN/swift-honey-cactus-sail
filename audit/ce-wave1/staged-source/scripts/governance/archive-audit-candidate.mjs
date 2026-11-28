@@ -2,14 +2,14 @@
 /**
  * Create a compact, integrity-checked CI artifact OUTSIDE the repository.
  * Historical report is NEVER deleted or rewritten. No automatic promotion.
- * Usage: node scripts/governance/archive-audit-candidate.mjs /tmp/ce-audit-evidence
+ * Usage: node scripts/governance/archive-audit-candidate.mjs /tmp/ce-audit/evidence
  */
 import { createHash } from 'node:crypto';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
-const out = resolve(process.argv[2] || '/tmp/ce-audit-evidence');
+const out = resolve(process.argv[2] || '/tmp/ce-audit/evidence');
 const reportPath = 'audit/branch-canonicalization/current.json';
 const source = readFileSync(reportPath);
 const report = JSON.parse(source.toString('utf8'));

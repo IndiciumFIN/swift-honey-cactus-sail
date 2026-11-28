@@ -46,7 +46,7 @@ const checks = [
   { id: 'separated-migration-build', pass: !/"build":\s*"[^"]*db:migrate/.test(read('package.json')), detail: 'Build does not automatically mutate database' },
   { id: 'has-structured-template-contracts', pass: existsSync(join(root, 'src/lib/template-contract.ts')), detail: 'Contract declaration exists (usage not proven)' },
   { id: 'has-tool-engine-unit-tests', pass: walk('src').some((p) => /tools\/.*\.test\./.test(p)), detail: 'Clinical boundary tests exist' },
-  { id: 'has-runtime-visual-evidence', pass: existsSync(join(root, 'audit-evidence/visual')), detail: 'Actual screenshots available' },
+  { id: 'has-runtime-visual-evidence', pass: existsSync(join(root, 'audit/evidence/visual')), detail: 'Actual screenshots available' },
 ];
 const result = { source: 'offline backup', files: walk('src').length + walk('public').length, routes: routes.length, tools: tools.length, sitemapUrls: sitemap.length, checks, passed: checks.filter((x) => x.pass).length, failed: checks.filter((x) => !x.pass).length };
 process.stdout.write(JSON.stringify(result, null, 2) + '\n');

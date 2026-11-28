@@ -4,7 +4,7 @@
  * NÃO aprova conteúdo e NÃO autoriza promoção.
  *
  * Executar: node --test scripts/cko-db-first-evidence.test.mjs
- * Evidência: audit-evidence/cko/db-first/20261026/apgar-fugulin-live-readback.json
+ * Evidência: audit/evidence/cko/db-first/20261026/apgar-fugulin-live-readback.json
  */
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -13,7 +13,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const path = resolve(root, "audit-evidence/cko/db-first/20261026/apgar-fugulin-live-readback.json");
+const path = resolve(root, "audit/evidence/cko/db-first/20261026/apgar-fugulin-live-readback.json");
 if (!existsSync(path)) {
   test("CKO DB evidence checks remain blocked until the deferred snapshot is restored", {
     skip: "NOT_RUN: the read-only live-readback snapshot is deferred; no fixture was synthesized.",

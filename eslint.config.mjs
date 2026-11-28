@@ -17,7 +17,7 @@ export default tseslint.config(
       "_archive/**",
       "intake/**",
       "artifacts/**",
-      "audit-evidence/**",
+      "audit/evidence/**",
       "src/routeTree.gen.ts",
     ],
   },

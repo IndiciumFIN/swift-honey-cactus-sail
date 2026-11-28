@@ -20,7 +20,7 @@ const rows=registry.items.map(row=>[
   "","","",""
 ]);
 if(rows.length!==48||rows.filter(row=>!row[6]).length!==2)throw Error("HOLD_INVALID_SOURCE_ALTERNATIVES");
-const output="audit-evidence/curiosidades/mem-source-review.v1.csv";
-mkdirSync("audit-evidence/curiosidades",{recursive:true});
+const output="audit/evidence/curiosidades/mem-source-review.v1.csv";
+mkdirSync("audit/evidence/curiosidades",{recursive:true});
 writeFileSync(output,"\uFEFF"+[header,...rows].map(row=>row.map(csv).join(",")).join("\n")+"\n","utf8");
 console.log(JSON.stringify({result:"PASS_METADATA_CSV_ONLY",rows:rows.length,output,publication:false}));

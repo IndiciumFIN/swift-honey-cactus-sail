@@ -236,7 +236,7 @@ if (opaLocal.status !== 0) {
     evidencia: "scripts/ce-check.mjs",
   });
 }
-const driftPath = "audit-evidence/ncos-canonical-source-lineage/schema-drift-delta.v1.json";
+const driftPath = "audit/evidence/ncos-canonical-source-lineage/schema-drift-delta.v1.json";
 if (existsSync(driftPath)) {
   const drift = JSON.parse(readFileSync(driftPath, "utf8"));
   if ((drift.totalEnumDrift ?? 0) > 0) {

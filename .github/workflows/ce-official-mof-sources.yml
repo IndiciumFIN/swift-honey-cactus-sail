@@ -29,9 +29,9 @@ jobs:
         shell: bash
         run: |
           test "$GITHUB_REF" = 'refs/heads/canonical/supabase-skeleton-20261101'
-          mkdir -p audit-evidence/mof-foundation-recovery/20261102/source-integrity
-          cp artifacts/ce-agents/official-mof-source-integrity.json audit-evidence/mof-foundation-recovery/20261102/source-integrity/manifest.json
-          git add audit-evidence/mof-foundation-recovery/20261102/source-integrity/manifest.json
+          mkdir -p audit/evidence/mof-foundation-recovery/20261102/source-integrity
+          cp artifacts/ce-agents/official-mof-source-integrity.json audit/evidence/mof-foundation-recovery/20261102/source-integrity/manifest.json
+          git add audit/evidence/mof-foundation-recovery/20261102/source-integrity/manifest.json
           if ! git diff --cached --quiet; then
             git config user.name 'CE Normative Source Auditor'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -1,5 +1,5 @@
 // VIS-12 gate: rotas protegidas que terminam em /login carregam `de` no título.
-// Usage: node audit-run/check-entrada.mjs [port]
+// Usage: node audit/run/check-entrada.mjs [port]
 import { chromium } from "playwright";
 
 const port = process.argv[2] ?? "4187";

@@ -13,7 +13,7 @@ process.env.BETTER_AUTH_SECRET=randomBytes(32).toString("hex");
 const {createServer}=await import("vite");
 const server=await createServer({server:{host:"127.0.0.1",port:4174,strictPort:true}});
 let browser;
-const dir="audit-evidence/admin-ux";
+const dir="audit/evidence/admin-ux";
 try{
  await server.listen();
  const {dbSource,getPglite}=await server.ssrLoadModule("/src/lib/db.ts");

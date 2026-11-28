@@ -5,8 +5,8 @@
   "limit_statement": "PASS APENAS integridade SHA-256 do documento já arquivado e validação do schema da fonte. Sem revisão do teor, anexos, vigência, direitos completos, requisitos por cláusula ou admissão Kernel.",
   "output_sha256": "70492d9eb489370308133a9da9755b3439bb056332f3599f47bfb5c0b7473f55",
   "provenance_refs": [
-    "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json",
-    "audit-evidence/transversal-acquisition/snapshots/20261024/public-standards-w3c/trv-010/original.html"
+    "audit/evidence/transversal-acquisition/snapshots/20261024/manifest.json",
+    "audit/evidence/transversal-acquisition/snapshots/20261024/public-standards-w3c/trv-010/original.html"
   ],
   "result": "PASS",
   "run_at": "2026-10-24T06:41:07.206345+00:00",

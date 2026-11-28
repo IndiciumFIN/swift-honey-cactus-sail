@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '../..');
-const INPUT = join(ROOT, 'audit-evidence/supabase-canonical/20261101/schemas');
+const INPUT = join(ROOT, 'audit/evidence/supabase-canonical/20261101/schemas');
 const OUTPUT = join(ROOT, 'artifacts/ce-agents');
 const WO = 'WO-CE-DB-SKELETON-001';
 const PROJECT_REF = 'pgsybzggewhinaniybiy';

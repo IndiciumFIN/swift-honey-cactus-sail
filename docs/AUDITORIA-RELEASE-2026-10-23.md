@@ -25,7 +25,7 @@
 | 200 testes Node/TS | NÃO REPRODUZIDOS neste ambiente |
 | `tsc --noEmit` | BLOQUEADO pela ausência de node_modules/types; não é evidência de erro no código |
 | `npm run build:spa` | NÃO REPRODUZIDO; o ZIP declara 52 HTML, sem verificação de build novo |
-| Verificação JSON | 612 JSONs válidos, 1 arquivo de evidência SEO vazio (`audit-evidence/.../live-probe.json`) e `tsconfig.json` com comentários JSONC (esperado para TypeScript) |
+| Verificação JSON | 612 JSONs válidos, 1 arquivo de evidência SEO vazio (`audit/evidence/.../live-probe.json`) e `tsconfig.json` com comentários JSONC (esperado para TypeScript) |
 | Navegação, acessibilidade e comparação visual | NÃO HOMOLOGADAS; sem build executável e captura E2E |
 
 ## Achados classificados

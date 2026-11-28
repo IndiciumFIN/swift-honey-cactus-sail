@@ -65,10 +65,10 @@ jobs:
           test "$GITHUB_REF" = 'refs/heads/canonical/supabase-skeleton-20261101'
           test -f artifacts/ce-agents/skeleton/index.json
           mkdir -p registers/canonical/supabase-skeleton/20261101
-          mkdir -p audit-evidence/supabase-canonical/20261101/validation
+          mkdir -p audit/evidence/supabase-canonical/20261101/validation
           cp -R artifacts/ce-agents/skeleton/. registers/canonical/supabase-skeleton/20261101/
-          cp artifacts/ce-agents/checker.json artifacts/ce-agents/audit.json artifacts/ce-agents/run-summary.json artifacts/ce-agents/relational-normal-forms-precheck.json audit-evidence/supabase-canonical/20261101/validation/
-          git add audit-evidence/supabase-canonical/20261101/schemas/ audit-evidence/supabase-canonical/20261101/validation/ registers/canonical/supabase-skeleton/20261101/
+          cp artifacts/ce-agents/checker.json artifacts/ce-agents/audit.json artifacts/ce-agents/run-summary.json artifacts/ce-agents/relational-normal-forms-precheck.json audit/evidence/supabase-canonical/20261101/validation/
+          git add audit/evidence/supabase-canonical/20261101/schemas/ audit/evidence/supabase-canonical/20261101/validation/ registers/canonical/supabase-skeleton/20261101/
           if ! git diff --cached --quiet; then
             git config user.name 'CE Deterministic Catalog Agent'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

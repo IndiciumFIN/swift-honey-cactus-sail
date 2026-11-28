@@ -27,7 +27,7 @@ from PIL import Image, ImageEnhance, ImageDraw
 import os, sys
 
 SRC = sys.argv[1]
-OUT = "audit-evidence/brand"
+OUT = "audit/evidence/brand"
 NAVY = (0x1A, 0x3E, 0x74)
 os.makedirs(OUT, exist_ok=True)
 

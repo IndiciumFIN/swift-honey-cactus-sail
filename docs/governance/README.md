@@ -17,7 +17,7 @@ template, artefato, preview ou deploy avance sem:
 O repositório já possui camadas que são fundamentais para governança:
 - `contracts/`: contratos e escalas de validação
 - `registers/`: evidência e decisões
-- `audit-evidence/`: rastreio e evidência executiva
+- `audit/evidence/`: rastreio e evidência executiva
 - `scripts/`: validadores e gates
 - `src/`: modelo do domínio e projeções do front-end
 - `docs/`: contexto, pendências e normas

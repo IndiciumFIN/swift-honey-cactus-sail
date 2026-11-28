@@ -3,7 +3,7 @@
   "canonical_id": "transversal-public.decreto-8-771-2016.source",
   "integrity": {
     "sha256": "29873f0d0384c5238e7012170caae7f657753cefb6b16ebe45bf5365f0995f0b",
-    "snapshot_ref": "audit-evidence/transversal-acquisition/snapshots/20261024/public-acts/decreto-8-771-2016/original.html"
+    "snapshot_ref": "audit/evidence/transversal-acquisition/snapshots/20261024/public-acts/decreto-8-771-2016/original.html"
   },
   "jurisdiction": "Brasil",
   "locator": {
@@ -11,8 +11,8 @@
     "uri": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8771.htm"
   },
   "provenance_refs": [
-    "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json",
-    "audit-evidence/transversal-acquisition/snapshots/20261024/public-acts/decreto-8-771-2016/original.html"
+    "audit/evidence/transversal-acquisition/snapshots/20261024/manifest.json",
+    "audit/evidence/transversal-acquisition/snapshots/20261024/public-acts/decreto-8-771-2016/original.html"
   ],
   "retrieved_at": "2026-10-24",
   "rights": "UNKNOWN",

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { loadCandidateSnapshot, inspectGraph, enumerateSyntheticDomains } from "./cko-canonical-pilot.mjs";
 
-const snapshotPath = new URL("../audit-evidence/cko/db-first/20261026/candidate-canonical-tool-graph.json", import.meta.url);
+const snapshotPath = new URL("../audit/evidence/cko/db-first/20261026/candidate-canonical-tool-graph.json", import.meta.url);
 if (!existsSync(snapshotPath)) {
   test("CKO candidate graph tests remain blocked until deferred read-only evidence is restored", {
     skip: "NOT_RUN: candidate graph is a deferred evidence artifact; no fixture was synthesized.",

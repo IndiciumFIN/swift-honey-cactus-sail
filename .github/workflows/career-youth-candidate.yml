@@ -47,8 +47,8 @@ jobs:
         with:
           name: career-youth-dbfirst-candidate-evidence
           path: |
-            audit-evidence/career-youth/*.png
-            audit-evidence/career-youth/evidence.json
+            audit/evidence/career-youth/*.png
+            audit/evidence/career-youth/evidence.json
             /tmp/career-vite.log
           if-no-files-found: warn
           retention-days: 7

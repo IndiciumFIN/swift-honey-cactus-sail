@@ -23,7 +23,7 @@ npm run build
 | `scripts/` | gates e auditores |
 | `contracts/` | contratos e pacotes CKO |
 | `registers/` | registros e decisões. Não são, sozinhos, admissão do Kernel |
-| `audit/` `audit-run/` `audit-evidence/` | evidência de execução |
+| `audit/` | evidência, execução e baseline. As corridas ficam em `audit/run/` e os bytes em `audit/evidence/` |
 | `docs/PENDENCIAS.md` | pendências medidas |
 
 ## Auth e banco

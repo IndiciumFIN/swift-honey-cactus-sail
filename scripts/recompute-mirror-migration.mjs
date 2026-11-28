@@ -6,7 +6,7 @@ import { dirname } from "node:path";
 import { classifyCandidateRisk, detectMainMigrationCollisions, parseTree, quarantineCollision } from "./lib/main-migration-core.mjs";
 
 const gitDir = "intake/mirrors/dev-chatgpt-workspace.git";
-const out = "audit-evidence/main-migration/mirror-recompute.v1.json";
+const out = "audit/evidence/main-migration/mirror-recompute.v1.json";
 
 function rawGit(...args) {
   return execFileSync("git", ["--git-dir", gitDir, ...args], {

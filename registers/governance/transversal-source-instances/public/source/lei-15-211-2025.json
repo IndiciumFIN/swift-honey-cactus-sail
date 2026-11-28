@@ -3,7 +3,7 @@
   "canonical_id": "transversal-public.lei-15-211-2025.source",
   "integrity": {
     "sha256": "723c3c7254ef0742ef25bc940e81a0382701c208edc21d14655e023be4d41e6d",
-    "snapshot_ref": "audit-evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-15-211-2025/original.html"
+    "snapshot_ref": "audit/evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-15-211-2025/original.html"
   },
   "jurisdiction": "Brasil",
   "locator": {
@@ -11,8 +11,8 @@
     "uri": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm"
   },
   "provenance_refs": [
-    "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json",
-    "audit-evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-15-211-2025/original.html"
+    "audit/evidence/transversal-acquisition/snapshots/20261024/manifest.json",
+    "audit/evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-15-211-2025/original.html"
   ],
   "retrieved_at": "2026-10-24",
   "rights": "UNKNOWN",

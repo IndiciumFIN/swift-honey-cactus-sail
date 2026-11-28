@@ -5,7 +5,7 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {reconcilePmoForks,PMO_SOURCE_ORDER} from './lib/reconcile-pmo-forks.mjs';
 
-const output=process.argv.includes('--output')?process.argv[process.argv.indexOf('--output')+1]:'audit-evidence/pmo-forks/fork-reconciliation.v1.json';
+const output=process.argv.includes('--output')?process.argv[process.argv.indexOf('--output')+1]:'audit/evidence/pmo-forks/fork-reconciliation.v1.json';
 if(!output||output.startsWith('-')||output==='registers/pmo/queue.v1.json')throw Error('UNSAFE_OUTPUT_PATH');
 const exec=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:20*1024*1024,stdio:['ignore','pipe','pipe']}).trim();
 const sources=PMO_SOURCE_ORDER.map(ref=>{

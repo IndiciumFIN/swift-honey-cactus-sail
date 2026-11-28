@@ -75,7 +75,7 @@ const lineages={
  status:(result.errors.length||result.holds.length)?"HOLD_HUMAN":"PASS",
  releaseEligible:false
 };
-const out=new URL("../audit-evidence/ncos-canonical-source-lineage/",import.meta.url);
+const out=new URL("../audit/evidence/ncos-canonical-source-lineage/",import.meta.url);
 mkdirSync(out,{recursive:true});
 writeFileSync(new URL("lineage-candidate.v1.json",out),JSON.stringify(lineages,null,2)+"\n");
 console.log("NCOS_CKO_SOURCE_FIRST_SUMMARY "+JSON.stringify(result.counts));

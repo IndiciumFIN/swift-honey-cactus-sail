@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 
-const OUT = "audit-evidence/visual";
+const OUT = "audit/evidence/visual";
 mkdirSync(OUT, { recursive: true });
 const b = await chromium.launch();
 const rows = [];

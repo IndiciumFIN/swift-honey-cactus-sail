@@ -9,7 +9,7 @@ import datetime,hashlib,json,re,sys
 
 ROOT=Path(__file__).resolve().parents[1]
 CATALOG=ROOT/"registers/governance/transversal-standards-candidates.v1.json"
-OUT=ROOT/"audit-evidence/transversal-acquisition/snapshots/20261024-extended/emag"
+OUT=ROOT/"audit/evidence/transversal-acquisition/snapshots/20261024-extended/emag"
 OFFICIAL_URL="https://emag.governoeletronico.gov.br/"
 LICENSE_URL="https://creativecommons.org/licenses/by/4.0/"
 class Extract(HTMLParser):

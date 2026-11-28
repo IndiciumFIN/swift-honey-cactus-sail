@@ -21,7 +21,7 @@
       "fact": "Em 27/11/2026 a fonte CFM Parecer 28/2020 foi retirada da cadeia da Aldrete. A página não afirma corte de alta de 8 nem de 9 pontos e não usa conselho de medicina. A soma dos itens permanece. Os 7 HOLDs de validação e o gate de MD continuam. A camada clínica não reabre por esta troca.",
       "evidence_refs": [
         "SCL-001-ALDRETE-universal-validation-v0.3.0#remaining_holds",
-        "audit-evidence/consolidado/resultado.json",
+        "audit/evidence/consolidado/resultado.json",
         "contracts/entities/tool-sources.v1.json#SRC-CFM-PARECER-28-2020",
         "contracts/entities/tool-bindings.v1.json#AB-ALDRETE-BAND-OK"
       ],
@@ -226,15 +226,15 @@
       "updated_at": "2026-10-24",
       "provenance_refs": [
         "docs/CKO-POL-UT-001.md",
-        "audit-evidence/transversal-acquisition/article-index/20261024/index-manifest.json"
+        "audit/evidence/transversal-acquisition/article-index/20261024/index-manifest.json"
       ],
       "finding_type": "TEST_GAP",
       "severity": "MEDIUM",
       "fact": "O índice mecânico identificou 1.577 cabeçalhos 'Art.' em 21 atos brasileiros; 16 documentos contêm sinais de anexos e/ou numeração repetida. São indicações de revisão, não comprovação de erro ou requisitos normativos. Não há revisão artigo a artigo, vigência, anexos ou validação de aplicabilidade.",
       "evidence_refs": [
-        "audit-evidence/transversal-acquisition/article-index/20261024/index-manifest.json",
+        "audit/evidence/transversal-acquisition/article-index/20261024/index-manifest.json",
         "scripts/verify-transversal-public-article-index.py",
-        "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json"
+        "audit/evidence/transversal-acquisition/snapshots/20261024/manifest.json"
       ],
       "root_cause_status": "PENDING",
       "remediation_task_refs": [],

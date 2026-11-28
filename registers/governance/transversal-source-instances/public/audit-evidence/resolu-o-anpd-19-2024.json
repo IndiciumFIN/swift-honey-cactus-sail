@@ -5,8 +5,8 @@
   "limit_statement": "PASS APENAS integridade SHA-256 do documento já arquivado e validação do schema da fonte. Sem revisão do teor, anexos, vigência, direitos completos, requisitos por cláusula ou admissão Kernel.",
   "output_sha256": "f2b2f7dc1eb5a7db727a2c29c53f70be28eaac9106f76087b27d375457c266c4",
   "provenance_refs": [
-    "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json",
-    "audit-evidence/transversal-acquisition/snapshots/20261024/public-acts/resolucao-anpd-19-2024/original.html"
+    "audit/evidence/transversal-acquisition/snapshots/20261024/manifest.json",
+    "audit/evidence/transversal-acquisition/snapshots/20261024/public-acts/resolucao-anpd-19-2024/original.html"
   ],
   "result": "PASS",
   "run_at": "2026-10-24T06:41:07.205677+00:00",

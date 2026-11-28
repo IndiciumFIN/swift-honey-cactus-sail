@@ -1,5 +1,5 @@
 /**
- * shell-composition probe — extends audit-run/probe-after.mjs (brand-iconography).
+ * shell-composition probe — extends audit/run/probe-after.mjs (brand-iconography).
  * Same measurement contract (brandBox, distortion, iconSizes, controls, dots) plus:
  *  - fixed chrome strip geometry per viewport
  *  - full interactive-target sweep (chrome + nav + scale-chip + hint-btn)

@@ -3,7 +3,7 @@
 import {readFileSync,readdirSync,mkdirSync,writeFileSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import pg from 'pg';
-const root=resolve(import.meta.dirname,'../..'),dir=join(root,'audit-evidence/supabase-canonical/20261101/schemas');
+const root=resolve(import.meta.dirname,'../..'),dir=join(root,'audit/evidence/supabase-canonical/20261101/schemas');
 const reportPath=join(root,'artifacts/ce-agents/local-physical-ddl-parity.json');
 const previous=JSON.parse(readFileSync(join(root,'artifacts/ce-agents/local-physical-ddl.json'),'utf8'));
 const url=process.env.CE_DB_LOCAL_URL;

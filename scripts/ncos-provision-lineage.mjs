@@ -17,7 +17,7 @@ const artifact={
  approval:"HOLD_HUMAN",releaseEligible:false,noLegalTextInferred:true,
  governance:"Explicit amendment and derived snapshot provenance must not be mistaken for a new official enactment or clinical sign-off"
 };
-const out=new URL("../audit-evidence/ncos-multisource-universe/",import.meta.url);
+const out=new URL("../audit/evidence/ncos-multisource-universe/",import.meta.url);
 mkdirSync(out,{recursive:true});
 writeFileSync(new URL("regulatory-atom-source-chain.v1.json",out),JSON.stringify(artifact,null,2)+"\n");
 console.log("NCOS_REGULATORY_LINEAGE "+JSON.stringify(artifact.counts));

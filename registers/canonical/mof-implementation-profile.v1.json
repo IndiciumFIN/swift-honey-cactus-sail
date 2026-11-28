@@ -12,7 +12,7 @@
       "role": "PRIMARY_FORMAL_BASELINE",
       "officialUrl": "https://www.omg.org/spec/MOF/2.5.1",
       "documentId": "formal/19-10-01",
-      "integrityManifest": "audit-evidence/mof-foundation-recovery/20261102/source-integrity/manifest.json",
+      "integrityManifest": "audit/evidence/mof-foundation-recovery/20261102/source-integrity/manifest.json",
       "sha256": "9a4442a6a1297615957a367181db0a1cf926b90daf27ca9106fe435d076a008f",
       "storagePolicy": "BIBLIOGRAPHIC_METADATA_AND_DIGEST_ONLY",
       "complianceLevel": "NOT_CLAIMED"
@@ -121,7 +121,7 @@
         "level": "M3",
         "meaning": "Foundational meta-metamodel grammar and constraints",
         "sources": [
-          "audit-evidence/mof-foundation-recovery/20261102/sources/01_CKO_M3_META_METAMODEL_v1.0.0-rc3.schema.json"
+          "audit/evidence/mof-foundation-recovery/20261102/sources/01_CKO_M3_META_METAMODEL_v1.0.0-rc3.schema.json"
         ],
         "status": "CANDIDATE_ONLY"
       },
@@ -217,7 +217,7 @@
       "registers/canonical/mof-profile-decision.v1.json",
       "scripts/ce-agents/check-mof-profile-decision.mjs",
       ".github/workflows/ce-mof-profile-gate.yml",
-      "audit-evidence/mof-foundation-recovery/20261102/EMOF_CMOF_IMPLEMENTATION_DECISION.md"
+      "audit/evidence/mof-foundation-recovery/20261102/EMOF_CMOF_IMPLEMENTATION_DECISION.md"
     ]
   }
 }

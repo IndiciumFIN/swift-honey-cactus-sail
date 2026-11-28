@@ -79,8 +79,8 @@ jobs:
         with:
           name: curiosidades-preview-evidence
           path: |
-            audit-evidence/curiosidades/*.png
-            audit-evidence/curiosidades/mem-editorial-find-register.v1.json
-            audit-evidence/curiosidades/mem-source-review.v1.csv
+            audit/evidence/curiosidades/*.png
+            audit/evidence/curiosidades/mem-editorial-find-register.v1.json
+            audit/evidence/curiosidades/mem-source-review.v1.csv
           if-no-files-found: warn
           retention-days: 7

@@ -3,7 +3,7 @@
 import {readFileSync,readdirSync,mkdirSync,writeFileSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 const root=resolve(import.meta.dirname,'../..');
-const dir=join(root,'audit-evidence/supabase-canonical/20261101/schemas');
+const dir=join(root,'audit/evidence/supabase-canonical/20261101/schemas');
 const dest=join(root,'artifacts/ce-agents/relational-normal-forms-precheck.json');
 const files=readdirSync(dir).filter(x=>x.endsWith('.json')).sort();
 const schemas=files.map(f=>JSON.parse(readFileSync(join(dir,f),'utf8')));

@@ -435,26 +435,6 @@ export function normalizeHeadContext(ctx = {}) {
   };
 }
 
-// Default PWA metadata must never replace the application's own head tags.
-function declaredPwaKeys(html) {
-  const head = html.match(/<head\b[^>]*>([\s\S]*?)(?:<\/head\s*>|$)/i)?.[1] ?? "";
-  const markup = head.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
-  const keys = new Set();
-  for (const match of markup.matchAll(/<(link|meta)\b((?:"[^"]*"|'[^']*'|[^'">])*)>/gi)) {
-    const attrs = new Map();
-    for (const attr of match[2].matchAll(/([^\s=/"'<>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?/g)) {
-      const name = attr[1].toLowerCase();
-      if (!attrs.has(name)) attrs.set(name, (attr[2] ?? attr[3] ?? attr[4] ?? "").toLowerCase());
-    }
-    if (match[1].toLowerCase() === "link") {
-      for (const rel of (attrs.get("rel") ?? "").split(/\s+/)) keys.add(rel);
-    } else if (attrs.has("name")) {
-      keys.add(attrs.get("name"));
-    }
-  }
-  return keys;
-}
-
 export function injectGrokPwaHead(html, ctx = {}) {
   if (typeof html !== "string") return html;
   const { site, projectId, creator, creatorId, host, cwd } = normalizeHeadContext(ctx);
@@ -468,9 +448,12 @@ export function injectGrokPwaHead(html, ctx = {}) {
   let next = stripShareMetaTags(html);
   if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
 
-  const declared = declaredPwaKeys(next);
   const missing = grokPwaHeadTags(appName)
-    .filter(([key]) => !declared.has(key))
+    .filter(([key]) => {
+      if (key === "manifest") return !next.includes('href="/__grok/manifest.webmanifest"');
+      if (key === "apple-touch-icon") return !next.includes('href="/__grok/icon-180.png"');
+      return !next.includes(`name="${key}"`);
+    })
     .map(([, tag]) => tag);
 
   next = insertAfterHeadOpen(

@@ -10,9 +10,9 @@
 - **22 referências históricas** com identificação/metadados, mas sem cópia integral. Dessas, **21** continuam candidatas à aplicação/aquisição; **IFRS S1/S2 foi excluída por não aplicabilidade justificada** ao produto de enfermagem, mantendo o registro.
 
 Os primeiros 24 foram copiados exatamente da execução [40065059009](https://github.com/IndiciumFIN/dev-chatgpt-workspace/actions/runs/40065059009), com validação dos hashes **depois** de adicionar ao índice do Git, e foram arquivados em:
-[Snapshot](../../audit-evidence/transversal-acquisition/snapshots/20261024/SNAPSHOT-MANIFEST.json).
+[Snapshot](../../audit/evidence/transversal-acquisition/snapshots/20261024/SNAPSHOT-MANIFEST.json).
 O eMAG foi preservado separadamente em:
-[Evidência eMAG](../../audit-evidence/transversal-acquisition/snapshots/20261024-extended/emag/evidence.json).
+[Evidência eMAG](../../audit/evidence/transversal-acquisition/snapshots/20261024-extended/emag/evidence.json).
 
 ## Lacunas técnicas e jurídicas (sem introduzir nova classificação)
 

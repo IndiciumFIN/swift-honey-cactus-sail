@@ -105,14 +105,14 @@ test("PMO queue preserves its recorded state without inferring an unrecorded pil
 
 test("source and consent gates cannot be bypassed by synthetic replay PASS", {
   skip: missingFiles([
-    "audit-evidence/cko/db-first/20261026/candidate-canonical-tool-graph.json",
-    "audit-evidence/cko/db-first/20261026/independent-replay-checks.json",
+    "audit/evidence/cko/db-first/20261026/candidate-canonical-tool-graph.json",
+    "audit/evidence/cko/db-first/20261026/independent-replay-checks.json",
   ]).length
     ? "NOT_RUN: DB-derived graph/replay evidence is deferred; no fixture was synthesized."
     : undefined,
 }, () => {
-  const graph = read("audit-evidence/cko/db-first/20261026/candidate-canonical-tool-graph.json");
-  const checks = read("audit-evidence/cko/db-first/20261026/independent-replay-checks.json");
+  const graph = read("audit/evidence/cko/db-first/20261026/candidate-canonical-tool-graph.json");
+  const checks = read("audit/evidence/cko/db-first/20261026/independent-replay-checks.json");
   assert.equal(checks.summary.clinical_authorization,false);
   assert.ok(graph.records.every(x=>x.candidate_only &&
     x.tool_state.source_of_truth === false &&

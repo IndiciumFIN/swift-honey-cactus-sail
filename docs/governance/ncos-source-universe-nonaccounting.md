@@ -26,7 +26,7 @@ O editorial é uma projeção e fonte adicional de interpretação autoral, **n�
 
 \`registers/governance/ncos-source-universe-supabase-snapshot-20261114.v1.json\` é um espelho **somente metadados**, criado por consultas SQL somente leitura, sem replicar trechos integrais, direitos protegidos ou dados pessoais. Não atualiza sozinho em CI: requer nova captura autorizada no Supabase; o CI sempre trabalha sobre o snapshot versionado e sobre arquivos GitHub verificáveis.
 
-\`node scripts/ncos-multisource-audit.mjs --inventory\` valida integridade de referências e emite \`audit-evidence/ncos-multisource-universe/universe-report.v1.json\`.
+\`node scripts/ncos-multisource-audit.mjs --inventory\` valida integridade de referências e emite \`audit/evidence/ncos-multisource-universe/universe-report.v1.json\`.
 \`node scripts/ncos-multisource-audit.mjs --enforce-release\` bloqueia admissão/liberação enquanto fontes/átomos/rights não comprovados persistirem. Testes \`node --test scripts/ncos-multisource-audit.test.mjs\`. Nenhum script conecta em Supabase/Neon, altera tabelas, traduz normas licenciadas ou aprova publicação.
 
 ## Bloqueios
@@ -51,7 +51,7 @@ The source manifest \`registers/governance/ncos-drive-atomization-recovery-20261
 
 To independently re-run the comparison after legitimately acquiring the same PDFs:
 \`node scripts/ncos-recheck-original-pdf-bytes.mjs /path/to/authorized/drive/pdfs\`
-This generates \`audit-evidence/ncos-multisource-universe/pdf-independent-byte-check.v1.json\` and exits nonzero on any missing or mismatched file. Synthetic negative cases run automatically in CI.
+This generates \`audit/evidence/ncos-multisource-universe/pdf-independent-byte-check.v1.json\` and exits nonzero on any missing or mismatched file. Synthetic negative cases run automatically in CI.
 
 **Still unresolved:** 17 JSONL artifacts are not independently located or byte-hash-verified. Even a fully matching source PDF does not prove exact atom segmentation or semantic correctness; all 17 clinical sign-offs and publication decisions remain HOLD. Respect source rights, including academic literature and licensed standards.
 
@@ -74,7 +74,7 @@ Two metadata-only delta manifests were derived without content or SQL writes:
 - \`registers/governance/ncos-rights-triage-20261114.v1.json\`: 17 original PDF SHA256 identities; **six** have specific publisher/license terms located in their front matter and **11** remain unreviewed/unknown. Examples: RCP NEWS2 requires attribution and unmodified colour charts; Amsterdam UMC/JAMA Sepsis-3 contains restrictive redistribution text; two Ministry of Health editions state CC BY-NC-SA 4.0. Neither attribution nor Creative Commons metadata alone grants clinical or product publication approval. PDF content was not copied into the repo.
 - \`registers/governance/ncos-master-provision-delta-20261114.v1.json\`: 16 existing provision IDs of Lei 2.604/1955 have complete registered fragment/source hash references but **no cko_master provision projection**. All 16 have \`RECOVERED_TEXT_PENDING_PROVISION_LEVEL_REVALIDATION\`. Candidate canonical IDs are \`null\`; there is no invented legal text, status inference or SQL upsert.
 
-Run \`node scripts/ncos-rights-master-gate.mjs --inventory\` after \`node --test scripts/ncos-rights-master-gate.test.mjs\` to create \`audit-evidence/ncos-multisource-universe/rights-master-projection-gate.v1.json\`. Structural validity only; release always needs independent review. The rights manifest is an **assessment overlay**, not a second canonical license registry.
+Run \`node scripts/ncos-rights-master-gate.mjs --inventory\` after \`node --test scripts/ncos-rights-master-gate.test.mjs\` to create \`audit/evidence/ncos-multisource-universe/rights-master-projection-gate.v1.json\`. Structural validity only; release always needs independent review. The rights manifest is an **assessment overlay**, not a second canonical license registry.
 
 A historic ZIP scan found \`CORPUS_MANIFESTOS_SHA256_v0_3.zip\`, \`NORMATIVE_DOCUMENT_RECONCILIATION_v0_3.zip\` and \`CANONICAL_RECONCILIATION_v0_2.zip\` in the user's Drive; none of these three archives contained the 17 named original atomized JSONLs or their stored hash references. This is not a claim that no other backup exists. Work order #59 remains HOLD_SOURCE_MISSING; work order #60 remains HOLD_PROVISION_REVALIDATION.
 

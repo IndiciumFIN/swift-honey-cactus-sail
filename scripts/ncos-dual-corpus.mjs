@@ -7,7 +7,7 @@ const paths={index:"registers/governance/ncos-atomized-data-library-v1_1_0-candi
 const read=p=>readFileSync(new URL(p,root));
 const inputs=Object.fromEntries(Object.entries(paths).map(([k,p])=>[k,JSON.parse(read(p).toString("utf8"))]));
 const result=checkSeparateCorpora(inputs);
-const out=new URL("../audit-evidence/ncos-multisource-universe/",import.meta.url);
+const out=new URL("../audit/evidence/ncos-multisource-universe/",import.meta.url);
 mkdirSync(out,{recursive:true});
 writeFileSync(new URL("dual-corpus-separation-gate.v1.json",out),JSON.stringify({schemaVersion:"1.0.0",...result,
  sources:Object.fromEntries(Object.entries(paths).map(([k,p])=>[k,{path:p,sha256:createHash("sha256").update(read(p)).digest("hex")}])),

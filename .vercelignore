@@ -16,7 +16,7 @@ build
 audit/cleanup
 audit/execution
 audit/visual
-audit-evidence
+audit/evidence
 backups
 
 # Clones completos. O inventário fica em registers/clone-ledger. O histórico não sobe.

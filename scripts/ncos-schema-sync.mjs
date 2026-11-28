@@ -7,7 +7,7 @@ import { readFile, readdir, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { checkRelationalModel, classifyReference } from "./lib/ncos-schema-check.mjs";
 
-const out = new URL("../audit-evidence/ncos-relational/", import.meta.url);
+const out = new URL("../audit/evidence/ncos-relational/", import.meta.url);
 const digest = input => createHash("sha256").update(input).digest("hex");
 if (process.env.DATABASE_URL?.trim() || process.env.PGHOST?.trim())
   throw new Error("REFUSED_REMOTE_DB_ENV: only isolated PGlite is permitted");

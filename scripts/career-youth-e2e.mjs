@@ -2,7 +2,7 @@
 import {chromium} from "playwright";
 import {createHash} from "node:crypto";
 import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
-const base=process.env.CAREER_E2E_BASE_URL||"http://127.0.0.1:4173";const out="audit-evidence/career-youth";mkdirSync(out,{recursive:true});
+const base=process.env.CAREER_E2E_BASE_URL||"http://127.0.0.1:4173";const out="audit/evidence/career-youth";mkdirSync(out,{recursive:true});
 const evidence={schemaVersion:"1.0.0",candidate:"WO-CAREER-YOUTH-001",origin:base,runAt:new Date().toISOString(),verdict:"FAIL",checks:[],captures:[],runtimeErrors:[]};
 function check(id,ok,detail=""){evidence.checks.push({id,ok,detail});console.log(`${ok?"PASS":"FAIL"} CAREER E2E: ${id}${detail?` — ${detail}`:""}`);if(!ok)throw new Error(`${id}: ${detail||"failed"}`)}
 async function capture(page,name){const file=`${out}/${name}.png`;await page.screenshot({path:file,fullPage:true,animations:"disabled"});const b=readFileSync(file);evidence.captures.push({file,bytes:b.length,sha256:createHash("sha256").update(b).digest("hex"),viewport:await page.evaluate(()=>({width:innerWidth,height:innerHeight}))})}

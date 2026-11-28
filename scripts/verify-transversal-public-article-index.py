@@ -2,7 +2,7 @@
 """Independente: cada seção do índice reproduz EXATAMENTE os bytes indexados."""
 import hashlib,json,pathlib,re
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-BASE=ROOT/"audit-evidence/transversal-acquisition/article-index/20261024"
+BASE=ROOT/"audit/evidence/transversal-acquisition/article-index/20261024"
 SOURCE=ROOT/"registers/governance/transversal-source-instances/public/public-materialization-manifest.json"
 HEAD=re.compile(rb"(?im)^[ \t]*Art\.[ \t]*(\d{1,4}(?:-[a-z])?)(?:\xc2\xba|\xc2\xb0|o|\.)?(?=[ \t\r\n-])")
 def sha(x):return hashlib.sha256(x).hexdigest()

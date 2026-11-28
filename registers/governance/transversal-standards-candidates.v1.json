@@ -1,7 +1,7 @@
 {
   "acquisitionReadback20261024": {
     "asOf": "2026-10-24",
-    "complementaryOfficialEmagEvidence": "audit-evidence/transversal-acquisition/snapshots/20261024-extended/emag/evidence.json",
+    "complementaryOfficialEmagEvidence": "audit/evidence/transversal-acquisition/snapshots/20261024-extended/emag/evidence.json",
     "evidenceScope": "Integrity/identity of downloaded bytes, not applicability, conformance or full clause extraction",
     "kernelAdmission": false,
     "licenseNotes": [
@@ -14,7 +14,7 @@
     "officialEmagSource": 1,
     "originalsFromBrazilianOfficialActs": 21,
     "originalsFromW3c": 3,
-    "permanentSnapshotManifest": "audit-evidence/transversal-acquisition/snapshots/20261024/SNAPSHOT-MANIFEST.json",
+    "permanentSnapshotManifest": "audit/evidence/transversal-acquisition/snapshots/20261024/SNAPSHOT-MANIFEST.json",
     "publicationAuthorized": false,
     "remainingBreakdown": {
       "abntNormative": 1,

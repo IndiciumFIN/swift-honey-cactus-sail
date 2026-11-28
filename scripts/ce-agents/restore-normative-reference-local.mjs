@@ -4,7 +4,7 @@ import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import pg from 'pg';
 const root=resolve(import.meta.dirname,'../..');
-const file=join(root,'audit-evidence/mof-foundation-recovery/20261102/read-only-live-registers/normative-reference-catalog.json');
+const file=join(root,'audit/evidence/mof-foundation-recovery/20261102/read-only-live-registers/normative-reference-catalog.json');
 const out=join(root,'artifacts/ce-agents/local-normative-metadata-replay.json');
 const url=process.env.CE_DB_LOCAL_URL;
 if(process.env.CE_LOCAL_ONLY!=='YES'||!url)throw Error('LOCAL_ONLY_GUARD_REQUIRED');

@@ -20,7 +20,7 @@ and the existing editorial projection/template contracts. No new evidence-status
 
 ## Execution, automation and current findings
 
-- \`node scripts/ncos-source-lineage-audit.mjs --enforce\` rechecks all current clinical sources, bindings, fields, tools and editorial module provenance against the existing JSON schemas. It generates a read-only SHA256-backed crosswalk into \`audit-evidence/ncos-canonical-source-lineage/lineage-candidate.v1.json\`. It performs no remote reads/writes and no clinical atomization.
+- \`node scripts/ncos-source-lineage-audit.mjs --enforce\` rechecks all current clinical sources, bindings, fields, tools and editorial module provenance against the existing JSON schemas. It generates a read-only SHA256-backed crosswalk into \`audit/evidence/ncos-canonical-source-lineage/lineage-candidate.v1.json\`. It performs no remote reads/writes and no clinical atomization.
 - \`node --test scripts/ncos-source-lineage.test.mjs\` exercises negative examples: missing snapshot, noncanonical enum, orphan binding, missing editorial provenance, duplicate identity.
 - Known issues found in initial source review: six sources contain all-zero hashes and pending snapshot references despite SOURCE_QUALIFIED status; source_type vocabulary differs from the canonical schema; authority_binding enum/validity differ; editorial provenance references a prior package, not a verified clause.
 - The crosswalk MUST report these as FAIL/HOLD with facts, not auto-replace them or downgrade the approved JSON Schema to accommodate incompatible records.

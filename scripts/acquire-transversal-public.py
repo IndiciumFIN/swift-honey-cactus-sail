@@ -19,7 +19,7 @@ from urllib import request, error, parse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "registers/governance/transversal-standards-candidates.v1.json"
-OUT = ROOT / "audit-evidence/transversal-acquisition"
+OUT = ROOT / "audit/evidence/transversal-acquisition"
 MAX_BYTES = 5 * 1024 * 1024
 ALLOW_HOSTS = {"www.planalto.gov.br", "planalto.gov.br", "www.gov.br", "bibliotecadigital.mj.gov.br"}
 UA = "Mozilla/5.0 (compatible; CE-GovernedSourceArchive/1.0; public-official-acts)"

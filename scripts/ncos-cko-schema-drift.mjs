@@ -41,7 +41,7 @@ const delta={
  requiredPropertyMissing:missing,
  permittedPromotion:false,rootCauseDisposition:"HOLD_HUMAN_REVIEW_CANONICAL_PROVENANCE_AND_LICENSE"
 };
-const out=new URL("../audit-evidence/ncos-canonical-source-lineage/",import.meta.url);
+const out=new URL("../audit/evidence/ncos-canonical-source-lineage/",import.meta.url);
 mkdirSync(out,{recursive:true});
 writeFileSync(new URL("schema-drift-delta.v1.json",out),JSON.stringify(delta,null,2)+"\n");
 console.log("CKO_VOCABULARY_DRIFT "+JSON.stringify({

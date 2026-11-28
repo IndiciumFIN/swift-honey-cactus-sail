@@ -3,8 +3,8 @@
 import {readFileSync,readdirSync,mkdirSync,writeFileSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 const root=resolve(import.meta.dirname,'../..');
-const base=join(root,'audit-evidence/supabase-canonical/20261101/schemas');
-const evidence=join(root,'audit-evidence/mof-foundation-recovery/20261102/sources');
+const base=join(root,'audit/evidence/supabase-canonical/20261101/schemas');
+const evidence=join(root,'audit/evidence/mof-foundation-recovery/20261102/sources');
 const out=join(root,'artifacts/ce-agents/mof-foundation-parity.json');
 const docs=readdirSync(base).filter(n=>n.endsWith('.json')).sort().map(n=>JSON.parse(readFileSync(join(base,n),'utf8')));
 if(docs.length!==45)throw Error('BASELINE_NOT_45_SCHEMAS');
@@ -46,7 +46,7 @@ const descriptor=JSON.parse(readFileSync(join(evidence,'CKO_M3_META_METAMODEL_v0
 if(m3v03.$id!=='urn:cko:m3:meta-metamodel:0.3.0'||m3rc.$id!=='urn:cko:m3:meta-metamodel:1.0.0-rc3')gaps.push('M3_SCHEMA_VERSION_ID_MISMATCH');
 if(!Array.isArray(m3rc.required)||!m3rc.required.includes('invariants')||!m3rc.required.includes('binding_definitions'))gaps.push('M3_RC_REQUIRED_INVARIANTS_MISSING');
 if(descriptor.role?.includes('grammar')!==true||descriptor.classes!==undefined||descriptor.status?.production_admission!=='DENY')gaps.push('M3_DESCRIPTOR_ROLE_NOT_DISTINCT');
-const rdir=join(root,'audit-evidence/mof-foundation-recovery/20261102/read-only-live-registers');
+const rdir=join(root,'audit/evidence/mof-foundation-recovery/20261102/read-only-live-registers');
 const getRegister=(name)=>JSON.parse(readFileSync(join(rdir,name+'.json'),'utf8')).rows;
 const agentRows=getRegister('agent-registry'),profileRows=getRegister('agent-job-profiles'),
   processRows=getRegister('processes'),metadataFields=getRegister('metadata-fields'),

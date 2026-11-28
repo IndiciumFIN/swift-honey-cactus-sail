@@ -3,7 +3,7 @@
   "canonical_id": "transversal-public.lei-12-965-2014.source",
   "integrity": {
     "sha256": "b26560d6cd96441ac3bcfca539ef8b68789dd80d0837ff239f06ef090bad9ba1",
-    "snapshot_ref": "audit-evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-12-965-2014/original.html"
+    "snapshot_ref": "audit/evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-12-965-2014/original.html"
   },
   "jurisdiction": "Brasil",
   "locator": {
@@ -11,8 +11,8 @@
     "uri": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm"
   },
   "provenance_refs": [
-    "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json",
-    "audit-evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-12-965-2014/original.html"
+    "audit/evidence/transversal-acquisition/snapshots/20261024/manifest.json",
+    "audit/evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-12-965-2014/original.html"
   ],
   "retrieved_at": "2026-10-24",
   "rights": "UNKNOWN",

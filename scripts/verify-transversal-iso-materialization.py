@@ -17,7 +17,7 @@ FILES={
     "source":"contracts/cko-schemas/source.schema.json",
     "applicability":"contracts/cko-schemas/applicability.schema.json",
     "authority-binding":"contracts/cko-schemas/authority_binding.schema.json",
-    "audit-evidence":"contracts/cko-schemas/audit_evidence.schema.json"
+    "audit/evidence":"contracts/cko-schemas/audit_evidence.schema.json"
 }
 def load(p):return json.loads(p.read_text(encoding="utf-8"))
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -69,7 +69,7 @@ def main():
         source=objects["source"]
         app=objects["applicability"]
         bind=objects["authority-binding"]
-        audit=objects["audit-evidence"]
+        audit=objects["audit/evidence"]
         source_bytes=(ROOT/"source"/(k+".json")).read_bytes()
         assert sha(source_bytes)==item["sourceHash"]
         assert source["canonical_id"]==item["sourceCanonicalId"]==k+".source"

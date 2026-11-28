@@ -80,7 +80,7 @@ Decisão: preservar o exemplo sem segredo. Corrigir o comentário para o código
 
 ### 3.2 `.gitattributes`
 
-Uma linha: `audit-evidence/transversal-acquisition/snapshots/20261024/** -text -diff`.
+Uma linha: `audit/evidence/transversal-acquisition/snapshots/20261024/** -text -diff`.
 
 Impede que o Git trate aquele snapshot como texto e o mostre no diff. Não há regra de fim de linha, de binário geral nem de arquivo gerado. O restante do acervo entra no diff normal.
 
@@ -98,7 +98,7 @@ Decisão: esta é a identidade Git atual da mesa. Os outros textos são históri
 
 Ignora `node_modules`, `.vercel`, `dist`, `build`, `.tanstack`, `.output`, `.nitro`, `coverage`, `*.tsbuildinfo`, `.env`, `.env.*` com exceção de `.env.example`, logs, zip, `.DS_Store`, `attachments`, `screenshots`, `intake/mirrors`, `intake/objetos`, cache Python, `docs/db` e `artifacts/calculadoras-smart-bruto.dump`.
 
-Não ignora `.project_id`. Não ignora `audit-evidence`. O `.vercelignore` trata esses dois de outro modo.
+Não ignora `.project_id`. Não ignora `audit/evidence`. O `.vercelignore` trata esses dois de outro modo.
 
 Ignorar um caminho não apaga o que já está no índice nem o que existe só no disco. A presença local de `attachments` ou `screenshots` não contradiz o arquivo.
 
@@ -150,7 +150,7 @@ Decisão: visão auxiliar. Não promover o Mermaid gerado a dicionário nem a ev
 
 ### 3.11 `.vercelignore`
 
-A CLI da Vercel usa este arquivo quando ele existe, e não o `.gitignore`. Exclui `node_modules`, `.vercel`, `/dist` só da raiz, `build`, fatias de `audit/` (`cleanup`, `execution`, `visual`), `audit-evidence`, `backups`, `intake/mirrors`, `intake/objetos`, `.env`, `.env.*` com exceção do exemplo, logs, coverage, zip e `.DS_Store`.
+A CLI da Vercel usa este arquivo quando ele existe, e não o `.gitignore`. Exclui `node_modules`, `.vercel`, `/dist` só da raiz, `build`, fatias de `audit/` (`cleanup`, `execution`, `visual`), `audit/evidence`, `backups`, `intake/mirrors`, `intake/objetos`, `.env`, `.env.*` com exceção do exemplo, logs, coverage, zip e `.DS_Store`.
 
 O comentário diz para não excluir `audit/` inteiro, porque `check-context-invariants` usa essas fontes. `verify-bibliotecas.yml` simula essa exclusão e falha se arquivos críticos de baseline e de tokens CKO forem apanhados. Essa simulação não foi repetida nesta revisão.
 

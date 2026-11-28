@@ -29,7 +29,7 @@ Pronto quando: `opa version` responde e um `.rego` já existente devolve allow o
 
 ### 2. Os 162 valores fora do vocabulário
 
-A evidência está em `audit-evidence/ncos-canonical-source-lineage/schema-drift-delta.v1.json`. São 14 grupos. Os maiores são `decision=BOUND`, `authority_class=CLINICAL` e `privacy_policy=NOT_APPLICABLE`. Campo obrigatório faltando: zero.
+A evidência está em `audit/evidence/ncos-canonical-source-lineage/schema-drift-delta.v1.json`. São 14 grupos. Os maiores são `decision=BOUND`, `authority_class=CLINICAL` e `privacy_policy=NOT_APPLICABLE`. Campo obrigatório faltando: zero.
 
 Pronto quando: cada valor foi mapeado para um valor já aceito pelo schema, ou recusado com dono. O schema não ganha valor novo nesta etapa. `--enforce` em `scripts/ce-check.mjs` deixa de parar por divergência.
 

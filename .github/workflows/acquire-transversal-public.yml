@@ -22,7 +22,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json,pathlib,hashlib
-          m=json.loads(pathlib.Path('audit-evidence/transversal-acquisition/manifest.json').read_text())
+          m=json.loads(pathlib.Path('audit/evidence/transversal-acquisition/manifest.json').read_text())
           assert m['summary']['items']==47
           for a in m['items']:
               if a['bodyStored']:
@@ -38,6 +38,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: transversal-public-acquisition
-          path: audit-evidence/transversal-acquisition/
+          path: audit/evidence/transversal-acquisition/
           if-no-files-found: warn
           retention-days: 30

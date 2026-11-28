@@ -43,22 +43,22 @@
       "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
     },
     {
-      "reference": "audit-evidence/consolidado/resultado.json",
+      "reference": "audit/evidence/consolidado/resultado.json",
       "path": null,
       "gitBlobSha1": null,
       "bytes": null,
       "state": "NOT_LOCATED_AS_EXACT_PATH"
     },
     {
-      "reference": "audit-evidence/transversal-acquisition/article-index/20261024/index-manifest.json",
-      "path": "audit-evidence/transversal-acquisition/article-index/20261024/index-manifest.json",
+      "reference": "audit/evidence/transversal-acquisition/article-index/20261024/index-manifest.json",
+      "path": "audit/evidence/transversal-acquisition/article-index/20261024/index-manifest.json",
       "gitBlobSha1": "6c6dd1bae415471d79279bec7c4686076ff1edcb",
       "bytes": 9436,
       "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"
     },
     {
-      "reference": "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json",
-      "path": "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json",
+      "reference": "audit/evidence/transversal-acquisition/snapshots/20261024/manifest.json",
+      "path": "audit/evidence/transversal-acquisition/snapshots/20261024/manifest.json",
       "gitBlobSha1": "e376e540053551a671735e3a18acea8c212c2599",
       "bytes": 33906,
       "state": "LOCAL_BLOB_PINNED_NOT_SEMANTICALLY_VERIFIED"

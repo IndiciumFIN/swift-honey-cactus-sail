@@ -26,7 +26,7 @@ jobs:
       - name: Install from lockfile
         run: npm ci
       - name: Inventory all source routes without assigning roles or publication approval
-        run: node scripts/ncos-route-source-inventory.mjs --output audit-evidence/ncos-route-source-candidate.v1.json
+        run: node scripts/ncos-route-source-inventory.mjs --output audit/evidence/ncos-route-source-candidate.v1.json
       - name: Verify route SHA and imports, preserving authorization holds
         run: node scripts/check-ncos-route-crosswalk.mjs
       - name: Compile candidate without invoking database migrator
@@ -47,6 +47,6 @@ jobs:
         with:
           name: ncos-route-source-candidate
           path: |
-            audit-evidence/ncos-route-source-candidate.v1.json
-            audit-evidence/ncos-route-behavior-check.v1.json
+            audit/evidence/ncos-route-source-candidate.v1.json
+            audit/evidence/ncos-route-behavior-check.v1.json
           if-no-files-found: warn

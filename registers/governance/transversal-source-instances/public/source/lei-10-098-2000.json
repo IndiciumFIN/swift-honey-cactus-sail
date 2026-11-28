@@ -3,7 +3,7 @@
   "canonical_id": "transversal-public.lei-10-098-2000.source",
   "integrity": {
     "sha256": "66d794d5cf43b803f9d6a5d70adf12aa10457640b6aae94ab558b1241f6f38a4",
-    "snapshot_ref": "audit-evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-10-098-2000/original.html"
+    "snapshot_ref": "audit/evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-10-098-2000/original.html"
   },
   "jurisdiction": "Brasil",
   "locator": {
@@ -11,8 +11,8 @@
     "uri": "https://www.planalto.gov.br/ccivil_03/leis/l10098.htm"
   },
   "provenance_refs": [
-    "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json",
-    "audit-evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-10-098-2000/original.html"
+    "audit/evidence/transversal-acquisition/snapshots/20261024/manifest.json",
+    "audit/evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-10-098-2000/original.html"
   ],
   "retrieved_at": "2026-10-24",
   "rights": "UNKNOWN",

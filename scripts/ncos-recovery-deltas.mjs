@@ -20,7 +20,7 @@ const common={schemaVersion:"1.0.0",scope:"NCOS_CE_NONACCOUNTING",
  sourceInputs:Object.fromEntries(Object.entries(paths).map(([k,p])=>[k,{path:p,sha256:createHash("sha256").update(read(p)).digest("hex")}])),
  sourceType:"VERSIONED_SOURCE_EVIDENCE_METADATA_ONLY",approved:false,releaseEligible:false,
  actionPolicy:"No atom recomputation, claim binding, source merge, schema mutation or editorial promotion without verified evidence"};
-const out=new URL("../audit-evidence/ncos-multisource-universe/",import.meta.url);
+const out=new URL("../audit/evidence/ncos-multisource-universe/",import.meta.url);
 mkdirSync(out,{recursive:true});
 const artifacts=[
  ["identity-crosswalk-candidates.v1.json",{...common,kind:"URI_IDENTITY_CROSSWALK_REVIEW",candidates:report.links}],

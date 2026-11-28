@@ -11,9 +11,9 @@ import re
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE_MANIFEST=ROOT/"registers/governance/transversal-source-instances/public/public-materialization-manifest.json"
-SNAPSHOT=ROOT/"audit-evidence/transversal-acquisition/snapshots/20261024"
+SNAPSHOT=ROOT/"audit/evidence/transversal-acquisition/snapshots/20261024"
 ARCHIVE_MANIFEST=SNAPSHOT/"manifest.json"
-INDEX=ROOT/"audit-evidence/transversal-acquisition/article-index/20261024"
+INDEX=ROOT/"audit/evidence/transversal-acquisition/article-index/20261024"
 DAY="2026-10-24"
 # Não busca remissões na mesma linha, apenas início de linha "Art. <número>".
 HEAD=re.compile(r"(?im)^[ \t]*Art\.[ \t]*(\d{1,4}(?:-[a-z])?)(?:[º°o]|\.)?(?=[ \t\r\n-])")
@@ -44,7 +44,7 @@ def main():
         original=ROOT/source["originalPath"]
         orig_bytes=original.read_bytes()
         assert sha(orig_bytes)==source["originalSha256"]==src["integrity"]["sha256"]==arch["sourceSha256"]
-        relative_text=arch["extractedPath"].removeprefix("audit-evidence/transversal-acquisition/")
+        relative_text=arch["extractedPath"].removeprefix("audit/evidence/transversal-acquisition/")
         assert relative_text.startswith("public-acts/") and ".." not in Path(relative_text).parts
         extracted=SNAPSHOT/relative_text
         text_bytes=extracted.read_bytes()

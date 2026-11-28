@@ -22,7 +22,7 @@ const EXPECTED_OVERLAPS=Object.freeze({
  CONTROL_AUTHORITY_AND_REVIEW:['governance/policy-registry','governance/validator-registry','governance/kernel-admission-adapter','governance/work-order','workflow/approval-service','admin-control-plane/review-queue'],
  SCHEMA_REGISTRY_AND_ADMIN_MANAGEMENT:['canonical-knowledge/schema-registry','canonical-knowledge/metadata-registry','governance/validator-registry','admin-control-plane/registry-management'],
  TASK_EXECUTION_AND_ORCHESTRATION:['workflow/workflow-engine','workflow/task-orchestrator','operations/job-scheduler','operations/queue','governance/task-registry'],
- AUDIT_EVIDENCE_VS_TELEMETRY:['audit-assurance/audit-evidence','observability/audit-log','observability/event-log','ai-agents/agent-audit'],
+ AUDIT_EVIDENCE_VS_TELEMETRY:['audit-assurance/audit/evidence','observability/audit-log','observability/event-log','ai-agents/agent-audit'],
  POLICY_RULE_RELEASE:['governance/policy-as-code','rules/rule-engine','rules/applicability-engine','governance/release-gate'],
  SOURCE_CONNECTORS_AND_INTEGRATION:['source-acquisition/source-registry','source-acquisition/connector-registry','integrations/connector-registry','integrations/external-provider-adapter']
 });

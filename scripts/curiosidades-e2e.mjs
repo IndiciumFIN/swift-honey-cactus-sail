@@ -11,7 +11,7 @@ const samples = [
   catalog.find((item) => item.category === "myths"),
   catalog.find((item) => item.category === "people"),
 ].filter(Boolean);
-mkdirSync("audit-evidence/curiosidades", { recursive: true });
+mkdirSync("audit/evidence/curiosidades", { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const failures = [];
 try {
@@ -28,7 +28,7 @@ try {
     assert.ok(await page.locator("ul.related-grid > li").count() > 0, "Busca deve retornar resultados");
     await page.getByRole("searchbox", { name: "Buscar por palavra-chave" }).fill("busca-sem-resultados-xyz123");
     await page.getByText("Nenhum artigo corresponde à busca.").waitFor();
-    await page.screenshot({ path: "audit-evidence/curiosidades/blog-" + viewport.width + ".png", fullPage: true });
+    await page.screenshot({ path: "audit/evidence/curiosidades/blog-" + viewport.width + ".png", fullPage: true });
     for (const item of samples) {
       const url = base + "/blog/" + encodeURIComponent(item.slug);
       const response = await page.goto(url, { waitUntil: "networkidle" });
@@ -40,7 +40,7 @@ try {
         const documentTitle = await page.title().catch(() => "(not available)");
         const routeStatus = response?.status();
         const errorPanel = await page.locator("main p").allTextContents().catch(() => []);
-        await page.screenshot({ path: "audit-evidence/curiosidades/error-" + item.slug.slice(0,40) + "-" + viewport.width + ".png", fullPage: true }).catch(() => undefined);
+        await page.screenshot({ path: "audit/evidence/curiosidades/error-" + item.slug.slice(0,40) + "-" + viewport.width + ".png", fullPage: true }).catch(() => undefined);
         throw new Error("MEM_ROUTE_RENDER_FAILURE " + JSON.stringify({
           slug: item.slug, expectedTitle: item.title, actualHeadings, documentTitle,
           routeStatus, errorPanel: errorPanel.slice(0,3).map(s => s.slice(0,800)), browserErrors: errors.slice(-8), originalError: String(error),
@@ -52,7 +52,7 @@ try {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (overflow > 2) failures.push("Overflow horizontal " + viewport.width + ": " + item.slug + " (+" + overflow + "px)");
     }
-    await page.screenshot({ path: "audit-evidence/curiosidades/artigo-" + viewport.width + ".png", fullPage: true });
+    await page.screenshot({ path: "audit/evidence/curiosidades/artigo-" + viewport.width + ".png", fullPage: true });
     // Cobertura completa: todos os 87 slugs na tela desktop; amostragem de
     // todas as oito categorias no mobile. O renderizador é único, os dados não.
     const categorySamples = [...new Map(catalog.map((x) => [x.category, x])).values()];

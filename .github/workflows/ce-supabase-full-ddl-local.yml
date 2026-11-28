@@ -45,7 +45,7 @@ jobs:
           mkdir -p .ce-local
           node --input-type=module -e '
             import {readdirSync,readFileSync,writeFileSync} from "node:fs";
-            const base="audit-evidence/supabase-canonical/20261101/schemas";
+            const base="audit/evidence/supabase-canonical/20261101/schemas";
             const src=readdirSync(base).filter(x=>x.endsWith(".json")).sort();
             if(src.length!==45)throw Error("SCHEMA_SOURCE_INCOMPLETE");
             const app=src.map(x=>JSON.parse(readFileSync(base+"/"+x)))

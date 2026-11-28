@@ -10,7 +10,7 @@ import { join,resolve,dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import pg from 'pg';
 const root=resolve(import.meta.dirname,'../..');
-const input=join(root,'audit-evidence/supabase-canonical/20261101/schemas');
+const input=join(root,'audit/evidence/supabase-canonical/20261101/schemas');
 const output=join(root,'artifacts/ce-agents/local-app-skeleton.json');
 const expected={schemas:45,tables:606,columns:6486,views:49,applicationSchemas:35,applicationTables:562};
 const qid=x=>{if(typeof x!=='string'||!/^[A-Za-z_][A-Za-z0-9_]*$/.test(x))throw Error('UNSAFE_IDENTIFIER:'+x);return '"'+x+'"';};

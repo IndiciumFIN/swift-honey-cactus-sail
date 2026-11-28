@@ -4,7 +4,7 @@ import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {resolve,join,dirname} from 'node:path';
 import pg from 'pg';
 const root=resolve(import.meta.dirname,'../..');
-const src=JSON.parse(readFileSync(join(root,'audit-evidence/mof-foundation-recovery/20261102/read-only-live-registers/processes-full.json'),'utf8'));
+const src=JSON.parse(readFileSync(join(root,'audit/evidence/mof-foundation-recovery/20261102/read-only-live-registers/processes-full.json'),'utf8'));
 const out=join(root,'artifacts/ce-agents/local-process-recovery.json');
 const url=process.env.CE_DB_LOCAL_URL;
 if(process.env.CE_LOCAL_ONLY!=='YES'||!url)throw Error('LOCAL_ONLY_GUARD');

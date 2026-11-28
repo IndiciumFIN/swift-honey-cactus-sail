@@ -7,8 +7,8 @@ from jsonschema import Draft202012Validator
 R=pathlib.Path(__file__).resolve().parents[1]
 ROOT=R/"registers/governance/transversal-source-instances/public"
 C=R/"registers/governance/transversal-standards-candidates.v1.json"
-H=R/"audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json"
-E=R/"audit-evidence/transversal-acquisition/snapshots/20261024-extended/emag/evidence.json"
+H=R/"audit/evidence/transversal-acquisition/snapshots/20261024/manifest.json"
+E=R/"audit/evidence/transversal-acquisition/snapshots/20261024-extended/emag/evidence.json"
 SC={"source":R/"contracts/cko-schemas/source.schema.json",
     "audit":R/"contracts/cko-schemas/audit_evidence.schema.json"}
 def load(p):return json.loads(p.read_text("utf-8"))
@@ -36,7 +36,7 @@ def main():
     for item in m["items"]:
         name=item["identifier"];k=key(name)
         sourcefile=ROOT/"source"/(k+".json")
-        auditfile=ROOT/"audit-evidence"/(k+".json")
+        auditfile=ROOT/"audit/evidence"/(k+".json")
         source=load(sourcefile)
         audit=load(auditfile)
         validators["source"].validate(source)
@@ -69,7 +69,7 @@ def main():
         incomplete=dict(source);incomplete.pop("integrity")
         assert not validators["source"].is_valid(incomplete)
     assert {p.name for p in (ROOT/"source").glob("*.json")}=={key(x)+".json" for x in original}
-    assert {p.name for p in (ROOT/"audit-evidence").glob("*.json")}=={key(x)+".json" for x in original}
+    assert {p.name for p in (ROOT/"audit/evidence").glob("*.json")}=={key(x)+".json" for x in original}
     assert c["summary"]["currentActiveReferences"]==46
     assert len(c["coverageExpansion"]["excludedByApplicability"])==1
     print("PASS: 25 originais preservados, 25 fontes CANDIDATE, 25 evidências, esquemas/hashes/identidade/licenças e testes negativos; 0 requisitos normativos, 0 admissão.")

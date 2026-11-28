@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
-relative="audit-evidence/transversal-acquisition/snapshots/20261024"
+relative="audit/evidence/transversal-acquisition/snapshots/20261024"
 manifest=json.loads((ROOT/relative/"SNAPSHOT-MANIFEST.json").read_text("utf-8"))
 files=manifest["files"]
 assert len(files)>=24 and manifest["archivedDocuments"]==24

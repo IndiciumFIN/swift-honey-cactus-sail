@@ -7,8 +7,8 @@ import {examineSourcePage,summarizeSourceIndex,SOURCE_CORPUS_SCHEMA} from './lib
 
 function arg(name,fall){const p=process.argv.indexOf(name);return p>=0?process.argv[p+1]:fall;}
 const root=arg('--source-root','');
-const output=arg('--output','audit-evidence/corpus-intake/source-index.v1.jsonl');
-const summaryPath=arg('--summary','audit-evidence/corpus-intake/source-summary.v1.json');
+const output=arg('--output','audit/evidence/corpus-intake/source-index.v1.jsonl');
+const summaryPath=arg('--summary','audit/evidence/corpus-intake/source-summary.v1.json');
 const expected=Number(arg('--expected','8250'));
 const sourceCommit=arg('--source-commit','NOT_RECORDED');
 if(!root || !Number.isInteger(expected) || expected<=0 || !/^[a-f0-9]{40}$/.test(sourceCommit)) {

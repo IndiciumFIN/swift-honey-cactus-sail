@@ -8,7 +8,7 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 const base = process.env.ADMIN_E2E_BASE_URL || "http://127.0.0.1:4173";
-mkdirSync("audit-evidence/admin-ux", { recursive: true });
+mkdirSync("audit/evidence/admin-ux", { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const errors = [];
 const observe = (page, area) => page.on("pageerror", e => errors.push(area + ": " + e.message));
@@ -37,7 +37,7 @@ try {
   if (/Lendo o banco|erro|falha de banco|database disabled/i.test(state)) {
     console.warn("HOLD_ADMIN_DB: admin navigation rendered; data readiness must pass separate isolation/database gate.");
   }
-  await source.screenshot({ path: "audit-evidence/admin-ux/00-admin-connected-desktop.png", fullPage: true });
+  await source.screenshot({ path: "audit/evidence/admin-ux/00-admin-connected-desktop.png", fullPage: true });
 
   // New local-only console: separate route and independent visual assertions.
   const preview = await browser.newPage({
@@ -54,7 +54,7 @@ try {
   await desktopNav.locator('button[data-admin-module="M08"]').click();
   await preview.locator(".ce-admin-toolbar h2").getByText("Conteúdos", { exact: true }).waitFor();
   await preview.getByRole("heading", { name: "Catálogo de instrumentos" }).waitFor();
-  await preview.screenshot({ path: "audit-evidence/admin-ux/01-oficina-desktop.png", fullPage: true });
+  await preview.screenshot({ path: "audit/evidence/admin-ux/01-oficina-desktop.png", fullPage: true });
 
   const mobile = await browser.newPage({
     viewport: { width: 390, height: 844 }, isMobile: true, deviceScaleFactor: 2, reducedMotion: "reduce",
@@ -74,7 +74,7 @@ try {
   await dialog.locator('button[data-admin-module="M08"]').click();
   await mobile.locator(".ce-admin-toolbar h2").getByText("Conteúdos", { exact: true }).waitFor();
   await mobile.getByRole("heading", { name: "Catálogo de instrumentos" }).waitFor();
-  await mobile.screenshot({ path: "audit-evidence/admin-ux/02-oficina-mobile.png", fullPage: true });
+  await mobile.screenshot({ path: "audit/evidence/admin-ux/02-oficina-mobile.png", fullPage: true });
 
   assert.deepEqual(errors, [], "Uncaught errors in admin browser");
   console.log("PASS_ADMIN_NAV: /admin desktop; /oficina-local desktop and mobile.");

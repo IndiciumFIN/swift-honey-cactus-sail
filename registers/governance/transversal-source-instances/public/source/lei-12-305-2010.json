@@ -3,7 +3,7 @@
   "canonical_id": "transversal-public.lei-12-305-2010.source",
   "integrity": {
     "sha256": "b4bd117ec1173ac3bdc22e28191b73b2c8cd521af4f39913af9cc79f560bb638",
-    "snapshot_ref": "audit-evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-12-305-2010/original.html"
+    "snapshot_ref": "audit/evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-12-305-2010/original.html"
   },
   "jurisdiction": "Brasil",
   "locator": {
@@ -11,8 +11,8 @@
     "uri": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm"
   },
   "provenance_refs": [
-    "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json",
-    "audit-evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-12-305-2010/original.html"
+    "audit/evidence/transversal-acquisition/snapshots/20261024/manifest.json",
+    "audit/evidence/transversal-acquisition/snapshots/20261024/public-acts/lei-12-305-2010/original.html"
   ],
   "retrieved_at": "2026-10-24",
   "rights": "UNKNOWN",

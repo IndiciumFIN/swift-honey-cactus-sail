@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "id": "root-document-register",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "DRAFT_FOR_GOVERNED_REVIEW",
   "asOf": "2026-11-28",
   "repository": "IndiciumFIN/swift-honey-cactus-sail",
   "scope": "arquivos regulares na raiz; diretórios não entram",
   "kernelAdmission": false,
-  "rule": "Arquivo novo na raiz, arquivo registrado ausente ou byte diferente do sha256 reprova o gate. Atualizar este registro e a versão é o único desbloqueio. 1.1.0 retira a citação do publicador antigo.",
+  "rule": "Arquivo novo na raiz, arquivo registrado ausente ou byte diferente do sha256 reprova o gate. 1.2.0 recolhe a auditoria para a pasta audit/.",
   "denied": [
     "PENDENCIAS.md",
     "ANALISE-PENDENCIAS.md",
@@ -24,7 +24,7 @@
       "path": ".gitattributes",
       "role": "regra de diff do snapshot transversal",
       "bytes": 193,
-      "sha256": "3f8b996d480eb087d8339904fda5419568c694ef931924cc02a226332f0c38b7"
+      "sha256": "12f12f5a118134092c367d167b4b6f20ee86ac5e360e42063525031b2435fcee"
     },
     {
       "path": ".github_repo",
@@ -78,7 +78,7 @@
       "path": ".vercelignore",
       "role": "exclusão do upload",
       "bytes": 1010,
-      "sha256": "c5662b6996b8982f6a3f345ac4d9202fd310c2313175b48fc4eda1642b666d15"
+      "sha256": "376ae038cca3e44c923026e9af786991920e4e67f480db48ff1bdfee0fbc44b0"
     },
     {
       "path": "AGENTS.md",
@@ -95,14 +95,14 @@
     {
       "path": "COMO-USAR.md",
       "role": "procedimento",
-      "bytes": 2011,
-      "sha256": "76cc2d8c32b5491e00452d99d83f5bd60371a7148360ad29a7065e41fb156cca"
+      "bytes": 2056,
+      "sha256": "69cf7f1b1f9344a23177edcc75ab5f12ca51b42c118451e9494d5350abc9b100"
     },
     {
       "path": "eslint.config.mjs",
       "role": "lint do aplicativo",
       "bytes": 1366,
-      "sha256": "8fe2020d02cfeaa04ff2858a06055208d99c80368b673e4482bf5eaf38ae4871"
+      "sha256": "bd82521d0d12b39e6db0fa6d9e7d9cb2d601dd860e4c91d1167a58dcd0c53edb"
     },
     {
       "path": "package-lock.json",
@@ -119,8 +119,8 @@
     {
       "path": "README.md",
       "role": "visão",
-      "bytes": 1320,
-      "sha256": "f9850e5685f213479b0388170b70188d549cc0f43849b2c553617372c95472ca"
+      "bytes": 1286,
+      "sha256": "405023df7abb89bf04f2a7fccd94e05278534395583016e56af29b6905f399c8"
     },
     {
       "path": "startup.sh",

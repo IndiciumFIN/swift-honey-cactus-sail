@@ -2094,9 +2094,9 @@
       "kind": "LOGICAL_SERVICE"
     },
     {
-      "key": "audit-assurance/audit-evidence",
+      "key": "audit-assurance/audit/evidence",
       "family": "audit-assurance",
-      "serviceId": "audit-evidence",
+      "serviceId": "audit/evidence",
       "title": "Audit Evidence",
       "layer": "CROSS_CUTTING",
       "kind": "LOGICAL_SERVICE"
@@ -3634,7 +3634,7 @@
     {
       "groupId": "AUDIT_EVIDENCE_VS_TELEMETRY",
       "keys": [
-        "audit-assurance/audit-evidence",
+        "audit-assurance/audit/evidence",
         "observability/audit-log",
         "observability/event-log",
         "ai-agents/agent-audit"

@@ -1,5 +1,5 @@
 // VIS-01 probe: measure the result column of a clinical tool page.
-// Usage: node audit-run/check-resultado.mjs <label> [port]
+// Usage: node audit/run/check-resultado.mjs <label> [port]
 import { chromium } from "playwright";
 import { writeFileSync, mkdirSync } from "node:fs";
 

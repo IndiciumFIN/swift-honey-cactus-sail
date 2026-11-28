@@ -224,9 +224,9 @@ export function readWorkOrder(row) {
 }
 
 export function readAbsentContracts() {
-  const lgpd = must("registers/governance/transversal-source-instances/public/audit-evidence/lei-13-709-2018.json");
-  const lbi = must("registers/governance/transversal-source-instances/public/audit-evidence/lei-13-146-2015.json");
-  const emag = must("audit-evidence/transversal-acquisition/snapshots/20261024-extended/emag/evidence.json");
+  const lgpd = must("registers/governance/transversal-source-instances/public/audit/evidence/lei-13-709-2018.json");
+  const lbi = must("registers/governance/transversal-source-instances/public/audit/evidence/lei-13-146-2015.json");
+  const emag = must("audit/evidence/transversal-acquisition/snapshots/20261024-extended/emag/evidence.json");
   const styles = must("src/styles.css");
   const renderer = must("contracts/cko-editorial/renderer/web/universal_renderer.js");
   const lineagePath = "registers/governance/ncos-regulatory-provision-lineage-20261114.v1.json";
@@ -340,7 +340,7 @@ export function readAbsentContracts() {
     risk_refs: ["HOLD"],
   }));
   const exportProfile = readExport({
-    ...id("export.not-generated", ["registers/governance/transversal-source-instances/public/audit-evidence/lei-9-610-1998.json"]),
+    ...id("export.not-generated", ["registers/governance/transversal-source-instances/public/audit/evidence/lei-9-610-1998.json"]),
     channel: "print",
     field_policy_refs: ["patient_identity_excluded"],
     redaction_policy_ref: "UTC-073",

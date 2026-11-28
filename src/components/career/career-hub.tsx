@@ -6,6 +6,7 @@ import { PageHero } from "@/components/page-hero";
 import {allows} from "@/lib/cookie-banner";
 import {addCareerApplication,addCareerMilestone,getCareerSnapshot,saveCareerProfile,saveCareerSkill,setCareerCredential,updateCareerApplication,type CareerAudience,type CareerSnapshot} from "@/lib/career.functions";
 import {CurriculumEditor} from "@/components/career/curriculum-editor";
+import {CareerAssistant} from "@/components/career/career-assistant";
 import {StudyDesk} from "@/components/education/study-desk";
 import {ResearchDesk} from "@/components/research/research-desk";
 import {SbarEditor} from "@/components/sbar/sbar-editor";
@@ -24,7 +25,7 @@ const laborTools=[
 ];
 
 const hashAlias:Record<string,string>={estudo:"aprendizagem",pesquisa:"aprendizagem",sbar:"vida-profissional"};
-function moduleFromHash(hash:string,slugs:string[]){if(slugs.includes(hash))return hash;if(hashAlias[hash])return hashAlias[hash];return slugs[0]??""}
+function moduleFromHash(hash:string,slugs:string[]){if(hash==="assistente")return "assistente";if(slugs.includes(hash))return hash;if(hashAlias[hash])return hashAlias[hash];return slugs[0]??""}
 function readJobSent(){if(typeof window==="undefined"||!allows("memory"))return {} as Record<string,string>;try{const raw=JSON.parse(localStorage.getItem(jobSentKey)||"{}");return raw&&typeof raw==="object"?raw as Record<string,string>:{}}catch{return {}}}
 
 function participantKey(){if(typeof window==="undefined")return"";const k="ce.career.participant.v1";let v=localStorage.getItem(k);if(!v){v=`anon-${crypto.randomUUID()}`;if(allows("memory"))localStorage.setItem(k,v)}return v}
@@ -37,7 +38,7 @@ export function CareerHub({audience}:{audience:CareerAudience}){
  const refresh=()=>getCareerSnapshot({data:{audience,participantKey:key}}).then(x=>{setSnapshot(x);setStatus("Banco candidato PGLite sincronizado.");return x}).catch((e:Error)=>{setStatus(`Falha no candidato: ${e.message}`);throw e});
  useEffect(()=>{void refresh()},[audience]);
  useEffect(()=>{if(!snapshot)return;const slugs=snapshot.modules.map(m=>m.slug);const apply=()=>{const h=location.hash.slice(1);setActive(moduleFromHash(h,slugs));if(hashAlias[h])requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView({block:"start"}))};apply();addEventListener("hashchange",apply);return()=>removeEventListener("hashchange",apply)},[snapshot]);
- const mod=snapshot?.modules.find(m=>m.slug===active)??snapshot?.modules[0];
+ const mod=active==="assistente"?{id:"assistente",slug:"assistente",title:"Assistente",description:"Apoio de redação e treino. Não é fonte clínica, jurídica, de vaga ou de salário.",objectClass:"APOIO",family:"orquestração",sortOrder:99}:snapshot?.modules.find(m=>m.slug===active)??snapshot?.modules[0];
  const choose=(slug:string)=>{setActive(slug);history.replaceState(null,"",`#${slug}`)};
  if(!snapshot||!mod)return <div className="ce-career"><Breadcrumb items={[{label:"Início",to:"/"},{label:audience==="YOUTH"?"Jovens":"Carreira"}]}/><PageHero eyebrow="Carreira · candidato" title={audience==="YOUTH"?"Portal do Jovem":"Carreira"} lead={status}/></div>;
  return <div className="ce-career" tabIndex={-1}>
@@ -46,7 +47,7 @@ export function CareerHub({audience}:{audience:CareerAudience}){
   <div className="ce-career-meta"><span className="ce-career-chip">CANDIDATE</span><span className="ce-career-chip">Sem homologação</span><span className="ce-career-chip">{audience==="YOUTH"?"projeção jovem":"projeção profissional"}</span></div>
   <Callout tone="warn"><b>Ambiente candidato.</b> Conteúdo editorial, requisitos profissionais, salários, vagas, concursos, credenciais e regras por jurisdição só podem ser promovidos quando a fonte correspondente for qualificada. Dados pessoais identificáveis não são armazenados neste workspace.</Callout>
   <div className="ce-career-shell">
-   <nav className="ce-career-nav" aria-label={audience==="YOUTH"?"Portal do Jovem":"Módulos de Carreira"}>{snapshot.modules.map(m=><button key={m.id} type="button" aria-current={mod.slug===m.slug?"page":undefined} onClick={()=>choose(m.slug)}><small>{m.objectClass} · {m.family}</small>{m.title}</button>)}</nav>
+   <nav className="ce-career-nav" aria-label={audience==="YOUTH"?"Portal do Jovem":"Módulos de Carreira"}>{snapshot.modules.map(m=><button key={m.id} type="button" aria-current={mod.slug===m.slug?"page":undefined} onClick={()=>choose(m.slug)}><small>{m.objectClass} · {m.family}</small>{m.title}</button>)}<button type="button" aria-current={mod.slug==="assistente"?"page":undefined} onClick={()=>choose("assistente")}><small>apoio · sem fonte</small>Assistente</button></nav>
    <section className="ce-career-main"><article className="ce-career-screen"><header className="ce-career-head"><div><p className="ce-career-kicker">{mod.objectClass} · {mod.family}</p><h2>{mod.title}</h2><p>{mod.description}</p></div><span className="ce-career-badge">{mod.objectClass}</span></header><CareerModule module={mod.slug} audience={audience} snapshot={snapshot} refresh={refresh} status={status}/></article></section>
   </div>
  </div>
@@ -70,6 +71,7 @@ function CareerModule({module,audience,snapshot,refresh,status}:{module:string;a
  if(module==="comparador")return <RoleComparator snapshot={snapshot}/>;
  if(module==="entrevistas")return <InterviewScenarios snapshot={snapshot}/>;
  if(module==="vida-profissional")return <Worklife snapshot={snapshot}/>;
+ if(module==="assistente")return <CareerAssistant/>;
  if(module==="rede")return <Network snapshot={snapshot}/>;
  if(module==="exterior")return <International snapshot={snapshot}/>;
  if(module==="saude-jovem")return <YouthHealth snapshot={snapshot}/>;

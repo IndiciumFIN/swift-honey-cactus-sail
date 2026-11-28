@@ -10,9 +10,9 @@ from jsonschema import Draft202012Validator
 R=pathlib.Path(__file__).resolve().parents[1]
 CAT=R/"registers/governance/transversal-standards-candidates.v1.json"
 PMO=R/"registers/pmo/queue.v1.json"
-HISTORY=R/"audit-evidence/transversal-acquisition/snapshots/20261024"
+HISTORY=R/"audit/evidence/transversal-acquisition/snapshots/20261024"
 HISTORY_MANIFEST=HISTORY/"manifest.json"
-EMAG=R/"audit-evidence/transversal-acquisition/snapshots/20261024-extended/emag"
+EMAG=R/"audit/evidence/transversal-acquisition/snapshots/20261024-extended/emag"
 DEST=R/"registers/governance/transversal-source-instances/public"
 SCHEMAS={
  "source":R/"contracts/cko-schemas/source.schema.json",
@@ -48,7 +48,7 @@ def main():
     for item in stored:
         ident=item["officialIdentifier"]; source_ref=all_ref.get(ident)
         assert source_ref, "HOLD missing catalog ref "+ident
-        original_rel=item["originalPath"].removeprefix("audit-evidence/transversal-acquisition/")
+        original_rel=item["originalPath"].removeprefix("audit/evidence/transversal-acquisition/")
         assert original_rel.startswith(("public-acts/","public-standards-w3c/"))
         orig=HISTORY/original_rel
         assert orig.is_file() and not orig.is_symlink()
@@ -65,7 +65,7 @@ def main():
             source_type="STANDARD";rights="LICENSED";jurisdiction="Internacional"
             lic=item.get("licenseNoticePath")
             assert lic and item.get("licenseUrl")=="https://www.w3.org/copyright/document-license/"
-            notice=HISTORY/lic.removeprefix("audit-evidence/transversal-acquisition/")
+            notice=HISTORY/lic.removeprefix("audit/evidence/transversal-acquisition/")
             assert notice.is_file()
             license_ref=str(notice.relative_to(R))
         sources.append({"identifier":ident,"title":title,"issuer":issuer,"version":"snapshot-"+date,
@@ -118,7 +118,7 @@ def main():
             "limit_statement":"PASS APENAS integridade SHA-256 do documento já arquivado e validação do schema da fonte. Sem revisão do teor, anexos, vigência, direitos completos, requisitos por cláusula ou admissão Kernel."
         }
         validators["audit"].validate(audit)
-        put("audit-evidence/"+key+".json",audit)
+        put("audit/evidence/"+key+".json",audit)
         manifest.append({"identifier":entry["identifier"],"sourceCanonicalId":srcid,
           "sourcePath":str((DEST/"source"/(key+".json")).relative_to(R)),
           "sourceJsonSha256":sha(raw),"originalSha256":entry["sha"],

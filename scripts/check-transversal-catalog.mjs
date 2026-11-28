@@ -61,7 +61,7 @@ if (r.sourceContractReview.materializationStatus === 'CANDIDATES_MATERIALIZED') 
     const meta=readFileSync(base+'metadata/'+key+'.json');
     const app=JSON.parse(readFileSync(base+'applicability/'+key+'.json','utf8'));
     const bind=JSON.parse(readFileSync(base+'authority-binding/'+key+'.json','utf8'));
-    const evid=JSON.parse(readFileSync(base+'audit-evidence/'+key+'.json','utf8'));
+    const evid=JSON.parse(readFileSync(base+'audit/evidence/'+key+'.json','utf8'));
     const sh=createHash('sha256').update(meta).digest('hex');
     assert.equal(src.integrity.sha256,sh);
     assert.equal(src.status,'CANDIDATE');

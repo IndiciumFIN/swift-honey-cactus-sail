@@ -235,9 +235,9 @@
       "scripts/audit-conflict-triage.mjs"
     ],
     "evidenceFiles": [
-      "audit-evidence/main-migration/runtime-report.json",
-      "audit-evidence/main-migration/semantic-i18n-collisions.v1.json",
-      "audit-evidence/main-migration/canonical-conflict-triage.v1.json"
+      "audit/evidence/main-migration/runtime-report.json",
+      "audit/evidence/main-migration/semantic-i18n-collisions.v1.json",
+      "audit/evidence/main-migration/canonical-conflict-triage.v1.json"
     ],
     "limitations": [
       "Each mapping is a deterministic PMO CANDIDATE to an already-existing WO, not a recorded Kernel authorization or signed assignment.",

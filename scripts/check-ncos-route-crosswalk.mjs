@@ -69,7 +69,7 @@ const report = {
   databaseAuthorization:"HOLD_RLS_RBAC_MIGRATIONS",
   releaseGate:"BLOCKED",findings,reviewed
 };
-const dest = new URL("audit-evidence/",root);
+const dest = new URL("audit/evidence/",root);
 mkdirSync(dest,{recursive:true});
 writeFileSync(new URL("ncos-route-behavior-check.v1.json",dest),JSON.stringify(report,null,2)+"\n");
 console.log("NCOS_ROUTE_BEHAVIOR_CHECK "+JSON.stringify(report.summary));

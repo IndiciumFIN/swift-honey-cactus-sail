@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const snapshotPath = resolve(projectRoot, "audit-evidence/cko/db-first/20261026/candidate-canonical-tool-graph.json");
+const snapshotPath = resolve(projectRoot, "audit/evidence/cko/db-first/20261026/candidate-canonical-tool-graph.json");
 
 export function loadCandidateSnapshot(path = snapshotPath) {
   const bytes = readFileSync(path);

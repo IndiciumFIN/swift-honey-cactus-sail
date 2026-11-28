@@ -12,7 +12,7 @@ local use `.grok/references/preview-contract.md`. A autoridade do produto está 
 - aplicação e rotas em `src/`
 - contratos em `contracts/`
 - registros em `registers/`
-- evidência em `audit/`, `audit-run/` e `audit-evidence/`
+- evidência em `audit/`
 - gates em `scripts/`
 
 ## Política em vigor

@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const base = resolve(root, "audit-evidence/cko/db-first/20261026");
+const base = resolve(root, "audit/evidence/cko/db-first/20261026");
 const prerequisites = [
   "apgar-field-domains-from-db.json",
   "apgar-requirement-bridge-replay.json",

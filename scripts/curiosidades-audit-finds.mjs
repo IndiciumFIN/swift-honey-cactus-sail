@@ -87,8 +87,8 @@ const result = {
   findings,
   releaseGate:{automaticPublication:false,requiresOwnerApproval:true,rightsAndSourcesPending:true},
 };
-const output="audit-evidence/curiosidades/mem-editorial-find-register.v1.json";
-mkdirSync("audit-evidence/curiosidades",{recursive:true});
+const output="audit/evidence/curiosidades/mem-editorial-find-register.v1.json";
+mkdirSync("audit/evidence/curiosidades",{recursive:true});
 writeFileSync(output,JSON.stringify(result,null,2)+"\n");
 console.log(JSON.stringify({output,totals,missingSourceIds:result.missingSourceIds.length,pagesWithIssues:findings.filter(f=>f.issues.length).length},null,2));
 if(totals.pages!==87||totals.provisionallyApproved>0)process.exitCode=1;

@@ -11,13 +11,13 @@ on:
       - 'scripts/ce-agents/replay-local-physical-ddl.mjs'
       - 'scripts/ce-agents/verify-physical-ddl-local.mjs'
       - 'scripts/ce-agents/verify-full-ddl-local.mjs'
-      - 'audit-evidence/mof-foundation-recovery/20261102/**'
+      - 'audit/evidence/mof-foundation-recovery/20261102/**'
       - 'scripts/ce-agents/audit-mof-foundation.mjs'
       - 'scripts/ce-agents/seed-mof-reference-local.mjs'
       - 'scripts/ce-agents/restore-normative-reference-local.mjs'
       - 'scripts/ce-agents/restore-processes-local.mjs'
       - 'scripts/ce-agents/restore-field-catalog-local.mjs'
-      - 'audit-evidence/mof-foundation-recovery/20261102/read-only-live-registers/**'
+      - 'audit/evidence/mof-foundation-recovery/20261102/read-only-live-registers/**'
       - '.github/workflows/ce-supabase-local.yml'
 permissions:
   contents: write
@@ -42,10 +42,10 @@ jobs:
         shell: bash
         run: |
           test "$GITHUB_REF" = 'refs/heads/canonical/supabase-skeleton-20261101'
-          mkdir -p audit-evidence/git-branches
-          gzip -n -9 -c artifacts/ce-agents/branch-crosswalk.json > audit-evidence/git-branches/all-branches-20261102.json.gz
-          sha256sum audit-evidence/git-branches/all-branches-20261102.json.gz > audit-evidence/git-branches/all-branches-20261102.json.gz.sha256
-          git add audit-evidence/git-branches/
+          mkdir -p audit/evidence/git-branches
+          gzip -n -9 -c artifacts/ce-agents/branch-crosswalk.json > audit/evidence/git-branches/all-branches-20261102.json.gz
+          sha256sum audit/evidence/git-branches/all-branches-20261102.json.gz > audit/evidence/git-branches/all-branches-20261102.json.gz.sha256
+          git add audit/evidence/git-branches/
           if ! git diff --cached --quiet; then
             git config user.name 'CE Full Git Tree Auditor'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

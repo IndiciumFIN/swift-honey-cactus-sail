@@ -9,7 +9,7 @@ import {readFileSync,readdirSync,mkdirSync,writeFileSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import pg from 'pg';
 const root=resolve(import.meta.dirname,'../..');
-const input=join(root,'audit-evidence/supabase-canonical/20261101/schemas');
+const input=join(root,'audit/evidence/supabase-canonical/20261101/schemas');
 const output=join(root,'artifacts/ce-agents/local-physical-ddl.json');
 const url=process.env.CE_DB_LOCAL_URL;
 if(process.env.CE_LOCAL_ONLY!=='YES'||!url)throw Error('LOCAL_ONLY_GUARD_REQUIRED');

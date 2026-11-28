@@ -1647,7 +1647,7 @@
       "classification_source": "derived_from_owner_blueprint",
       "services": [
         {
-          "id": "audit-evidence",
+          "id": "audit/evidence",
           "title": "Audit Evidence",
           "status": "CANDIDATE_HOLD",
           "kind": "LOGICAL_SERVICE"

@@ -89,7 +89,7 @@ def main():
       'input_sha256':h(raw),'output_sha256':h(sr),'runner_version':'1.0.0',
       'limit_statement':'PASS APENAS esquema e hash de metadados locais. ISO integral/cláusulas não adquiridos. Applicability HOLD, binding HOLD_HUMAN; sem Kernel.'}
   Draft202012Validator(sch['audit']).validate(ev)
-  save('audit-evidence/'+key+'.json',ev)
+  save('audit/evidence/'+key+'.json',ev)
   record.append({'catalogIdentifier':identifier,'sourceCanonicalId':src['canonical_id'],
     'sourceJson':str((O/'source'/ (key+'.json')).relative_to(R)),
     'sourceHash':h(sr),'metadataHash':h(raw),'applicability':'HOLD','binding':'HOLD_HUMAN',

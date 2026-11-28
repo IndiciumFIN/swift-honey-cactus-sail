@@ -3,7 +3,7 @@
   "canonical_id": "transversal-public.resolu-o-anpd-15-2024.source",
   "integrity": {
     "sha256": "6cb59670af64123f857fce1f9ea4f6af5031f74d552960468fff39b758fbccbc",
-    "snapshot_ref": "audit-evidence/transversal-acquisition/snapshots/20261024/public-acts/resolucao-anpd-15-2024/original.html"
+    "snapshot_ref": "audit/evidence/transversal-acquisition/snapshots/20261024/public-acts/resolucao-anpd-15-2024/original.html"
   },
   "jurisdiction": "Brasil",
   "locator": {
@@ -11,8 +11,8 @@
     "uri": "https://bibliotecadigital.mj.gov.br/bitstream/1/12879/2/RES_ANPD_2024_15.html"
   },
   "provenance_refs": [
-    "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json",
-    "audit-evidence/transversal-acquisition/snapshots/20261024/public-acts/resolucao-anpd-15-2024/original.html"
+    "audit/evidence/transversal-acquisition/snapshots/20261024/manifest.json",
+    "audit/evidence/transversal-acquisition/snapshots/20261024/public-acts/resolucao-anpd-15-2024/original.html"
   ],
   "retrieved_at": "2026-10-24",
   "rights": "UNKNOWN",

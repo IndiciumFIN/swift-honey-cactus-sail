@@ -7,7 +7,7 @@ on:
     paths:
       - 'registers/canonical/mof-implementation-profile.v1.json'
       - 'scripts/ce-agents/check-mof-implementation-profile.mjs'
-      - 'audit-evidence/mof-foundation-recovery/20261102/MOF_2_0_TO_2_5_1_PROFILE_DECISION.md'
+      - 'audit/evidence/mof-foundation-recovery/20261102/MOF_2_0_TO_2_5_1_PROFILE_DECISION.md'
       - '.github/workflows/ce-mof-profile-validation.yml'
 permissions:
   contents: read
