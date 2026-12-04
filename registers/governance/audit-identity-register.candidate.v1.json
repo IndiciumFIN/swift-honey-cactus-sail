@@ -1,0 +1,885 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "CANDIDATE_HOLD",
+  "repository": "IndiciumFIN/swift-honey-cactus-sail",
+  "registryType": "IDENTITY_CROSSWALK_NOT_FIND_REGISTER",
+  "sourceIndexPath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+  "sourceIndexCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+  "policyId": "AUD-POL-000001",
+  "policyPath": "docs/governance/AUD-POL-000001-auditoria-interna-voluntaria.md",
+  "objects": [
+    {
+      "id": "REV-ENG-000001",
+      "kind": "CONSOLIDATED_REVIEW",
+      "legacyIds": [
+        "AUD-0387"
+      ],
+      "sourcePath": "docs/audits/AUD-0387-CONSOLIDATED-REVIEW.md"
+    },
+    {
+      "id": "AUD-PLN-000001",
+      "kind": "FORMAL_AUDIT_PLAN_CANDIDATE_NOT_EXECUTED",
+      "legacyIds": [
+        "AUD-PMOKERNEL-038.7"
+      ],
+      "sourcePath": "registers/governance/pmokernel-integral-audit-plan.candidate.38.7.v2.json"
+    },
+    {
+      "id": "AUD-POL-000001",
+      "kind": "POLICY_CANDIDATE",
+      "legacyIds": [],
+      "sourcePath": "docs/governance/AUD-POL-000001-auditoria-interna-voluntaria.md"
+    }
+  ],
+  "pointMappings": [
+    {
+      "pointId": "GOV-PT-000001",
+      "legacyId": "FIND-CTR-010",
+      "sourcePath": "registers/governance/find-register.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_FIND_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000002",
+      "legacyId": "FIND-CTR-011",
+      "sourcePath": "registers/governance/find-register.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_FIND_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000003",
+      "legacyId": "FIND-CTR-012",
+      "sourcePath": "registers/governance/find-register.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_FIND_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000004",
+      "legacyId": "FIND-CTR-013",
+      "sourcePath": "registers/governance/find-register.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_FIND_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000005",
+      "legacyId": "FIND-TRANS-IFRS-20261024",
+      "sourcePath": "registers/governance/find-register.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_FIND_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000006",
+      "legacyId": "FIND-TRANS-ISO-20261024",
+      "sourcePath": "registers/governance/find-register.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_FIND_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000007",
+      "legacyId": "FIND-TRANS-PUBLIC-20261024",
+      "sourcePath": "registers/governance/find-register.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_FIND_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000008",
+      "legacyId": "FIND-TRANS-ARTICLE-INDEX-20261024",
+      "sourcePath": "registers/governance/find-register.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_FIND_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000009",
+      "legacyId": "FIND-PMO-COVERAGE-20261031",
+      "sourcePath": "registers/governance/find-register.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_FIND_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000010",
+      "legacyId": "FIND-CKO-IMPORT-ROUTE",
+      "sourcePath": "registers/governance/find-register.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_FIND_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000011",
+      "legacyId": "FIND-SPE-RPC-ANSWER-EXPOSURE-20261031",
+      "sourcePath": "registers/governance/find-register.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_FIND_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000012",
+      "legacyId": "FIND-CKO-INPUT-001",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000013",
+      "legacyId": "FND-COFEN-001",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000014",
+      "legacyId": "FIND-CEPKG-001",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000015",
+      "legacyId": "FIND-CEPKG-002",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000016",
+      "legacyId": "FIND-CEPKG-003",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000017",
+      "legacyId": "FIND-CEPKG-004",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000018",
+      "legacyId": "FIND-CEPKG-005",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000019",
+      "legacyId": "FND-COFEN-003",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000020",
+      "legacyId": "FND-COFEN-002",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000021",
+      "legacyId": "FND-COFEN-004",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000022",
+      "legacyId": "FIND-CEPKG-006",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000023",
+      "legacyId": "FIND-CEPKG-007",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000024",
+      "legacyId": "FIND-CEPKG-008",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000025",
+      "legacyId": "FIND-CEPKG-009",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000026",
+      "legacyId": "FIND-CEPKG-010",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000027",
+      "legacyId": "FIND-CEPKG-011",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000028",
+      "legacyId": "FIND-CEPKG-012",
+      "sourcePath": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_BATCH_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000029",
+      "legacyId": "A27-01",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000030",
+      "legacyId": "A27-02",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000031",
+      "legacyId": "A27-03",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000032",
+      "legacyId": "A27-04",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000033",
+      "legacyId": "A27-05",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000034",
+      "legacyId": "A27-06",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000035",
+      "legacyId": "A27-07",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000036",
+      "legacyId": "A27-08",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000037",
+      "legacyId": "A27-09",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000038",
+      "legacyId": "A27-10",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000039",
+      "legacyId": "A27-11",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000040",
+      "legacyId": "A27-12",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000041",
+      "legacyId": "A27-13",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000042",
+      "legacyId": "A28-01",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000043",
+      "legacyId": "A28-02",
+      "sourcePath": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000044",
+      "legacyId": "FIND-EXP-CAP-REF-001",
+      "sourcePath": "registers/governance/r89-capability-reference-find.candidate.v1.json",
+      "sourceCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+      "originalRecordType": "EXISTING_CANDIDATE_REFERENCE",
+      "originQualification": "LEGACY_ORIGIN_REQUIRES_QUALIFICATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000045",
+      "legacyId": "OBS-0387-001",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000046",
+      "legacyId": "OBS-0387-002",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000047",
+      "legacyId": "OBS-0387-003",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000048",
+      "legacyId": "OBS-0387-004",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000049",
+      "legacyId": "OBS-0387-005",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000050",
+      "legacyId": "OBS-0387-006",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000051",
+      "legacyId": "OBS-0387-007",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000052",
+      "legacyId": "OBS-0387-008",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000053",
+      "legacyId": "OBS-0387-009",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000054",
+      "legacyId": "OBS-0387-010",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000055",
+      "legacyId": "OBS-0387-011",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000056",
+      "legacyId": "OBS-0387-012",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000057",
+      "legacyId": "OBS-0387-013",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000058",
+      "legacyId": "OBS-0387-014",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000059",
+      "legacyId": "OBS-0387-015",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000060",
+      "legacyId": "OBS-0387-016",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000061",
+      "legacyId": "OBS-0387-017",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000062",
+      "legacyId": "OBS-0387-018",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000063",
+      "legacyId": "OBS-0387-019",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    },
+    {
+      "pointId": "GOV-PT-000064",
+      "legacyId": "OBS-0387-020",
+      "sourcePath": "registers/governance/pmokernel-audit-review-index.candidate.38.7.v1.json",
+      "sourceCommit": "65e02d264aa8111630ca1ed8c30e79b0995d999f",
+      "originalRecordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "originQualification": "OPERATIONAL_REVIEW_OBSERVATION",
+      "formalAuditFinding": false,
+      "formalAuditFindingMeaning": "NOT_ESTABLISHED_BY_THIS_CROSSWALK"
+    }
+  ],
+  "observationLinks": [
+    {
+      "legacyObservationId": "OBS-01",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-001"
+      ],
+      "pointIds": [
+        "GOV-PT-000045"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-02",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-002"
+      ],
+      "pointIds": [
+        "GOV-PT-000046"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-03",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-003"
+      ],
+      "pointIds": [
+        "GOV-PT-000047"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-04",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-004"
+      ],
+      "pointIds": [
+        "GOV-PT-000048"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-05",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-005"
+      ],
+      "pointIds": [
+        "GOV-PT-000049"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-17",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-005"
+      ],
+      "pointIds": [
+        "GOV-PT-000049"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-06",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-006"
+      ],
+      "pointIds": [
+        "GOV-PT-000050"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-07",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-007"
+      ],
+      "pointIds": [
+        "GOV-PT-000051"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-08",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-008"
+      ],
+      "pointIds": [
+        "GOV-PT-000052"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-09",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-009"
+      ],
+      "pointIds": [
+        "GOV-PT-000053"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-10",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-010"
+      ],
+      "pointIds": [
+        "GOV-PT-000054"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-11",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-011"
+      ],
+      "pointIds": [
+        "GOV-PT-000055"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-12",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-012"
+      ],
+      "pointIds": [
+        "GOV-PT-000056"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-14",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-013"
+      ],
+      "pointIds": [
+        "GOV-PT-000057"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-16",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "OBS-0387-014"
+      ],
+      "pointIds": [
+        "GOV-PT-000058"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-13",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "A27-05",
+        "A27-06",
+        "A27-07",
+        "A27-08",
+        "A27-09",
+        "A28-02"
+      ],
+      "pointIds": [
+        "GOV-PT-000033",
+        "GOV-PT-000034",
+        "GOV-PT-000035",
+        "GOV-PT-000036",
+        "GOV-PT-000037",
+        "GOV-PT-000043"
+      ]
+    },
+    {
+      "legacyObservationId": "OBS-15",
+      "relation": "SOURCE_OBSERVATION_TO_RELATED_POINTS",
+      "legacyTargets": [
+        "FIND-TRANS-ISO-20261024",
+        "FIND-TRANS-PUBLIC-20261024",
+        "FIND-TRANS-ARTICLE-INDEX-20261024",
+        "FIND-CEPKG-007"
+      ],
+      "pointIds": [
+        "GOV-PT-000006",
+        "GOV-PT-000007",
+        "GOV-PT-000008",
+        "GOV-PT-000023"
+      ]
+    }
+  ],
+  "nextSequence": {
+    "GOV-PT": 65,
+    "REV-ENG": 2,
+    "REV-OCC": 1,
+    "AUD-POL": 2,
+    "AUD-PLN": 2,
+    "AUD-ENG": 1,
+    "AUD-OCC": 1,
+    "AUD-PRC": 1,
+    "AUD-EVD": 1,
+    "AUD-REC": 1,
+    "AUD-RET": 1,
+    "AUD-RPT": 1
+  },
+  "allocationRule": "Serialize allocation against reconciled register; never recycle or reassign; no production authority; candidate collision check before promotion.",
+  "limitations": [
+    "64 documentary identities, not 64 formal audit findings or distinct root causes",
+    "44 legacy origins require qualification, 20 local review observations",
+    "No change to original FIND authority or operational status",
+    "No global semantic deduplication or legacy census outside this population"
+  ]
+}

@@ -1,0 +1,4067 @@
+{
+  "schemaVersion": 1,
+  "recordType": "RECONCILIATION_INDEX_NOT_COMPETING_FIND_REGISTER",
+  "baseCommit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+  "baseBranch": "main",
+  "repository": "IndiciumFIN/swift-honey-cactus-sail",
+  "status": "CANDIDATE_HOLD",
+  "authority": {
+    "canonicalFindRegister": "registers/governance/find-register.v1.json",
+    "batch": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+    "priorAudit": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+    "cycleClosure": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+    "sqlRemediation": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+    "technicalClosure": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+    "r89": "registers/governance/r89-capability-reference-find.candidate.v1.json"
+  },
+  "limitations": [
+    "Consolida observações da conversa e registros selecionados; auditoria integral 60 domínios ainda não executada.",
+    "Não há verificação de cláusulas externas nem prova de violação normativa nesta revisão. Não criar FIND formal por inferência.",
+    "Revisão semântica de duplicidade baseada nos registros inspecionados; outros diretórios e históricos ainda requerem censo.",
+    "Prova de caminho/blob não comprova conteúdo semântico; refs externas não reexecutadas.",
+    "Não há correção de produto nesta PR. Não fechar por mero registro."
+  ],
+  "deduplication": {
+    "strategy": "ID existente prevalece; OBS-01..17 aliases; observações locais sem autoridade formal; relação de escopo distinta, não duplicar remediação. Para possível sobreposição, resolver critério+objeto+condição antes de novo FIND; manter crosswalk; conservar original e evidência.",
+    "aliases": {
+      "OBS-01": [
+        "OBS-0387-001"
+      ],
+      "OBS-02": [
+        "OBS-0387-002"
+      ],
+      "OBS-03": [
+        "OBS-0387-003"
+      ],
+      "OBS-04": [
+        "OBS-0387-004"
+      ],
+      "OBS-05": [
+        "OBS-0387-005"
+      ],
+      "OBS-17": [
+        "OBS-0387-005"
+      ],
+      "OBS-06": [
+        "OBS-0387-006"
+      ],
+      "OBS-07": [
+        "OBS-0387-007"
+      ],
+      "OBS-08": [
+        "OBS-0387-008"
+      ],
+      "OBS-09": [
+        "OBS-0387-009"
+      ],
+      "OBS-10": [
+        "OBS-0387-010"
+      ],
+      "OBS-11": [
+        "OBS-0387-011"
+      ],
+      "OBS-12": [
+        "OBS-0387-012"
+      ],
+      "OBS-14": [
+        "OBS-0387-013"
+      ],
+      "OBS-16": [
+        "OBS-0387-014"
+      ],
+      "OBS-13": [
+        "A27-05",
+        "A27-06",
+        "A27-07",
+        "A27-08",
+        "A27-09",
+        "A28-02"
+      ],
+      "OBS-15": [
+        "FIND-TRANS-ISO-20261024",
+        "FIND-TRANS-PUBLIC-20261024",
+        "FIND-TRANS-ARTICLE-INDEX-20261024",
+        "FIND-CEPKG-007"
+      ]
+    },
+    "uniqueIds": 64,
+    "canonicalReferenceCount": 44,
+    "newObservationCount": 20,
+    "existingBatchCount": 17,
+    "existingRegisterCount": 11,
+    "existingHistoricalCount": 15,
+    "unmappedOriginalObservations": []
+  },
+  "closurePolicy": {
+    "allowed": "VERIFIED_IN_CI_SCOPE only historical scoped evidence; no global closure. New closure requires original criterion/pinpoint, applicability, authorized WO, actual correction commit, independent retest and retained evidence. If corrected earlier verify before reopening. Unresolved/duplicate candidate must retain link and owner; no deletion.",
+    "mergeMeaning": "Documentation merge is not correction, release, or closure.",
+    "admission": false,
+    "execution": false,
+    "publication": false
+  },
+  "entries": [
+    {
+      "id": "FIND-CTR-010",
+      "description": "Em 27/11/2026 a fonte CFM Parecer 28/2020 foi retirada da cadeia da Aldrete. A página não afirma corte de alta de 8 nem de 9 pontos e não usa conselho de medicina. A soma dos itens permanece. Os 7 HOLDs de validação e o gate de MD continuam. A camada clínica não reabre por esta troca.",
+      "layer": 4,
+      "domains": [
+        "A19",
+        "A21",
+        "A27"
+      ],
+      "priority": "P0",
+      "status": "CORRECTION_REPORTED_RETEST_PENDING",
+      "evidence": [
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "FIND-CTR-010",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "SCL-001-ALDRETE-universal-validation-v0.3.0",
+          "locator": "remaining_holds",
+          "gitBlobSha": null,
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "EXTERNAL_OR_UNRESOLVED_NOT_VERIFIED"
+        },
+        {
+          "path": "audit-evidence/consolidado/resultado.json",
+          "locator": "",
+          "gitBlobSha": null,
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "EXTERNAL_OR_UNRESOLVED_NOT_VERIFIED"
+        },
+        {
+          "path": "contracts/entities/tool-sources.v1.json",
+          "locator": "SRC-CFM-PARECER-28-2020",
+          "gitBlobSha": "252530e602c3ac9a5998d40dc23029a0c3688aa5",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/entities/tool-bindings.v1.json",
+          "locator": "AB-ALDRETE-BAND-OK",
+          "gitBlobSha": "51c21ecdc0e7572c5bd2a1d0ca62c9fa985146fd",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "UTC-001; UTC-002; UTC-051; UTC-072; UTC-097; CKO-POL-R-002; CKO-POL-R-005",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-016"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Reexecutar a cadeia Aldrete, sem reinserir fonte retirada; resolver HOLDs remanescentes e testar menu/rota/cálculo.",
+      "acceptance": "Prova da fonte substituta, limites corretos e reteste negativo/positivo autorizado.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_FIND_REFERENCE",
+      "authorityRef": "registers/governance/find-register.v1.json",
+      "originalStatus": "DRAFT_FOR_GOVERNED_REVIEW",
+      "originalSeverity": "HIGH",
+      "existingTaskRefs": [
+        "TASK-CTR-010"
+      ],
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000001"
+    },
+    {
+      "id": "FIND-CTR-011",
+      "description": "canonical, hreflang e o rotulo de idioma sao derivados em src/lib/seo.ts por lista propria, e nao pelo Route Registry. A politica exige UTC-051: rota/canonical vem do Route Registry, nenhum canonical hardcoded em pagina. A fonte nao pode se limitar ao artefato: enquanto o valor nao vem do registro, ele pode divergir sem que nenhum gate veja.",
+      "layer": 8,
+      "domains": [
+        "A44",
+        "A42"
+      ],
+      "priority": "P1",
+      "status": "RECHECK_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "FIND-CTR-011",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "src/lib/seo.ts",
+          "locator": "languageLinks",
+          "gitBlobSha": "d879d5e454da71981ab12d7888ed62e15f57607d",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "src/lib/contract.ts",
+          "locator": "publicPaths",
+          "gitBlobSha": "f059f3d8fd4135b5aa22b65879aba568ab25b9c2",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/canonical/route-contracts.v1.json",
+          "locator": "",
+          "gitBlobSha": "f0fd2bdc58591dc07c8452b40133b8b943f105c9",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "UTC-051; CKO-POL-R-001",
+        "externalCandidateRefs": [
+          "Google Search Central (orientação)",
+          "HTML"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Reconciliar canonical/hreflang com Route Registry, não duplicar listas.",
+      "acceptance": "Censo de rotas e locales contra UTC-051 e resultado renderizado.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_FIND_REFERENCE",
+      "authorityRef": "registers/governance/find-register.v1.json",
+      "originalStatus": "DRAFT_FOR_GOVERNED_REVIEW",
+      "originalSeverity": "HIGH",
+      "existingTaskRefs": [
+        "TASK-CTR-011"
+      ],
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000002"
+    },
+    {
+      "id": "FIND-CTR-012",
+      "description": "O formulario de ferramenta pedia nome, idade, unidade/leito e data do paciente sem qualquer mascara, e o export DOCX escrevia esses valores EM CLARO no arquivo que o profissional baixa e compartilha. A politica v1.1.0 os proibia; a emenda v1.2.0 passa a permite-los como OPCIONAIS, desde que mascarados e sem captura LGPD. A correcao foi aplicada ao formulario, a ficha impressa e ao DOCX.",
+      "layer": 9,
+      "domains": [
+        "A51",
+        "A36"
+      ],
+      "priority": "P0",
+      "status": "CORRECTION_REPORTED_RETEST_PENDING",
+      "evidence": [
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "FIND-CTR-012",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "src/components/tools/clinical-tool.tsx",
+          "locator": "saveDoc",
+          "gitBlobSha": "4ef1586d823777eff6e688dfb7990a3673e77cab",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "src/components/tools/clinical-sheet.tsx",
+          "locator": "",
+          "gitBlobSha": "1f674e211f361c6f566bc2c6d9f8fcdac27129df",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "src/lib/tools/privacy.ts",
+          "locator": "",
+          "gitBlobSha": "7141a2b4e3f9dcc2679f95f397354399f3d4a3cc",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "docs/CKO-POL-UT-001-EMENDA-v1.2.0.md",
+          "locator": "",
+          "gitBlobSha": "894b25c7b83f80cfcd67630adaa802b567341b86",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "UTC-016; CKO-POL-R-003; CKO-POL-R-005",
+        "externalCandidateRefs": [
+          "LGPD (aplicabilidade a verificar)"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Revalidar máscaras, persistência e exportações sem dados pessoais reais.",
+      "acceptance": "Teste de todos os canais e perfis; não reabrir correção sem regressão.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_FIND_REFERENCE",
+      "authorityRef": "registers/governance/find-register.v1.json",
+      "originalStatus": "DRAFT_FOR_GOVERNED_REVIEW",
+      "originalSeverity": "CRITICAL",
+      "existingTaskRefs": [
+        "TASK-CTR-012"
+      ],
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000003"
+    },
+    {
+      "id": "FIND-CTR-013",
+      "description": "O contrato CE-CONTRACT-CLINICAL-TOOLS carregava a nota 'cada ferramenta precisa de faixa de escore e referencia verificavel', mas o gate conferia apenas o slug. A nota era documentacao, nao verificacao. O contrato universal reescreveu o item no vocabulario do CKO (source + authority_binding por campo + formula + rule + interpretation + result), e o gate passou a cobrar o que a nota sempre prometeu.",
+      "layer": 6,
+      "domains": [
+        "A31",
+        "A40"
+      ],
+      "priority": "P1",
+      "status": "CORRECTION_REPORTED_RETEST_PENDING",
+      "evidence": [
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "FIND-CTR-013",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "scripts/check-contract-coverage.mjs",
+          "locator": "",
+          "gitBlobSha": "c2b133013abeb75902bed045bea8c54229e80628",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/entities/clinical-tools.v1.json",
+          "locator": "",
+          "gitBlobSha": "5dc6f042c2f10df8d71c407e40c10a27f33fa10f",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/entities/tool-bindings.v1.json",
+          "locator": "",
+          "gitBlobSha": "51c21ecdc0e7572c5bd2a1d0ca62c9fa985146fd",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "UTC-002; UTC-003; CKO-POL-R-001; CKO-POL-R-002",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-016"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Reexecutar gate por campo e vínculos; ampliar apenas se critério demonstrado.",
+      "acceptance": "Instâncias válidas/inválidas e consumidor rastreado.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_FIND_REFERENCE",
+      "authorityRef": "registers/governance/find-register.v1.json",
+      "originalStatus": "DRAFT_FOR_GOVERNED_REVIEW",
+      "originalSeverity": "MEDIUM",
+      "existingTaskRefs": [
+        "TASK-CTR-013"
+      ],
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000004"
+    },
+    {
+      "id": "FIND-TRANS-IFRS-20261024",
+      "description": "O inventário de normas transversais incluiu IFRS S1/S2 sem demonstrar aplicabilidade ao produto público Calculadoras de Enfermagem. Corrigido como NOT_APPLICABLE_JUSTIFIED para esta finalidade; manter histórico do registro, retirar da fila de aquisição.",
+      "layer": 3,
+      "domains": [
+        "A13"
+      ],
+      "priority": "P2",
+      "status": "DISPOSITION_RECORDED_RECHECK_IF_SCOPE_CHANGES",
+      "evidence": [
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "FIND-TRANS-IFRS-20261024",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/transversal-standards-candidates.v1.json",
+          "locator": "",
+          "gitBlobSha": "893972807b6f5f52e696e7bf3fafd1fb70b2ce9d",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "docs/governance/TRANSVERSAL-ACQUISITION-STATUS-20261024.md",
+          "locator": "",
+          "gitBlobSha": "7a8e94928784aecd638cd2b659d2488ed70aa592",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/cko-schemas/applicability.schema.json",
+          "locator": "",
+          "gitBlobSha": "0386d4a6b02ea9cc5c27a63f084ead233ca3bd25",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "CKO-POL-UT-001",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-016"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Preservar decisão N/A IFRS S1/S2 no escopo registrado.",
+      "acceptance": "Confirmar escopo e decisão, sem fila duplicada.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_FIND_REFERENCE",
+      "authorityRef": "registers/governance/find-register.v1.json",
+      "originalStatus": "CANDIDATE",
+      "originalSeverity": "MEDIUM",
+      "existingTaskRefs": [],
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000005"
+    },
+    {
+      "id": "FIND-TRANS-ISO-20261024",
+      "description": "18 conjuntos ISO/ISO-IEC foram materializados como candidatos, com hashes e quatro schemas, mas não representam documentação ISO adquirida, fonte ISO qualificada ou requisitos normativos. Seus 18 authority_binding são deliberadamente HOLD_HUMAN e apontam à política interna CKO-POL-UT-001 §3, não a cláusula ISO. Antes de qualquer promoção, corrigir o mapeamento semântico e qualificar fonte/versão/licença/cláusula mediante evidência.",
+      "layer": 3,
+      "domains": [
+        "A13",
+        "A21"
+      ],
+      "priority": "P0",
+      "status": "OPEN_HOLD",
+      "evidence": [
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "FIND-TRANS-ISO-20261024",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/transversal-standards-candidates.v1.json",
+          "locator": "",
+          "gitBlobSha": "893972807b6f5f52e696e7bf3fafd1fb70b2ce9d",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/cko-schemas/source.schema.json",
+          "locator": "",
+          "gitBlobSha": "1347dffaa43f1bed209dd0a325f462b05c794291",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/cko-schemas/authority_binding.schema.json",
+          "locator": "",
+          "gitBlobSha": "5e1dd3e6a84ae79be8a8775cc02197de40838ac2",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/cko-schemas/audit_evidence.schema.json",
+          "locator": "",
+          "gitBlobSha": "a3494d2f6796d576af5b83e438c50f226c38bd55",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "agents/normativos-licenciados.md",
+          "locator": "",
+          "gitBlobSha": "6f74296f9c5c74fd3a02c55d39253a209ac3b2c1",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/transversal-source-instances/materialization-manifest.json",
+          "locator": "",
+          "gitBlobSha": "7a34d7233168a0f3bed7780704be98513bae9c0e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "scripts/verify-transversal-iso-materialization.py",
+          "locator": "",
+          "gitBlobSha": "6a0294f6474f978ba71aeee7918c21e4778dbc9a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "CKO-POL-UT-001",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-016"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Adquirir texto autorizado, cláusula e aplicabilidade; reconciliar bindings ISO.",
+      "acceptance": "Fonte, direitos, pinpoint e aplicabilidade verificáveis.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_FIND_REFERENCE",
+      "authorityRef": "registers/governance/find-register.v1.json",
+      "originalStatus": "CANDIDATE",
+      "originalSeverity": "HIGH",
+      "existingTaskRefs": [],
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000006"
+    },
+    {
+      "id": "FIND-TRANS-PUBLIC-20261024",
+      "description": "Os 25 textos públicos foram preservados em HTML original e receberam source CANDIDATE com SHA-256 de origem e evidência estrutural, porém ainda não existem contratos de aplicabilidade aprovados, requisitos normativos por dispositivo, atestação de vigência/anexos nem admissão Kernel. PASS técnico não é publicação.",
+      "layer": 3,
+      "domains": [
+        "A13",
+        "A21"
+      ],
+      "priority": "P0",
+      "status": "OPEN_HOLD",
+      "evidence": [
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "FIND-TRANS-PUBLIC-20261024",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/transversal-source-instances/public/public-materialization-manifest.json",
+          "locator": "",
+          "gitBlobSha": "df52fe604bffc907323b10204dc69669cba14a5c",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "scripts/verify-transversal-public-materialization.py",
+          "locator": "",
+          "gitBlobSha": "8017c80ce2f8ca497cacf42d469b8445bd46ffed",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "CKO-POL-UT-001",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-016"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Qualificar textos públicos, vigência, anexos e requisitos.",
+      "acceptance": "Censo de requisitos com fonte e decisão de aplicabilidade.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_FIND_REFERENCE",
+      "authorityRef": "registers/governance/find-register.v1.json",
+      "originalStatus": "CANDIDATE",
+      "originalSeverity": "MEDIUM",
+      "existingTaskRefs": [],
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000007"
+    },
+    {
+      "id": "FIND-TRANS-ARTICLE-INDEX-20261024",
+      "description": "O índice mecânico identificou 1.577 cabeçalhos 'Art.' em 21 atos brasileiros; 16 documentos contêm sinais de anexos e/ou numeração repetida. São indicações de revisão, não comprovação de erro ou requisitos normativos. Não há revisão artigo a artigo, vigência, anexos ou validação de aplicabilidade.",
+      "layer": 4,
+      "domains": [
+        "A23",
+        "A24"
+      ],
+      "priority": "P1",
+      "status": "OPEN_HOLD",
+      "evidence": [
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "FIND-TRANS-ARTICLE-INDEX-20261024",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "audit-evidence/transversal-acquisition/article-index/20261024/index-manifest.json",
+          "locator": "",
+          "gitBlobSha": "6c6dd1bae415471d79279bec7c4686076ff1edcb",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "scripts/verify-transversal-public-article-index.py",
+          "locator": "",
+          "gitBlobSha": "0bb182c658b817fa1a01613f9bfda3c7e78a781c",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "audit-evidence/transversal-acquisition/snapshots/20261024/manifest.json",
+          "locator": "",
+          "gitBlobSha": "e376e540053551a671735e3a18acea8c212c2599",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "CKO-POL-UT-001",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-016"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Revisar índices, anexos e numeração; não inferir artigos.",
+      "acceptance": "Reconciliação com originais, inclusive 16 fontes marcadas.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_FIND_REFERENCE",
+      "authorityRef": "registers/governance/find-register.v1.json",
+      "originalStatus": "CANDIDATE",
+      "originalSeverity": "MEDIUM",
+      "existingTaskRefs": [],
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000008"
+    },
+    {
+      "id": "FIND-PMO-COVERAGE-20261031",
+      "description": "32 pendências têm cobertura por task, mas 31 têm WO UNRECONCILED na origem; 31 WOs de domínio são propostas não admitidas. Revisões PMO main 18 e candidata 20 não eleitas; não há comprovação individual de política, validação ou Kernel.",
+      "layer": 3,
+      "domains": [
+        "A17"
+      ],
+      "priority": "P0",
+      "status": "OPEN_RECONCILE",
+      "evidence": [
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "FIND-PMO-COVERAGE-20261031",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "https://github.com/IndiciumFIN/dev-chatgpt-workspace/issues/25",
+          "locator": "",
+          "gitBlobSha": null,
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "EXTERNAL_OR_UNRESOLVED_NOT_VERIFIED"
+        },
+        {
+          "path": "registers/governance/r78-gap-wo-execution-20261031.v1.json",
+          "locator": "",
+          "gitBlobSha": "82dbc56cc4917cb51a0c4f57bad71c2e1ff93b10",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/r79-domain-wo-mapping-20261031.v1.json",
+          "locator": "",
+          "gitBlobSha": "6617b358f5774ed1a0299a38204dee0129c46e0e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/r80-pending-evidence-chain-20261031.v1.json",
+          "locator": "",
+          "gitBlobSha": "39780bb39ec3b8f1abab2cb53ff9e64bd42984a3",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "docs/governance/04-work-order-model.md; AGENTS.project.md",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-016"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Reconciliar 32 tasks e 31 WOs de origem, versões e autoridade.",
+      "acceptance": "Identidade única, cadeia de política e evidência por WO.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_FIND_REFERENCE",
+      "authorityRef": "registers/governance/find-register.v1.json",
+      "originalStatus": "DRAFT_FOR_GOVERNED_REVIEW",
+      "originalSeverity": "HIGH",
+      "existingTaskRefs": [
+        "TASK-PLAN-005",
+        "TASK-PLAN-013",
+        "TASK-PLAN-059"
+      ],
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000009"
+    },
+    {
+      "id": "FIND-CKO-IMPORT-ROUTE",
+      "description": "A issue de arquitetura documenta falta de rota autenticada de importação governada e prova de PEP/identidade de servidor/OPA/grants PostgreSQL. O contrato de API isolado não prova autorização de execução real. Requer decisão específica de autoridade de runtime.",
+      "layer": 9,
+      "domains": [
+        "A33",
+        "A50"
+      ],
+      "priority": "P0",
+      "status": "OPEN_RECONCILE",
+      "evidence": [
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "FIND-CKO-IMPORT-ROUTE",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "https://github.com/IndiciumFIN/dev-chatgpt-workspace/issues/2",
+          "locator": "",
+          "gitBlobSha": null,
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "EXTERNAL_OR_UNRESOLVED_NOT_VERIFIED"
+        },
+        {
+          "path": "https://github.com/IndiciumFIN/dev-chatgpt-workspace/pull/1",
+          "locator": "",
+          "gitBlobSha": null,
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "EXTERNAL_OR_UNRESOLVED_NOT_VERIFIED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "docs/governance/04-work-order-model.md; AGENTS.project.md",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-016"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Avaliar rota importação, PEP, servidor, OPA e ACLs.",
+      "acceptance": "Prova de runtime autorizado e negação de entrada indevida.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_FIND_REFERENCE",
+      "authorityRef": "registers/governance/find-register.v1.json",
+      "originalStatus": "DRAFT_FOR_GOVERNED_REVIEW",
+      "originalSeverity": "HIGH",
+      "existingTaskRefs": [
+        "TASK-PLAN-026",
+        "TASK-PLAN-076"
+      ],
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000010"
+    },
+    {
+      "id": "FIND-SPE-RPC-ANSWER-EXPOSURE-20261031",
+      "description": "No arquivo original dos Simulados v1.4.0 (SHA-256 5cf346be3e823b192395ad898a7798b6375b23077714353d2817a8697fe59f47), migrations 0024/0031 concedem EXECUTE a anon/authenticated em api.evaluate_question com correct_option_ids; 0038 concede EXECUTE na evaluate_question_set que chama a rotina. Evidência estática de risco de revelação de gabaritos; versão implantada e efetividade das ACLs não verificadas.",
+      "layer": 9,
+      "domains": [
+        "A49",
+        "A50"
+      ],
+      "priority": "P0",
+      "status": "OPEN_RECONCILE",
+      "evidence": [
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "FIND-SPE-RPC-ANSWER-EXPOSURE-20261031",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/r81-simulados-original-rpc-static-20261031.v1.json",
+          "locator": "",
+          "gitBlobSha": "e3bdba083843c8214b490509ed990ea150a06188",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "https://github.com/IndiciumFIN/dev-chatgpt-workspace/blob/simulados-enfermagem-db-canonico/docs/simulados-enfermagem/W07_FIND_RPC_ANSWER_EXPOSURE_v0.1.0.md",
+          "locator": "",
+          "gitBlobSha": null,
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "EXTERNAL_OR_UNRESOLVED_NOT_VERIFIED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "docs/governance/04-work-order-model.md; AGENTS.project.md",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-016"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Reconciliar grants/RPC da versão realmente implantada; não expor gabarito.",
+      "acceptance": "Teste negativo de anon/authenticated em ambiente isolado; evidência de ACLs.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_FIND_REFERENCE",
+      "authorityRef": "registers/governance/find-register.v1.json",
+      "originalStatus": "DRAFT_FOR_GOVERNED_REVIEW",
+      "originalSeverity": "CRITICAL",
+      "existingTaskRefs": [
+        "TASK-PLAN-080",
+        "TASK-PLAN-034"
+      ],
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000011"
+    },
+    {
+      "id": "FIND-CKO-INPUT-001",
+      "description": "ZIP CKO integral não entregue — Foi anexado apenas o checksum 61f3bc0...; o arquivo CKO_WORKSPACE_FULL_ATOMICO_20261023.zip não está entre os arquivos recebidos.",
+      "layer": 4,
+      "domains": [
+        "A21",
+        "A60"
+      ],
+      "priority": "P0",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FIND-CKO-INPUT-001",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Localizar/fornecer o ZIP real por canal autorizado; conferir SHA-256 e estrutura antes de executar o diff.",
+      "acceptance": "SHA-256 do ZIP real = 61f3bc0ae65267c118eba94eb44f380177462e47e25d0eaef9b1a4244a612d91; ZIP sem corrupção.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "HOLD_INPUT",
+      "originalSeverity": "BLOCKER",
+      "responsibleRole": "Orquestrador",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000012"
+    },
+    {
+      "id": "FND-COFEN-001",
+      "description": "674 PDFs anteriores apontam para cartilha eleitoral — O pacote relata que 674 PDFs da captura 10/10 teriam o mesmo SHA e são o banner Cartilha-Eleicoes-Gerais-V4.pdf; arquivos originais de 901 MB não incluídos.",
+      "layer": 4,
+      "domains": [
+        "A21",
+        "A60"
+      ],
+      "priority": "P0",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FND-COFEN-001",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Reabrir pacote original não destrutivamente, verificar 674 hashes/tipo/primeiras páginas, bloquear promoção e reconstruir lote a partir de PDFs oficiais.",
+      "acceptance": "0 cartilhas entre documentos admitidos; 100% de objetos com PDF ou HOLD e hash verificado.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "OPEN_UNVERIFIED",
+      "originalSeverity": "CRITICAL",
+      "responsibleRole": "Extrator documental + auditor",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000013"
+    },
+    {
+      "id": "FIND-CEPKG-001",
+      "description": "Fundamentação da licença aponta inciso legal errado — analysis_support.md §1.1 e WO usam Lei 9.610/98 art. 8º I; textos de atos oficiais estão no art. 8º IV. Conferido em fonte legislativa oficial.",
+      "layer": 4,
+      "domains": [
+        "A20"
+      ],
+      "priority": "P0",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FIND-CEPKG-001",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "Lei 9.610/1998 art. 8º IV — referência reportada pelo lote, não revalidada nesta revisão"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Corrigir referência, política e vínculos derivados; revisar classificação do conteúdo acessório de terceiros sem promover direitos automaticamente.",
+      "acceptance": "Políticas, claims e campos rights_status coerentes com art. 8º IV e exceções expressas.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "OPEN_CONFIRMED",
+      "originalSeverity": "HIGH",
+      "responsibleRole": "Governança normativa + revisor jurídico",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000014"
+    },
+    {
+      "id": "FIND-CEPKG-002",
+      "description": "Átomo ementa 564 contém cabeçalho DOU — ATOM-RES564-2017-EMENTA inclui informações de autenticação e material de outras instituições em fragmento DOU; não começa pela ementa oficial.",
+      "layer": 4,
+      "domains": [
+        "A23",
+        "A24"
+      ],
+      "priority": "P0",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FIND-CEPKG-002",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Localizar ato correto no DOU e no portal oficial; segmentar limites do documento e emitir novo átomo sob nova versão sem apagar original.",
+      "acceptance": "Ementa transcrita corresponde a Res. 564/2017 e é comprovada por locator/página e comparação de texto.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "OPEN_CONFIRMED",
+      "originalSeverity": "HIGH",
+      "responsibleRole": "Extrator + revisão normativa",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000015"
+    },
+    {
+      "id": "FIND-CEPKG-003",
+      "description": "Átomo/claim 545 truncados — ATOM-RES545-2017-EMENTA contém \"Atualiza a norma que dispõe sobre a forma de\"; CLM-RES545-2017-SCOPE reproduz essa oração incompleta; fragmento origem tem ementa maior.",
+      "layer": 4,
+      "domains": [
+        "A23",
+        "A24"
+      ],
+      "priority": "P0",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FIND-CEPKG-003",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Extrair ementa inteira com delimitação e revisão OCR; invalidar o claim derivado até reprocessamento.",
+      "acceptance": "Claim de escopo coincide com ementa oficial, com fonte e range exatos, sem truncamento.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "OPEN_CONFIRMED",
+      "originalSeverity": "HIGH",
+      "responsibleRole": "Extrator + revisão normativa",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000016"
+    },
+    {
+      "id": "FIND-CEPKG-004",
+      "description": "Manifesto interno não é autoconsistente — Entrada manifest_ce_records.json: declara bytes=1915 e sha=f77209a0..., mas conteúdo no ZIP tem 2170 bytes e sha=6ba61b70...; as 15 outras entradas conferem. Também estão fora do manifesto ce_generate.py e coren_cofen/evidence/analysis_support.md.",
+      "layer": 10,
+      "domains": [
+        "A21",
+        "A60"
+      ],
+      "priority": "P0",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FIND-CEPKG-004",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Retirar autorreferência do manifesto ou adotar manifesto externo assinado; reemitir hashes verificáveis e integrar teste ao CI.",
+      "acceptance": "0 divergências para os 18 membros do ZIP, ou exclusões intencionais e justificadas em manifesto externo; sem autorreferência circular.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "OPEN_CONFIRMED",
+      "originalSeverity": "HIGH",
+      "responsibleRole": "Engenharia de integridade",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000017"
+    },
+    {
+      "id": "FIND-CEPKG-005",
+      "description": "Schemas CE candidatos ausentes do ZIP — Os 16 arquivos .schema.json não foram embalados; o gerador depende de caminho absoluto /app/conversations/.../ce_schemas. Não foi possível reproduzir Draft 2020-12.",
+      "layer": 6,
+      "domains": [
+        "A21",
+        "A60"
+      ],
+      "priority": "P0",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FIND-CEPKG-005",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Incluir schemas candidatos imutáveis e suas versões/hashes; executar validador independentemente no executor cloud.",
+      "acceptance": "72 registros de domínio, mais relatório, revalidados com os mesmos schemas e zero erros; relatórios com hashes.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "HOLD_INPUT",
+      "originalSeverity": "HIGH",
+      "responsibleRole": "Validador de schemas",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000018"
+    },
+    {
+      "id": "FND-COFEN-003",
+      "description": "OCR Res. 545 não revisado — Três fragmentos 545 (páginas 1,2,4) estão HOLD e páginas_total=4; método OCR_REVIEWED embora FND registre sem revisão humana; PAGE_EMPTY_OCR:3.",
+      "layer": 4,
+      "domains": [
+        "A23",
+        "A24"
+      ],
+      "priority": "P0",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FND-COFEN-003",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Separar método OCR_UNREVIEWED de revisão; revisar 4 páginas, confirmar página 3 e registrar double check independente.",
+      "acceptance": "Texto integral e páginas/itens reconciliados e aprovação humana vinculada antes de VERBATIM.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "HOLD_HUMAN",
+      "originalSeverity": "HIGH",
+      "responsibleRole": "Extrator + revisor humano",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000019"
+    },
+    {
+      "id": "FND-COFEN-002",
+      "description": "Rotas antigas do portal indisponíveis — Pacote relata erro no template de /advices/... e API content vazio; porém páginas oficiais alternativas de Res. 545 e 564 estão acessíveis por URLs de resoluções.",
+      "layer": 4,
+      "domains": [
+        "A21",
+        "A60"
+      ],
+      "priority": "P1",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FND-COFEN-002",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Atualizar política de fallback por fonte; testar rota oficial HTML/PDF, DOU e Wayback em ordem documentada.",
+      "acceptance": "Matriz por norma com fontes válidas; ausência de body não é confundida com ausência da norma.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "OPEN_RECHECK",
+      "originalSeverity": "HIGH",
+      "responsibleRole": "Agente de aquisição",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000020"
+    },
+    {
+      "id": "FND-COFEN-004",
+      "description": "Mapeamento Wayback/CDX parcial — Pacote relata 1.335 URLs no chunk 1/5 e falhas 503/504; nenhuma lista CDX original incluída.",
+      "layer": 4,
+      "domains": [
+        "A21",
+        "A60"
+      ],
+      "priority": "P1",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FND-COFEN-004",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Retomar coleta idempotente com controle de rate limit, checkpoints, deduplicação e fallback DOU.",
+      "acceptance": "Manifesto de cobertura por norma, URLs originais, snapshots, faltantes e retries reproduzíveis.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "OPEN",
+      "originalSeverity": "MEDIUM",
+      "responsibleRole": "Agente de aquisição",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000021"
+    },
+    {
+      "id": "FIND-CEPKG-006",
+      "description": "Evidências físicas do acervo não incluídas — O ZIP tem 35.554 bytes; referencia PDFs 545 e 564, ZIP 901 MB, índices, logs, CDX e sidecars, mas não contém esses bytes.",
+      "layer": 4,
+      "domains": [
+        "A21",
+        "A60"
+      ],
+      "priority": "P1",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FIND-CEPKG-006",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Disponibilizar fontes/evidências em pacotes separados com inventário; confirmar hashes contra metadados do piloto.",
+      "acceptance": "Readback do arquivo de origem correspondente a cada hash/locator crítico.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "HOLD_INPUT",
+      "originalSeverity": "HIGH",
+      "responsibleRole": "Ingestor + auditor",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000022"
+    },
+    {
+      "id": "FIND-CEPKG-007",
+      "description": "Linhas de linhagem são apenas piloto parcial — Há 30 edges válidos por IDs para 2 normas e 3 átomos, não para as 674 resoluções alvo; relatório usa expressão \"cadeia completa\" no escopo piloto.",
+      "layer": 4,
+      "domains": [
+        "A21",
+        "A60"
+      ],
+      "priority": "P1",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FIND-CEPKG-007",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Declarar escopo coverage pilot 2/674 e abrir reconciliação dos normativos não cobertos.",
+      "acceptance": "Matriz REQUIRED x PRESENT x VALIDATED x PASS por resolução e artefato.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "OPEN_CONFIRMED",
+      "originalSeverity": "MEDIUM",
+      "responsibleRole": "Validador lineage",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000023"
+    },
+    {
+      "id": "FIND-CEPKG-008",
+      "description": "Metadados cronológicos inconsistentes — created_at uniforme 03:45:43-03; acquisitions Wayback 05:30/06:10 e runs iniciados após created_at; tipos de instante não separados.",
+      "layer": 10,
+      "domains": [
+        "A21",
+        "A60"
+      ],
+      "priority": "P1",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FIND-CEPKG-008",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Distinguir created_at do registro e observed_at/executed_at da atividade; documentar captura e event time sem retroagir eventos.",
+      "acceptance": "Linhas de eventos ordenáveis, tipos de relógio separados e cronologia auditável.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "OPEN_CONFIRMED",
+      "originalSeverity": "MEDIUM",
+      "responsibleRole": "Governança PROV",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000024"
+    },
+    {
+      "id": "FIND-CEPKG-009",
+      "description": "Reconciliação Drive × local não reproduzida — 2 registros dizem IDENTICAL com hashes declarados; os ZIPs de referência e comprovantes de Drive não estão incluídos no pacote.",
+      "layer": 10,
+      "domains": [
+        "A21",
+        "A60"
+      ],
+      "priority": "P1",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FIND-CEPKG-009",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Conferir IDs, revisões e hashes de ambos os locais, registrando URI/arquivo com evidência de leitura.",
+      "acceptance": "Hashes local e Drive confirmados na mesma execução; divergências relatadas.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "HOLD_EXTERNAL",
+      "originalSeverity": "MEDIUM",
+      "responsibleRole": "Auditor de armazenamento",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000025"
+    },
+    {
+      "id": "FIND-CEPKG-010",
+      "description": "Contratos 16 candidatos × 22 históricos sem diff — README exige reconciliação contra 22 contratos históricos antes de política, validador, WO e admissão; arquivos não estão anexos.",
+      "layer": 6,
+      "domains": [
+        "A21",
+        "A60"
+      ],
+      "priority": "P1",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FIND-CEPKG-010",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Concluir inventário de 22 contratos, comparar campos, enum, versões e políticas; produzir decisão item a item.",
+      "acceptance": "Crosswalk assinado sem substituir contratos homologados por candidatos.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "HOLD_INPUT",
+      "originalSeverity": "MEDIUM",
+      "responsibleRole": "Governança de contratos",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000026"
+    },
+    {
+      "id": "FIND-CEPKG-011",
+      "description": "Gates de decisão/regras/publicação não admitidos — Schemas decision, executable_rule, publication não emitidos; G11 consumo e G12 homologação pendentes; WO admission_state=NOT_REQUESTED.",
+      "layer": 3,
+      "domains": [
+        "A18"
+      ],
+      "priority": "P0",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FIND-CEPKG-011",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Manter conteúdo e artefatos como CANDIDATE; após correções, formar pacote de evidências, revisar políticas, admitir WO, validar e solicitar aprovação.",
+      "acceptance": "Nenhum conteúdo clínico/normativo publicado sem cadeia de aprovação e revisão de direitos.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "HOLD_HUMAN",
+      "originalSeverity": "BLOCKER",
+      "responsibleRole": "Dono do produto + revisores competentes",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000027"
+    },
+    {
+      "id": "FIND-CEPKG-012",
+      "description": "Relatório de contagem tem escopo ambíguo — README informa 73/73 registros conformes, manifesto registra records_ok=72; os 13 JSONL de domínio somam 72 e validation_report acrescenta 1.",
+      "layer": 10,
+      "domains": [
+        "A21",
+        "A60"
+      ],
+      "priority": "P1",
+      "status": "HISTORICAL_CANDIDATE_RECONCILIATION_REQUIRED",
+      "evidence": [
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "FIND-CEPKG-012",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/find-register.v1.json",
+          "locator": "candidate_batches",
+          "gitBlobSha": "a961ca69b23e7431dac476cd78b433baade09083",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do lote original; verificar contrato/política antes de concluir",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Separar records_validated, validation_report_count e zip_members; não usar 73/73 como execução independente.",
+      "acceptance": "Indicadores calculados automaticamente e com denominadores definidos.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_BATCH_REFERENCE",
+      "authorityRef": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+      "originalStatus": "OPEN_CONFIRMED",
+      "originalSeverity": "MEDIUM",
+      "responsibleRole": "PMO/validador",
+      "criterionVerification": "ORIGINAL_RECORD_ASSERTION_NOT_REPERFORMED",
+      "pointId": "GOV-PT-000028"
+    },
+    {
+      "id": "A27-01",
+      "description": "12 TS errors from partial resolver return union and implicit-any callbacks; explicit typed contract, no suppression.",
+      "layer": 3,
+      "domains": [
+        "A54"
+      ],
+      "priority": "P1",
+      "status": "VERIFIED_IN_CI_SCOPE",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A27-01",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A27-01",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: CI typecheck and main suite",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Preservar correção e retestar somente regressão ou escopo novo; não recriar FIND.",
+      "acceptance": "CI typecheck and main suite",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "CORRECTION_COMMITTED_TEST_PENDING",
+      "scopeEvidence": "CI 46141492445; typecheck",
+      "closureScope": "SCOPED_TECHNICAL_PASS_NOT_GLOBAL_CLOSURE",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000029"
+    },
+    {
+      "id": "A27-02",
+      "description": "26.1 version doc not included by 0134 file binding migration; add noncanonical binding.",
+      "layer": 2,
+      "domains": [
+        "A12"
+      ],
+      "priority": "P2",
+      "status": "VERIFIED_IN_CI_SCOPE",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A27-02",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A27-02",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: file-binding.test.ts and pgTAP",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Preservar correção e retestar somente regressão ou escopo novo; não recriar FIND.",
+      "acceptance": "file-binding.test.ts and pgTAP",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "CORRECTION_COMMITTED_TEST_PENDING",
+      "scopeEvidence": "CI 46141492445; file-binding",
+      "closureScope": "SCOPED_TECHNICAL_PASS_NOT_GLOBAL_CLOSURE",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000030"
+    },
+    {
+      "id": "A27-03",
+      "description": "25 integration fixture repaired in 26 but CI stopped before tests; extend integration with actual member admin/subscriber/revocation.",
+      "layer": 3,
+      "domains": [
+        "A50"
+      ],
+      "priority": "P1",
+      "status": "VERIFIED_IN_CI_SCOPE",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A27-03",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A27-03",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: main integration PGlite",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Preservar correção e retestar somente regressão ou escopo novo; não recriar FIND.",
+      "acceptance": "main integration PGlite",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "CORRECTION_COMMITTED_TEST_PENDING",
+      "scopeEvidence": "CI 46141492445; admin/subscriber/revocation",
+      "closureScope": "SCOPED_TECHNICAL_PASS_NOT_GLOBAL_CLOSURE",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000031"
+    },
+    {
+      "id": "A27-04",
+      "description": "7 Squawk rule/file groups: six historical 0102/0103, two int occurrences grouped in 0130; no waiver or historical edits.",
+      "layer": 1,
+      "domains": [
+        "A01"
+      ],
+      "priority": "P1",
+      "status": "OPEN_HOLD",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A27-04",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A27-04",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: forward remediation with lock and dependency analysis; separately govern historical baseline",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "forward remediation with lock and dependency analysis; separately govern historical baseline",
+      "acceptance": "forward remediation with lock and dependency analysis; separately govern historical baseline",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "OPEN_HOLD",
+      "scopeEvidence": "CI 46154542033 FAIL; 7 grupos/8 ocorrências históricas; bigint ensaiado, não promovido",
+      "closureScope": "OPEN",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000032"
+    },
+    {
+      "id": "A27-05",
+      "description": "WO immutable digest and PMO/Commander/Kernel identity not authoritative; 9 bindings remain HOLD.",
+      "layer": 3,
+      "domains": [
+        "A17"
+      ],
+      "priority": "P1",
+      "status": "PARTIAL_HOLD",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A27-05",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A27-05",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: reconcile identity and proof",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "reconcile identity and proof",
+      "acceptance": "reconcile identity and proof",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "OPEN_HOLD",
+      "scopeEvidence": "candidate.31 registry candidato; autoridade real não demonstrada",
+      "closureScope": "OPEN",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000033"
+    },
+    {
+      "id": "A27-06",
+      "description": "Actor and approval attestation absent; role references are not authenticated approval.",
+      "layer": 3,
+      "domains": [
+        "A50"
+      ],
+      "priority": "P1",
+      "status": "PARTIAL_HOLD",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A27-06",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A27-06",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: authenticated approval registry and transactional revalidation",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "authenticated approval registry and transactional revalidation",
+      "acceptance": "authenticated approval registry and transactional revalidation",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "OPEN_HOLD",
+      "scopeEvidence": "candidate.32 aprovação candidata; trusted identity/revogação pendentes",
+      "closureScope": "OPEN",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000034"
+    },
+    {
+      "id": "A27-07",
+      "description": "Composition hash not signed archive or OPA context digest; remote cko_orch mapping and multipackage not proven.",
+      "layer": 3,
+      "domains": [
+        "A16"
+      ],
+      "priority": "P1",
+      "status": "PARTIAL_HOLD",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A27-07",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A27-07",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: operational bundle attestation and reconciliation",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "operational bundle attestation and reconciliation",
+      "acceptance": "operational bundle attestation and reconciliation",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "OPEN_HOLD",
+      "scopeEvidence": "candidate.33 OPA binding candidato, live authority não verificada",
+      "closureScope": "OPEN",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000035"
+    },
+    {
+      "id": "A27-08",
+      "description": "Validator result/executor declared; JSONB collapses duplicate keys; retention and sensitive payload policy absent.",
+      "layer": 3,
+      "domains": [
+        "A30"
+      ],
+      "priority": "P1",
+      "status": "PARTIAL_HOLD",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A27-08",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A27-08",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: strict decoding, independent execution attestation, retention",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "strict decoding, independent execution attestation, retention",
+      "acceptance": "strict decoding, independent execution attestation, retention",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "OPEN_HOLD",
+      "scopeEvidence": "candidate.34 atestação candidata; retenção e prova operacional pendentes",
+      "closureScope": "OPEN",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000036"
+    },
+    {
+      "id": "A27-09",
+      "description": "Admin uses shared application client; no independent least-privilege service role; revocation after SELECT not covered.",
+      "layer": 3,
+      "domains": [
+        "A50"
+      ],
+      "priority": "P1",
+      "status": "PARTIAL_HOLD",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A27-09",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A27-09",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: dedicated reader provisioning and end-to-end access test",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "dedicated reader provisioning and end-to-end access test",
+      "acceptance": "dedicated reader provisioning and end-to-end access test",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "OPEN_HOLD",
+      "scopeEvidence": "candidate.35/.38: 49 grants e acesso local; remoto HOLD",
+      "closureScope": "OPEN",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000037"
+    },
+    {
+      "id": "A27-10",
+      "description": "Existing admin browser workflow tests navigation /admin and /oficina-local; not M03 diagnostic or authenticated lookup.",
+      "layer": 7,
+      "domains": [
+        "A41"
+      ],
+      "priority": "P2",
+      "status": "PARTIAL_HOLD",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A27-10",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A27-10",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: specific M03 desktop/mobile E2E; screenshots and live session validation",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "specific M03 desktop/mobile E2E; screenshots and live session validation",
+      "acceptance": "specific M03 desktop/mobile E2E; screenshots and live session validation",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "OPEN_HOLD",
+      "scopeEvidence": "candidate.38 M03 local PASS; inspeção visual independente/ambientes restantes pendentes",
+      "closureScope": "OPEN",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000038"
+    },
+    {
+      "id": "A27-11",
+      "description": "Persisted dictionary is read by ModelDesk. Static metamodel.ts omits seven candidate tables and repeats legacy kernel entries. Do not create competing authority.",
+      "layer": 2,
+      "domains": [
+        "A04"
+      ],
+      "priority": "P2",
+      "status": "VERIFIED_IN_CI_SCOPE",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A27-11",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A27-11",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: reconcile static projection consumers and structured schema_relation population",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Preservar correção e retestar somente regressão ou escopo novo; não recriar FIND.",
+      "acceptance": "reconcile static projection consumers and structured schema_relation population",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "OPEN_HOLD",
+      "scopeEvidence": "candidate.38.6f: 187/187 projeções e FKs; aprovação semântica não verificada",
+      "closureScope": "SCOPED_TECHNICAL_PASS_NOT_GLOBAL_CLOSURE",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000039"
+    },
+    {
+      "id": "A27-12",
+      "description": "pgTAP parser recognizes not ok only; does not independently validate TAP plan or zero assertions.",
+      "layer": 3,
+      "domains": [
+        "A54"
+      ],
+      "priority": "P2",
+      "status": "VERIFIED_IN_CI_SCOPE",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A27-12",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A27-12",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: strengthen TAP parsing and negative harness cases",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Preservar correção e retestar somente regressão ou escopo novo; não recriar FIND.",
+      "acceptance": "strengthen TAP parsing and negative harness cases",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "OPEN_HOLD",
+      "scopeEvidence": "SQL remediation: parser pgTAP validado em CI",
+      "closureScope": "SCOPED_TECHNICAL_PASS_NOT_GLOBAL_CLOSURE",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000040"
+    },
+    {
+      "id": "A27-13",
+      "description": "Current view resolves latest manifest only; full history/export absent; static 11 FINDs exclude separate R89 candidate.",
+      "layer": 7,
+      "domains": [
+        "A36"
+      ],
+      "priority": "P2",
+      "status": "PARTIAL_HOLD",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A27-13",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A27-13",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: history/export and explicit separate candidate view, no invented authority",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "history/export and explicit separate candidate view, no invented authority",
+      "acceptance": "history/export and explicit separate candidate view, no invented authority",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "OPEN_HOLD",
+      "scopeEvidence": "candidate.37/.38 JSON página corrente; bulk/PDF/Excel/histórico OPA não concluídos",
+      "closureScope": "OPEN",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000041"
+    },
+    {
+      "id": "A28-01",
+      "description": "Catalog job 140968207744 warns SET LOCAL outside transaction for 0130; catalog success does not validate actual timeout enforcement. Remote migrator uses per-file transactions.",
+      "layer": 1,
+      "domains": [
+        "A01"
+      ],
+      "priority": "P2",
+      "status": "VERIFIED_IN_CI_SCOPE",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A28-01",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A28-01",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: Run catalog migrations in transaction-equivalent harness and verify effective timeouts; retain historical migration bytes.",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Preservar correção e retestar somente regressão ou escopo novo; não recriar FIND.",
+      "acceptance": "Run catalog migrations in transaction-equivalent harness and verify effective timeouts; retain historical migration bytes.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "OPEN_HOLD",
+      "scopeEvidence": "catalog transacional e ensaio lock timeout; produção não verificada",
+      "closureScope": "SCOPED_TECHNICAL_PASS_NOT_GLOBAL_CLOSURE",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000042"
+    },
+    {
+      "id": "A28-02",
+      "description": "assertRemoteMigrationPlanSafe blocks unapplied 0102/0103 only; root candidate migrations can be planned if historical files already recorded. No actual remote inventory or release authorization verified.",
+      "layer": 3,
+      "domains": [
+        "A18"
+      ],
+      "priority": "P1",
+      "status": "PARTIAL_HOLD",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+          "locator": "A28-02",
+          "gitBlobSha": "da0047ba968164fc95c20df1cb9a819b33c1fc36",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-cycle-closure.candidate.v1.json",
+          "locator": "A28-02",
+          "gitBlobSha": "fde419dac78857940e1bcfac7cb6746d1031d47b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-sql-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "f7855b6d002fd870c7c598d3d39c6b43b3f8639e",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Aceitação original: Enforce explicit release admission for candidate migrations and verify applied ledger hashes/privileges; do not run remote migrator while HOLD.",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-013",
+          "TRV-018"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Enforce explicit release admission for candidate migrations and verify applied ledger hashes/privileges; do not run remote migrator while HOLD.",
+      "acceptance": "Enforce explicit release admission for candidate migrations and verify applied ledger hashes/privileges; do not run remote migrator while HOLD.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_LOCAL_AUDIT_REFERENCE",
+      "authorityRef": "registers/governance/pmokernel-transversal-audit.candidate.v1.json",
+      "originalStatus": "OPEN_HOLD",
+      "scopeEvidence": "remote denial validado; ledger real e admissão positiva não verificadas",
+      "closureScope": "OPEN",
+      "criterionVerification": "INTERNAL_ACCEPTANCE_RECORDED_EXTERNAL_CLAUSE_NOT_VERIFIED",
+      "pointId": "GOV-PT-000043"
+    },
+    {
+      "id": "FIND-EXP-CAP-REF-001",
+      "description": "Binding LibraryEntity aponta CAP-RELATED-CONTENT inexistente na origem candidata PR21; equivalência alternativa não verificada.",
+      "layer": 1,
+      "domains": [
+        "A03",
+        "A12"
+      ],
+      "priority": "P1",
+      "status": "OPEN_HOLD",
+      "evidence": [
+        {
+          "path": "registers/governance/r89-capability-reference-find.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "99947dab5f4dfefd38c4c2255cc048a08ba5fbd5",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Contrato de capability binding da origem; aplicabilidade ainda pendente",
+        "externalCandidateRefs": [
+          "TRV-005",
+          "TRV-007"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Provar novo ID, equivalência ou remover binding com justificativa; respeitar WO existente.",
+      "acceptance": "Zero referências órfãs na fonte reconciliada.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "EXISTING_CANDIDATE_REFERENCE",
+      "authorityRef": "registers/governance/r89-capability-reference-find.candidate.v1.json",
+      "existingTaskRefs": [
+        "TASK-PLAN-126"
+      ],
+      "scopeEvidence": "Origem externa PR21; não prova defeito na main.",
+      "pointId": "GOV-PT-000044"
+    },
+    {
+      "id": "OBS-0387-001",
+      "description": "Paridade CKO: 55/56 IMPLEMENTADO, pendências 50–57% e script atual exige 90% e usa regex; métricas não reconciliadas.",
+      "layer": 10,
+      "domains": [
+        "A60",
+        "A31"
+      ],
+      "priority": "P1",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "docs/PENDENCIAS.md",
+          "locator": "",
+          "gitBlobSha": "672421ed871565ff77e853c40535c0ed60cd98b4",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "docs/PARIDADE-CKO.md",
+          "locator": "",
+          "gitBlobSha": "208f4d3ea5145f3660033995e16a463d0bf323ca",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "scripts/audit-cko-parity.mjs",
+          "locator": "",
+          "gitBlobSha": "13209c01e7d864d198373ee35665196ddab59b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "audit/cko-parity.v1.json",
+          "locator": "",
+          "gitBlobSha": "ac2554f01636798f1c07faf3162cc28108115672",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Definição IMPLEMENTADO no relatório e limiar no script; conflito entre métricas, sem inferir norma externa.",
+        "externalCandidateRefs": [
+          "TRV-009",
+          "TRV-010"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Regenerar em commit congelado, comparar denominadores; substituir falso positivo textual por AST/consumo comprovado e schema validation.",
+      "acceptance": "56 schemas reconciliados; teste de falso positivo, denominadores e campos obrigatórios; resultados reproduzíveis.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "PARITY-IPE",
+      "sourceObservationIds": [
+        "OBS-01"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000045"
+    },
+    {
+      "id": "OBS-0387-002",
+      "description": "Contrato exige expression_ast_ref; motor despacha funções pelo slug. Equivalência AST→função não demonstrada; não prova cálculo errado.",
+      "layer": 5,
+      "domains": [
+        "A27",
+        "A31",
+        "A03"
+      ],
+      "priority": "P0",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "contracts/cko-schemas/formula.schema.json",
+          "locator": "",
+          "gitBlobSha": "fbced85b21d1311ff536711b19a470c8b9627d64",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "src/lib/tools/formulas.ts",
+          "locator": "",
+          "gitBlobSha": "9c6f14a5ceeb2a01eb006c8b0c214637c8ec17c7",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "src/lib/tools/engine.ts",
+          "locator": "",
+          "gitBlobSha": "109a378ca4c6a886d90f8a7f6185b441445503b7",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "formula.schema.json required.expression_ast_ref (obrigatoriedade de campo, não prova exigência de interpretador genérico).",
+        "externalCandidateRefs": [
+          "TRV-008",
+          "TRV-009"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Reconciliar fonte, fórmula, AST, versão, unidades e implementação; escolher interpretador ou compilação verificada sem relaxar contrato sem decisão.",
+      "acceptance": "Cada fórmula rastreada; equivalência por vetores e cálculo independente.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "FORMULA-AST",
+      "sourceObservationIds": [
+        "OBS-02"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000046"
+    },
+    {
+      "id": "OBS-0387-003",
+      "description": "assertFormulaHasVectors verifica presença da chave no schema, não execução por instância.",
+      "layer": 5,
+      "domains": [
+        "A27",
+        "A30"
+      ],
+      "priority": "P0",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "src/lib/tools/formula-contract.ts",
+          "locator": "",
+          "gitBlobSha": "dccd534f2a982c5651b76ae8ce61f9685a034338",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/cko-schemas/formula.schema.json",
+          "locator": "",
+          "gitBlobSha": "fbced85b21d1311ff536711b19a470c8b9627d64",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "src/lib/tools/engine.ts",
+          "locator": "",
+          "gitBlobSha": "109a378ca4c6a886d90f8a7f6185b441445503b7",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "formula.schema.json required.test_vector_refs; cobertura de execução deve ser comprovada por requisito aplicável.",
+        "externalCandidateRefs": [
+          "TRV-009",
+          "ISO/IEC/IEEE 29119 (candidata)"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Resolver todos vetores por versão e rodar testes positivos, negativos, limites, precisão e unidades.",
+      "acceptance": "Zero refs inválidas e execução por fórmula com evidência; não confundir teste de schema com teste de cálculo.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "FORMULA-VECTORS",
+      "sourceObservationIds": [
+        "OBS-03"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [
+        "FIND-CTR-013"
+      ],
+      "pointId": "GOV-PT-000047"
+    },
+    {
+      "id": "OBS-0387-004",
+      "description": "Fontes clínicas em governance.ts usam HASH_ZERO/PENDING_SNAPSHOT; denominador e consumidores ainda não censados.",
+      "layer": 4,
+      "domains": [
+        "A21",
+        "A12"
+      ],
+      "priority": "P0",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "src/lib/tools/governance.ts",
+          "locator": "",
+          "gitBlobSha": "432f4e54c30a9c6781d81964ea6f39a8ee2aa5e8",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/cko-schemas/source.schema.json",
+          "locator": "",
+          "gitBlobSha": "1347dffaa43f1bed209dd0a325f462b05c794291",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "source.schema.json integrity; estados HOLD_HUMAN/REVIEW_REQUIRED; avaliar política de admissão.",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Adquirir snapshot permitido e hash real por fonte; manter candidatos sem prova em HOLD.",
+      "acceptance": "Censo de fontes e readback de bytes; todos os consumidores rastreados.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "SOURCE-SNAPSHOT",
+      "sourceObservationIds": [
+        "OBS-04"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [
+        "FIND-CTR-010",
+        "FIND-TRANS-ISO-20261024",
+        "FIND-TRANS-PUBLIC-20261024",
+        "FIND-CEPKG-006"
+      ],
+      "pointId": "GOV-PT-000048"
+    },
+    {
+      "id": "OBS-0387-005",
+      "description": "Verificar se fonte pendente e conteúdo candidato são bloqueados nos caminhos de cálculo, exportação, indexação e publicação; bypass não comprovado.",
+      "layer": 3,
+      "domains": [
+        "A18",
+        "A19",
+        "A40"
+      ],
+      "priority": "P0",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "src/lib/tools/clinical-run.ts",
+          "locator": "",
+          "gitBlobSha": "1ec362d396d23faa1f283015e1e378b76a7f67de",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "src/lib/tools/governance.ts",
+          "locator": "",
+          "gitBlobSha": "432f4e54c30a9c6781d81964ea6f39a8ee2aa5e8",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": ".github/workflows/cko-canonical-pilot.yml",
+          "locator": "",
+          "gitBlobSha": "e7792e05ebb65a04d8aa0507518a4b0a7d47b3d3",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "src/lib/tools/catalog.ts",
+          "locator": "",
+          "gitBlobSha": "67ef61080eb5e89e76ea497694c095552ef34179",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Política CKO e md_gate: validar distinção entre menu, cálculo, publicação e autorização por caminho.",
+        "externalCandidateRefs": [
+          "TRV-016",
+          "TRV-013"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Construir matriz de estados e testar todas as entradas, incluindo rota direta e APIs, sem promover candidatos.",
+      "acceptance": "Negação conforme requisito em cada caminho, nenhuma execução não autorizada.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "CLINICAL-BLOCK",
+      "sourceObservationIds": [
+        "OBS-05",
+        "OBS-17"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [
+        "FIND-CTR-010",
+        "FIND-CEPKG-011",
+        "A27-05",
+        "A27-06",
+        "A27-07",
+        "A27-08",
+        "A28-02"
+      ],
+      "pointId": "GOV-PT-000049"
+    },
+    {
+      "id": "OBS-0387-006",
+      "description": "Renderer tem seis cases específicos, default genérico e placeholders; 27 tipos reportados; gate de existência não comprova comportamento.",
+      "layer": 6,
+      "domains": [
+        "A35",
+        "A34"
+      ],
+      "priority": "P1",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "contracts/cko-editorial/renderer/web/universal_renderer.js",
+          "locator": "",
+          "gitBlobSha": "ce5a16f8eadc5676cdbfaa048d9f61fba737a2d2",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "docs/PENDENCIAS.md",
+          "locator": "",
+          "gitBlobSha": "672421ed871565ff77e853c40535c0ed60cd98b4",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Contrato de tipos de bloco/slot e output, a localizar e reconciliar.",
+        "externalCandidateRefs": [
+          "TRV-009",
+          "WCAG 2.2",
+          "HTML"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Censar blocos por perfil e materializar comportamentos específicos conforme contrato; validar placeholders e action bar.",
+      "acceptance": "Testar cada bloco aplicável, dados, estado, escaping, a11y e output; sem placeholders indevidos.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "RENDERER-BLOCKS",
+      "sourceObservationIds": [
+        "OBS-06"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000050"
+    },
+    {
+      "id": "OBS-0387-007",
+      "description": "8 perfis UE-LTS com manifests originalmente ausentes e materialização posterior com HOLD; seis schemas fora do catálogo principal reportados.",
+      "layer": 6,
+      "domains": [
+        "A31",
+        "A34"
+      ],
+      "priority": "P1",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "docs/PENDENCIAS.md",
+          "locator": "",
+          "gitBlobSha": "672421ed871565ff77e853c40535c0ed60cd98b4",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/cko-editorial/renderer/web/universal_renderer.js",
+          "locator": "",
+          "gitBlobSha": "ce5a16f8eadc5676cdbfaa048d9f61fba737a2d2",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Contrato editorial e manifestos efetivos por versão; não assumir ausência atual.",
+        "externalCandidateRefs": [
+          "TRV-007",
+          "TRV-009"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Reconciliar 8 perfis, manifestos, seis schemas e vínculos com catálogo; não duplicar versões.",
+      "acceptance": "Inventário por perfil, resolução de refs e teste do contrato atual.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "EDITORIAL-MANIFEST",
+      "sourceObservationIds": [
+        "OBS-07"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000051"
+    },
+    {
+      "id": "OBS-0387-008",
+      "description": "27 bibliotecas structurally PASS; revisão clínica e evidência não verificadas conforme pendências; 568 blocos e 325 módulos reportados, 18 matéria-prima.",
+      "layer": 4,
+      "domains": [
+        "A19",
+        "A21"
+      ],
+      "priority": "P0",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "docs/PENDENCIAS.md",
+          "locator": "",
+          "gitBlobSha": "672421ed871565ff77e853c40535c0ed60cd98b4",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/cko-bibliotecas/validation/validation.json",
+          "locator": "",
+          "gitBlobSha": "5e38c3a85faf9de666ae6701fd9d2db771045d98",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Estados review_status/evidence_verification_status e política CKO; fonte clínica por objeto.",
+        "externalCandidateRefs": [
+          "TRV-009",
+          "TRV-010"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Censar objetos, blocos, módulos e fontes; qualificar e revisar segundo autoridade; manter HOLD.",
+      "acceptance": "27 bibliotecas e objetos reconciliados, estado de cada revisão e evidência; sem publicação indevida.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "LIBRARY-REVIEW",
+      "sourceObservationIds": [
+        "OBS-08"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000052"
+    },
+    {
+      "id": "OBS-0387-009",
+      "description": "Medicamentos: quatro NULL_IN_SOURCE; monografia vancomicina não equivale a biblioteca homologada.",
+      "layer": 4,
+      "domains": [
+        "A19",
+        "A12"
+      ],
+      "priority": "P0",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "contracts/cko-bibliotecas/validation/validation.json",
+          "locator": "",
+          "gitBlobSha": "5e38c3a85faf9de666ae6701fd9d2db771045d98",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "docs/PENDENCIAS.md",
+          "locator": "",
+          "gitBlobSha": "672421ed871565ff77e853c40535c0ed60cd98b4",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/cko-bibliotecas/bindings/content/vancomicina.content.json",
+          "locator": "",
+          "gitBlobSha": "8f515d71c46e87b65475703ee686c963567ca07b",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "validation.json null_bindings e escopo de biblioteca; não preencher fonte ausente por inferência.",
+        "externalCandidateRefs": [
+          "TRV-009",
+          "TRV-010"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Qualificar fontes de cada binding, distinguir scope_only e monografia, manter nulos justificados.",
+      "acceptance": "Quatro vínculos tratados por evidência; nenhum dado inventado.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "MEDICAMENTOS-BINDINGS",
+      "sourceObservationIds": [
+        "OBS-09"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000053"
+    },
+    {
+      "id": "OBS-0387-010",
+      "description": "310 divergências authority_class=CLINICAL reportadas; população e versão do enum a revalidar.",
+      "layer": 6,
+      "domains": [
+        "A31",
+        "A05"
+      ],
+      "priority": "P1",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "docs/PENDENCIAS.md",
+          "locator": "",
+          "gitBlobSha": "672421ed871565ff77e853c40535c0ed60cd98b4",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "audit-evidence/ncos-canonical-source-lineage/schema-drift-delta.v1.json",
+          "locator": "",
+          "gitBlobSha": "b0f1ee32cbb6f7ab6f9ce04feb0a89b0d62606b4",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Enum do contrato canônico aplicável; não alterar enum para acomodar dado.",
+        "externalCandidateRefs": [
+          "TRV-007",
+          "TRV-008"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Reproduzir diff, mapear cada valor com semântica autorizada ou HOLD.",
+      "acceptance": "310 ocorrências históricas reconciliadas e censo atual; zero divergência não explicada.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "VOCABULARY-DRIFT",
+      "sourceObservationIds": [
+        "OBS-10"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000054"
+    },
+    {
+      "id": "OBS-0387-011",
+      "description": "Mapeamento CKO versus paleta congelada: N/A justificado no relatório; 9/9 tokens presentes reportados; file_binding canônico cobre oito.",
+      "layer": 7,
+      "domains": [
+        "A38",
+        "A12"
+      ],
+      "priority": "P1",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "docs/PENDENCIAS.md",
+          "locator": "",
+          "gitBlobSha": "672421ed871565ff77e853c40535c0ed60cd98b4",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "src/styles.css",
+          "locator": "",
+          "gitBlobSha": "fffb4a07217535781f6d8b143fabe86f55e3393d",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "src/lib/file-binding.test.ts",
+          "locator": "",
+          "gitBlobSha": "f21edc08a6126ceebe23c95a6bc015c27a3937a2",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/cko-tokens/tokens/02-semantic.tokens.json",
+          "locator": "",
+          "gitBlobSha": "2d21c125a67b107ecc4931ddf487409e50101b67",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Decisão de paleta congelada e file_binding; investigar diferença foco/8 canônicos, não sobrescrever tokens.",
+        "externalCandidateRefs": [
+          "DTCG (especificação candidata)",
+          "WCAG 2.2"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Reconciliar decisão de aplicabilidade, token de foco, consumidor e contraste; preservar congelamento.",
+      "acceptance": "Tokens por autoridade e uso; evidência visual e semântica, N/A justificável.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "DS-TOKENS",
+      "sourceObservationIds": [
+        "OBS-11"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000055"
+    },
+    {
+      "id": "OBS-0387-012",
+      "description": "browser_pixel_qa=0 e print_preflight=0 reportados; gate G6 HOLD_SCOPED.",
+      "layer": 7,
+      "domains": [
+        "A41",
+        "A36"
+      ],
+      "priority": "P1",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "docs/PENDENCIAS.md",
+          "locator": "",
+          "gitBlobSha": "672421ed871565ff77e853c40535c0ed60cd98b4",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/cko-editorial/renderer/web/universal_renderer.js",
+          "locator": "",
+          "gitBlobSha": "ce5a16f8eadc5676cdbfaa048d9f61fba737a2d2",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critérios editoriais G6 e contrato de canal; verificar versão.",
+        "externalCandidateRefs": [
+          "WCAG 2.2",
+          "ISO/IEC 25010 (candidata)"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Capturar layouts e impressão por perfil, viewport e estado; auditar DOM e acessibilidade.",
+      "acceptance": "Capturas reais, preflight, resultados por canal e perfil, artefatos com hash.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "EDITORIAL-VISUAL",
+      "sourceObservationIds": [
+        "OBS-12"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000056"
+    },
+    {
+      "id": "OBS-0387-013",
+      "description": "12 verdes/0 vermelhos são subconjunto gerador; CI global 4 PASS e Squawk FAIL no commit base.",
+      "layer": 10,
+      "domains": [
+        "A60",
+        "A54"
+      ],
+      "priority": "P1",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "docs/PENDENCIAS.md",
+          "locator": "",
+          "gitBlobSha": "672421ed871565ff77e853c40535c0ed60cd98b4",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "scripts/generate-pendencias.mjs",
+          "locator": "",
+          "gitBlobSha": "feb3117a32eba9868bf9cefb76f2049414383fa7",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Escopo explícito do próprio documento; não apresentar subconjunto como CI global.",
+        "externalCandidateRefs": [
+          "TRV-010",
+          "TRV-011"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Identificar commit, universo de workflows, gate, status, denominador e data; preservar falhas.",
+      "acceptance": "Relatório reconcilia runs 46154541992/27/99/000/033 e não mascara FAIL/skip.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "GATE-IPE",
+      "sourceObservationIds": [
+        "OBS-14"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000057"
+    },
+    {
+      "id": "OBS-0387-014",
+      "description": "Direitos por objeto e saída não demonstrados; não confundir acesso a fontes com licença. Escopo geral distinto do inciso legal histórico.",
+      "layer": 4,
+      "domains": [
+        "A20",
+        "A36"
+      ],
+      "priority": "P0",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "docs/PENDENCIAS.md",
+          "locator": "",
+          "gitBlobSha": "672421ed871565ff77e853c40535c0ed60cd98b4",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "contracts/cko-schemas/source.schema.json",
+          "locator": "",
+          "gitBlobSha": "1347dffaa43f1bed209dd0a325f462b05c794291",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/transversal-standards-candidates.v1.json",
+          "locator": "",
+          "gitBlobSha": "893972807b6f5f52e696e7bf3fafd1fb70b2ce9d",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "source.schema.json rights; critério externo por obra/licença/uso a verificar.",
+        "externalCandidateRefs": [
+          "Lei 9.610/1998",
+          "Lei 9.609/1998",
+          "licenças específicas"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Inventariar direitos de imagens, textos, OCR, código, fontes, traduções e exports; vincular licença e bloqueio.",
+      "acceptance": "Censo por objeto/licença/uso, testes de publicação; sem declaração de infração sem artigo e aplicabilidade.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "RIGHTS-OUTPUT",
+      "sourceObservationIds": [
+        "OBS-16"
+      ],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [
+        "FIND-CEPKG-001"
+      ],
+      "pointId": "GOV-PT-000058"
+    },
+    {
+      "id": "OBS-0387-015",
+      "description": "952 especificações derivadas, aprovação semântica não verificada; 1255/1255 existência estrutural não prova significado.",
+      "layer": 2,
+      "domains": [
+        "A09",
+        "A05"
+      ],
+      "priority": "P1",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-specification-remediation.candidate.v1.json",
+          "locator": "",
+          "gitBlobSha": "6a81b48142097a3e74e39e4dee999a510e63da2f",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Data specification existente; fonte, tipo, unidade e significado por elemento.",
+        "externalCandidateRefs": [
+          "TRV-008",
+          "TRV-009"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Revisar população integral derivada contra fonte, contrato e consumidor.",
+      "acceptance": "952/952 decisões documentadas sem presumir aprovação.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "SPEC-SEMANTIC",
+      "sourceObservationIds": [],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000059"
+    },
+    {
+      "id": "OBS-0387-016",
+      "description": "7 testes CKO ignorados por evidências ausentes/deferidas; sobreposição com lote de origem a reconciliar.",
+      "layer": 10,
+      "domains": [
+        "A54",
+        "A60"
+      ],
+      "priority": "P1",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/imports/cko-coren-cofen-20261023/pending-candidates.v1.json",
+          "locator": "",
+          "gitBlobSha": "296d565a4f86f6fa9cb5d6ddf5eee93e64af3b63",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Critério do teste original; não simular evidências.",
+        "externalCandidateRefs": [
+          "TRV-010"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Mapear cada skip ao FIND de origem, recuperar bytes autorizados e reexecutar.",
+      "acceptance": "Sete disposições por teste, sem duplicar FIND de origem.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "CKO-SKIPS",
+      "sourceObservationIds": [],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [
+        "FIND-CKO-INPUT-001",
+        "FIND-CEPKG-006",
+        "FIND-CEPKG-009",
+        "FIND-CEPKG-010"
+      ],
+      "pointId": "GOV-PT-000060"
+    },
+    {
+      "id": "OBS-0387-017",
+      "description": "1 teste R83 não executado, checkouts de branches externos ao escopo main.",
+      "layer": 10,
+      "domains": [
+        "A54",
+        "A59"
+      ],
+      "priority": "P1",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Contrato do teste R83; escopo de branches e origem.",
+        "externalCandidateRefs": [
+          "TRV-010"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Reconciliar refs somente leitura autorizada, executar em ambiente isolado.",
+      "acceptance": "Evidência por ref e resultado; sem editar branches.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "R83-SKIP",
+      "sourceObservationIds": [],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000061"
+    },
+    {
+      "id": "OBS-0387-018",
+      "description": "Ensaios 2000 versões e timeout comprovam comportamento sintético, não capacidade produtiva.",
+      "layer": 9,
+      "domains": [
+        "A47",
+        "A53"
+      ],
+      "priority": "P1",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-implementation-closure.candidate.38.json",
+          "locator": "",
+          "gitBlobSha": "51e22ca738ebfc9e2a5ab8739b8ecc084c4c775a",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "registers/governance/pmokernel-operational-rehearsal.candidate.38.6d.json",
+          "locator": "",
+          "gitBlobSha": "fdae6986142eeb1da51ed1a18bd86c1b2b2581f3",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Orçamento de performance/RPO/RTO aprovado ainda a identificar.",
+        "externalCandidateRefs": [
+          "ISO/IEC 25010 (candidata)"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Definir carga representativa autorizada e métricas; testar isoladamente.",
+      "acceptance": "Resultados com população, distribuição, latência, locks e limites; não alegar produção.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "PERFORMANCE",
+      "sourceObservationIds": [],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000062"
+    },
+    {
+      "id": "OBS-0387-019",
+      "description": "Lacuna numérica 0086 no inventário anterior; não indica ausência indevida por si.",
+      "layer": 1,
+      "domains": [
+        "A01"
+      ],
+      "priority": "P2",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "registers/governance/pmokernel-integral-audit-plan.candidate.38.7.v2.json",
+          "locator": "",
+          "gitBlobSha": "4d2a79ba42f823da53dc0870214e80202431a96f",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Sequência e ledger conforme política de migrations; nenhum requisito de contiguidade comprovado.",
+        "externalCandidateRefs": [
+          "Git",
+          "PostgreSQL"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Verificar histórico, ledger e decisão de numeração; não criar migration artificial.",
+      "acceptance": "Justificativa ou desvio com evidência.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "MIGRATION-0086",
+      "sourceObservationIds": [],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [],
+      "pointId": "GOV-PT-000063"
+    },
+    {
+      "id": "OBS-0387-020",
+      "description": "Quatro fichas sem átomo reportadas, identidade incompleta; distinguir dos casos 545/564 existentes.",
+      "layer": 4,
+      "domains": [
+        "A21",
+        "A24"
+      ],
+      "priority": "P1",
+      "status": "OPEN_PRELIMINARY",
+      "evidence": [
+        {
+          "path": "docs/PENDENCIAS.md",
+          "locator": "",
+          "gitBlobSha": "672421ed871565ff77e853c40535c0ed60cd98b4",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        },
+        {
+          "path": "src/core/compliance/norm-card.test.ts",
+          "locator": "",
+          "gitBlobSha": "f6e94f5b83fc9e14dcd547886877ce95f2c5965d",
+          "commit": "ce5fae4edfd1bef0e162cb12d13b0ea24f688952",
+          "state": "PATH_PINNED"
+        }
+      ],
+      "criterion": {
+        "internalOrContract": "Identidade e fonte autorizada por ficha; sem número/ano inequívoco não extrair.",
+        "externalCandidateRefs": [
+          "TRV-005",
+          "TRV-010"
+        ],
+        "externalClause": null,
+        "externalViolation": "NOT_DEMONSTRATED",
+        "applicability": "PENDING_NORMATIVE_VERIFICATION"
+      },
+      "cause": "UNKNOWN_UNLESS_ORIGINAL_SOURCE_DEMONSTRATES",
+      "impact": "Risco potencial a confirmar no procedimento; não equivale a dano observado.",
+      "recommendation": "Identificar atos oficiais sem inferência, ou registrar HOLD justificado.",
+      "acceptance": "Quatro disposições com fonte ou limitação.",
+      "remediation": {
+        "authorized": false,
+        "commit": null,
+        "retestEvidence": [],
+        "closure": "NOT_CLOSED_UNLESS_EXPLICIT_SCOPED_HISTORICAL_EVIDENCE"
+      },
+      "recordType": "LOCAL_REVIEW_OBSERVATION_NOT_CANONICAL_FIND",
+      "semanticKey": "NORM-CARDS",
+      "sourceObservationIds": [],
+      "criterionVerification": "INTERNAL_LOCATOR_OR_CANDIDATE_ONLY",
+      "relatedExistingIds": [
+        "FND-COFEN-002",
+        "FIND-CEPKG-003",
+        "FIND-CEPKG-002"
+      ],
+      "pointId": "GOV-PT-000064"
+    }
+  ],
+  "identityCrosswalk": {
+    "policyId": "AUD-POL-000001",
+    "reviewId": "REV-ENG-000001",
+    "planId": "AUD-PLN-000001",
+    "registryPath": "registers/governance/audit-identity-register.candidate.v1.json",
+    "status": "CANDIDATE_HOLD",
+    "mappingCount": 64,
+    "formalAuditExecution": "NOT_ESTABLISHED",
+    "legacyIdField": "id",
+    "neutralPointIdField": "pointId"
+  }
+}
